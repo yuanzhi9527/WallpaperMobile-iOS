@@ -232,7 +232,7 @@ actor SteamSession {
         lastPacketAt = Date()
         startReceiver(generation: generation)
         try await send(EMSG: .clientHello, header: SteamHeader(steamID: 0), body: SteamLogon.hello())
-        startHeartbeat()
+        startHeartbeat(generation: generation)
     }
 
     private func startReceiver(generation: Int) {
@@ -285,7 +285,7 @@ actor SteamSession {
         }
     }
 
-    private func startHeartbeat() {
+    private func startHeartbeat(generation: Int) {
         heartbeat?.cancel()
         heartbeat = Task { [weak self] in
             guard let self else { return }
@@ -296,7 +296,7 @@ actor SteamSession {
                 if stopped { return }
                 let idle = await self.idleSeconds
                 if idle > 45 {
-                    await self.handleDisconnect(SteamError.timeout)
+                    await self.handleDisconnect(SteamError.timeout, generation: generation)
                     return
                 }
                 try? await self.sendHeartbeat()
