@@ -147,7 +147,6 @@ struct FavoriteItem: Codable, Identifiable, Hashable {
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(itemId, forKey: .itemId)
-        try c.encode(contentHandle, forKey: .contentHandle)
         try c.encode(title, forKey: .title)
         try c.encode(previewURL, forKey: .previewUrl)
         try c.encode(descriptionText, forKey: .descriptionText)
