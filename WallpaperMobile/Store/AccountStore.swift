@@ -241,7 +241,7 @@ final class AccountStore {
         guard !code.trimmingCharacters(in: .whitespaces).isEmpty else {
             throw SteamError.auth(.invalidLoginAuthCode)
         }
-        try await session.submitGuardCode(code: code.trimmingCharacters(in: .whitespaces))
+        try await session.submitGuardCode(code.trimmingCharacters(in: .whitespaces))
     }
 
     /// Waits for the auth session to produce a refresh token, then performs a
