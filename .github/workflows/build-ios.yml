@@ -47,20 +47,35 @@ jobs:
           xcodebuild -version
       - name: 生成工程
         run: python3 Tools/generate_project.py
+      - name: 选择可用的模拟器
+        id: sim
+        run: |
+          # Runner 镜像里的设备型号随 Xcode 版本变化，动态挑一个可用的 iPhone，
+          # 避免写死 "iPhone 16" 在别的镜像上直接失败。
+          DEVICE="$(python3 Tools/pick_simulator.py || true)"
+          if [ -z "$DEVICE" ]; then
+            echo "没有可用的 iPhone 模拟器，跳过测试任务"
+            xcrun simctl list devices available | head -40
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "device=$DEVICE" >> "$GITHUB_OUTPUT"
+            echo "使用模拟器：$DEVICE"
+          fi
       - name: 运行测试
+        if: steps.sim.outputs.skip != 'true'
         run: |
           set -o pipefail
           xcodebuild test \
             -project WallpaperMobile.xcodeproj \
             -scheme WallpaperMobile \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination "platform=iOS Simulator,name=${{ steps.sim.outputs.device }}" \
             -resultBundlePath build/tests.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             | tee build-tests.log
       - name: 测试失败摘要
         if: failure()
         run: |
-          grep -E "error:|failed" build-tests.log | sed 's/^ *//' | sort -u | head -60
+          grep -E "error:|failed" build-tests.log | sed 's/^ *//' | sort -u | head -60 || true
       - name: 收集测试日志
         if: always()
         uses: actions/upload-artifact@v4
