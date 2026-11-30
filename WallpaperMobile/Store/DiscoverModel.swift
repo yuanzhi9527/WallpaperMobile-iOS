@@ -125,8 +125,7 @@ final class DiscoverModel {
     // MARK: Filter application
 
     func apply(_ newSettings: FilterSettings) async {
-        var normalized = newSettings.normalized()
-        normalized.text = normalized.text
+        let normalized = newSettings.normalized()
         settings = normalized
         library.filters = normalized
         page = 1

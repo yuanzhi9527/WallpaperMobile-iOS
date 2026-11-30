@@ -162,10 +162,10 @@ struct SteamPacket {
     static func encode(msg: EMsg, header: SteamHeader, body: Data) -> Data {
         let headerData = header.encode()
         var out = Data()
-        var raw = msg.rawValue | protoFlag
-        var length = UInt32(headerData.count)
-        withUnsafeBytes(of: &raw.littleEndian) { out.append(contentsOf: $0) }
-        withUnsafeBytes(of: &length.littleEndian) { out.append(contentsOf: $0) }
+        let raw = msg.rawValue | protoFlag
+        let length = UInt32(headerData.count)
+        withUnsafeBytes(of: raw.littleEndian) { out.append(contentsOf: $0) }
+        withUnsafeBytes(of: length.littleEndian) { out.append(contentsOf: $0) }
         out.append(headerData)
         out.append(body)
         return out
@@ -337,7 +337,7 @@ enum WorkshopQueryWire {
         let r = ProtoReader(data)
         let total = UInt32(truncatingIfNeeded: r.uint(1) ?? 0)
         let items: [WorkshopItem] = r.messages(2).compactMap { raw -> WorkshopItem? in
-            guard let parsed = SteamPublishedFile.parse(raw.data) else { return nil }
+            guard let parsed = SteamPublishedFile.parse(raw.raw) else { return nil }
             // Android keeps only valid items belonging to Wallpaper Engine.
             guard parsed.consumerAppID == 0 || parsed.consumerAppID == WorkshopQuery.appID else { return nil }
             guard !parsed.item.banned else { return nil }
@@ -359,7 +359,7 @@ enum WorkshopQueryWire {
     static func detailsResponse(_ data: Data) -> WorkshopItem? {
         let r = ProtoReader(data)
         guard let first = r.messages(1).first else { return nil }
-        return SteamPublishedFile.parse(first.data)?.item
+        return SteamPublishedFile.parse(first.raw)?.item
     }
 
     static func voteRequest(_ id: UInt64, up: Bool) -> Data {
@@ -424,7 +424,7 @@ enum WorkshopComments {
         let r = ProtoReader(data)
         var comments: [WorkshopComment] = []
         for raw in r.messages(1) {
-            let c = ProtoReader(raw.data)
+            let c = ProtoReader(raw.raw)
             let text = plain(c.string(4) ?? "")
             let hidden = c.bool(6) || c.bool(7) || c.bool(8)
             guard !hidden, !text.isEmpty else { continue }

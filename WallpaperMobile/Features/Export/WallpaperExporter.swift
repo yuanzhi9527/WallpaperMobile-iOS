@@ -110,8 +110,8 @@ enum WallpaperExporter {
         }
         _ = videoTrack
         let duration = try await asset.load(.duration)
-        let time = CMTime(seconds: min(max(0, seconds), max(0, duration.seconds - 0.05)), preferredTimescale: 600)
-        guard let still = await stillImage(from: video, at: time) else {
+        let frameTime = min(max(0, seconds), max(0, duration.seconds - 0.05))
+        guard let still = await stillImage(from: video, at: frameTime) else {
             throw ExportError.unsupported("无法截取画面，无法生成实况照片。")
         }
 

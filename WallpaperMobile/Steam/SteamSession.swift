@@ -310,7 +310,8 @@ actor SteamSession {
             status = .offline
             if let waiter = logonWaiter {
                 logonWaiter = nil
-                waiter.resume(throwing: SteamError.logon(EResult(rawValue: packet.body.first ?? 0) ?? .fail))
+                let code = Int32(bitPattern: UInt32(packet.body.first ?? 0))
+                waiter.resume(throwing: SteamError.logon(EResult(rawValue: code) ?? .fail))
             }
         default:
             break

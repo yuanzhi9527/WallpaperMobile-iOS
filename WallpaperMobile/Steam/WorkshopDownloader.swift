@@ -98,7 +98,8 @@ actor WorkshopDownloader {
         let project = WorkshopProject.parse(projectBytes)
 
         guard let payload = Self.pickPayload(project: project, manifest: manifest, kind: kind) else {
-            throw DownloadError.missingPayload(project.file.isEmpty ? "scene.pkg" : project.file)
+            let declared = project?.file ?? ""
+            throw DownloadError.missingPayload(declared.isEmpty ? "scene.pkg" : declared)
         }
 
         let limit = (kind == .video) ? Self.videoLimit : Self.packageLimit

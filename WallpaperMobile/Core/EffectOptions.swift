@@ -47,7 +47,7 @@ enum AuthorValue: Codable, Equatable, Hashable {
     }
 }
 
-struct LayerOptions: Codable, Equatable {
+struct LayerOptions: Codable, Equatable, Hashable {
     var depth: Double = 0
     var opacity: Double = 1
     var x: Double = 0
@@ -60,7 +60,7 @@ struct LayerOptions: Codable, Equatable {
 /// player, the wallpaper setup screen and the scene renderer. All bounds come
 /// from `EffectOptions.normalize`; never assign raw UI values without calling
 /// `normalized()` afterwards.
-struct EffectOptions: Codable, Equatable {
+struct EffectOptions: Codable, Equatable, Hashable {
     var zoom: Double = 1.12
     var strength: Double = 0.28
     var smooth: Double = 0.18

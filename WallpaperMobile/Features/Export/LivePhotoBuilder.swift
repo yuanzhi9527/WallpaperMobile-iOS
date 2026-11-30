@@ -8,22 +8,32 @@ import Foundation
 ///   * the quicktime content identifier is stamped on the movie.
 ///
 /// Photos uses those two markers to pair the file with the JPEG written by
-/// `WallpaperExporter`. Nothing here is App Store restricted — it only uses
-/// public AVFoundation APIs.
+/// `WallpaperExporter`. Only public AVFoundation APIs are used.
 enum LivePhotoBuilder {
     enum BuildError: LocalizedError {
         case noVideoTrack
         case reader(String)
         case writer(String)
+        case unsupported(String)
 
         var errorDescription: String? {
             switch self {
             case .noVideoTrack: return "文件没有视频轨道。"
             case .reader(let text): return "读取视频失败：\(text)"
             case .writer(let text): return "写入实况照片失败：\(text)"
+            case .unsupported(let text): return text
             }
         }
     }
+
+    /// `quickTimeMetadataStillImageTime` only exists as a hard-coded QuickTime
+    /// key; the Swift constant is not available on every SDK, so keep it here.
+    private static let stillImageTimeKey = AVMetadataIdentifier(
+        rawValue: "com.apple.quicktime.still-image-time"
+    )
+    private static let contentIdentifierKey = AVMetadataIdentifier(
+        rawValue: "com.apple.quicktime.content.identifier"
+    )
 
     static func build(source: URL, destination: URL, identifier: String) throws {
         let asset = AVURLAsset(url: source)
@@ -44,20 +54,27 @@ enum LivePhotoBuilder {
 
         let writer: AVAssetWriter
         do {
+            // Remove a stale file first: AVAssetWriter refuses to overwrite.
+            if FileManager.default.fileExists(atPath: destination.path) {
+                try FileManager.default.removeItem(at: destination)
+            }
             writer = try AVAssetWriter(outputURL: destination, fileType: .mov)
         } catch {
             throw BuildError.writer(error.localizedDescription)
         }
 
-        let sourceHint = videoTrack.formatDescriptions.first as? CMFormatDescription
-        let videoInput = AVAssetWriterInput(mediaType: .video, outputSettings: nil, sourceFormatHint: sourceHint)
+        let sourceHint = videoTrack.formatDescriptions.first as! CMFormatDescription
+        let videoInput = AVAssetWriterInput(mediaType: .video,
+                                            outputSettings: nil,
+                                            sourceFormatHint: sourceHint)
         videoInput.expectsMediaDataInRealTime = false
         videoInput.transform = videoTrack.preferredTransform
         guard writer.canAdd(videoInput) else { throw BuildError.writer("无法写入视频轨道") }
         writer.add(videoInput)
 
         let metadataFormat = try makeStillImageTimeFormatDescription()
-        let metadataInput = AVAssetWriterInput(mediaType: .metadata, outputSettings: nil,
+        let metadataInput = AVAssetWriterInput(mediaType: .metadata,
+                                               outputSettings: nil,
                                                sourceFormatHint: metadataFormat)
         metadataInput.expectsMediaDataInRealTime = false
         let adaptor = AVAssetWriterInputMetadataAdaptor(assetWriterInput: metadataInput)
@@ -65,7 +82,7 @@ enum LivePhotoBuilder {
         writer.add(metadataInput)
 
         let identifierItem = AVMutableMetadataItem()
-        identifierItem.identifier = .quickTimeMetadataContentIdentifier
+        identifierItem.identifier = contentIdentifierKey
         identifierItem.value = identifier as NSString
         writer.metadata = [identifierItem]
 
@@ -78,7 +95,7 @@ enum LivePhotoBuilder {
         }
 
         let stillItem = AVMutableMetadataItem()
-        stillItem.identifier = .quickTimeMetadataStillImageTime
+        stillItem.identifier = stillImageTimeKey
         stillItem.dataType = kCMMetadataBaseDataType_SInt8 as String
         stillItem.value = 0 as NSNumber
         stillItem.duration = CMTime(value: 1, timescale: 30)
@@ -90,8 +107,9 @@ enum LivePhotoBuilder {
         )
 
         var wroteMetadata = false
+        var lastPTS = CMTime.zero
         while reader.status == .reading {
-            if !wroteMetadata, metaInputReady(adaptor, metadataInput) {
+            if !wroteMetadata, metadataInput.isReadyForMoreMediaData {
                 adaptor.append(group)
                 wroteMetadata = true
             }
@@ -100,17 +118,23 @@ enum LivePhotoBuilder {
                 continue
             }
             guard let sample = output.copyNextSampleBuffer() else { break }
+            lastPTS = CMSampleBufferGetPresentationTimeStamp(sample)
             if !videoInput.append(sample) {
                 throw BuildError.writer(writer.error?.localizedDescription ?? "写入样本失败")
             }
         }
 
-        if !wroteMetadata {
+        if !wroteMetadata, metadataInput.isReadyForMoreMediaData {
             adaptor.append(group)
         }
         videoInput.markAsFinished()
         metadataInput.markAsFinished()
-        writer.endSession(atSourceTime: writer.currentTime)
+        // AVAssetWriter has no `currentTime`; the last sample timestamp is the
+        // correct end-of-session time for a passthrough copy.
+        let endTime = lastPTS.isValid && lastPTS.isNumeric
+            ? CMTimeAdd(lastPTS, CMTime(value: 1, timescale: 30))
+            : asset.duration
+        writer.endSession(atSourceTime: endTime)
 
         let semaphore = DispatchSemaphore(value: 0)
         writer.finishWriting { semaphore.signal() }
@@ -122,12 +146,6 @@ enum LivePhotoBuilder {
         if writer.status == .failed {
             throw BuildError.writer(writer.error?.localizedDescription ?? "写入失败")
         }
-    }
-
-    private static func metaInputReady(_ adaptor: AVAssetWriterInputMetadataAdaptor,
-                                       _ input: AVAssetWriterInput) -> Bool {
-        _ = adaptor
-        return input.isReadyForMoreMediaData
     }
 
     private static func makeStillImageTimeFormatDescription() throws -> CMFormatDescription {

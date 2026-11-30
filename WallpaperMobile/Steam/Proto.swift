@@ -92,8 +92,12 @@ enum ProtoValue {
 
 struct ProtoReader {
     private var fields: [Int: [ProtoValue]] = [:]
+    /// Raw bytes this message was parsed from. Needed to parse a
+    /// nested message whose field number is only known at runtime.
+    private(set) var raw: Data = Data()
 
     init(_ data: Data) {
+        raw = data
         var index = data.startIndex
         let end = data.endIndex
         while index < end {
