@@ -1,0 +1,28 @@
+# Keep the build reproducible across Windows (authoring) and macOS/Ubuntu (CI).
+# Without this, Git on Windows rewrites LF to CRLF and the CI shell scripts
+# fail with "bad interpreter: /usr/bin/env: bash\r".
+
+* text=auto eol=lf
+
+# Shell scripts and workflows MUST stay LF or CI breaks.
+*.sh            text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.py            text eol=lf
+*.swift         text eol=lf
+*.c             text eol=lf
+*.h             text eol=lf
+*.md            text eol=lf
+*.plist         text eol=lf
+*.pbxproj       text eol=lf
+*.xcprivacy     text eol=lf
+*.json          text eol=lf
+*.xcscheme      text eol=lf
+*.props         text eol=lf
+
+# Binaries: never touch.
+*.png           binary
+*.zst           binary
+*.lzma          binary
+*.bin           binary
+*.ipa           binary

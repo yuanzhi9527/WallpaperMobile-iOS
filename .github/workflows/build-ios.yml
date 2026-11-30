@@ -1,0 +1,162 @@
+name: build-ios
+
+# 没有 Mac 也能构建：GitHub 的 macOS runner 负责 xcodebuild，
+# 产物是未签名 .ipa，回到 Windows 用 Sideloadly/AltStore 用你的 Apple ID 签名安装。
+#
+# 用法：把 wallpapermobile-ios 目录的内容作为仓库根目录推上去 →
+# Actions 里手动 Run workflow（或 push 到 main）→ 下载 WallpaperMobile-unsigned 产物。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: build-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 静态检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 生成并校验工程
+        run: |
+          python3 Tools/generate_project.py
+          python3 Tools/validate_project.py
+      - name: 检查编解码器源码是否齐全
+        run: |
+          test -s WallpaperMobile/ThirdParty/LzmaDec.c
+          test -s WallpaperMobile/ThirdParty/zstd_single.c
+          test -s WallpaperMobile/ThirdParty/wm_codecs.c
+          test -s WallpaperMobile/ThirdParty/wm_gzip.c
+
+  test:
+    name: 单元测试
+    runs-on: macos-15
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: 选择 Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: 生成工程
+        run: python3 Tools/generate_project.py
+      - name: 运行测试
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project WallpaperMobile.xcodeproj \
+            -scheme WallpaperMobile \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -resultBundlePath build/tests.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build-tests.log
+      - name: 测试失败摘要
+        if: failure()
+        run: |
+          grep -E "error:|failed" build-tests.log | sed 's/^ *//' | sort -u | head -60
+      - name: 收集测试日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log
+          path: |
+            build-tests.log
+            build/tests.xcresult
+          if-no-files-found: ignore
+
+  build:
+    name: 构建未签名 IPA
+    runs-on: macos-15
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - name: 选择 Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: 生成工程
+        run: python3 Tools/generate_project.py
+      # 用 build 而不是 archive：关闭签名时 archive 会做额外的签名校验，
+      # build + 手动打包 Payload 更稳，产物完全一样。
+      - name: 构建（关闭签名）
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project WallpaperMobile.xcodeproj \
+            -scheme WallpaperMobile \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ONLY_ACTIVE_ARCH=NO \
+            | tee build.log
+
+      - name: 编译错误摘要
+        if: failure()
+        run: |
+          echo "================ 编译错误（去重） ================"
+          grep -E "error:" build.log | sed 's/^ *//' | sort -u | head -80
+          echo "================================================"
+
+      - name: 上传编译日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: 打包 IPA
+        run: |
+          APP="build/DerivedData/Build/Products/Release-iphoneos/WallpaperMobile.app"
+          test -d "$APP"
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          cd build
+          zip -qry WallpaperMobile-unsigned.ipa Payload
+          ls -lh WallpaperMobile-unsigned.ipa
+          shasum -a 256 WallpaperMobile-unsigned.ipa | tee WallpaperMobile-unsigned.ipa.sha256
+
+      - name: 上传 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WallpaperMobile-unsigned
+          path: |
+            build/WallpaperMobile-unsigned.ipa
+            build/WallpaperMobile-unsigned.ipa.sha256
+          if-no-files-found: error
+
+  # 可选：如果你有付费开发者账号，把证书装进 Secrets 后可以产出可直接安装的
+  # 已签名 IPA（见 Docs/07-build-without-mac.md 的「付费账号」一节）。
+  # signed:
+  #   name: 构建已签名 IPA
+  #   runs-on: macos-15
+  #   needs: validate
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: apple-actions/import-codesign-certs@v3
+  #       with:
+  #         p12-file-base64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+  #         p12-password: ${{ secrets.P12_PASSWORD }}
+  #     - run: python3 Tools/generate_project.py
+  #     - run: |
+  #         xcodebuild archive -project WallpaperMobile.xcodeproj -scheme WallpaperMobile \
+  #           -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+  #           -archivePath build/WallpaperMobile.xcarchive \
+  #           DEVELOPMENT_TEAM=${{ secrets.TEAM_ID }} \
+  #           CODE_SIGN_STYLE=Manual \
+  #           PROVISIONING_PROFILE_SPECIFIER=${{ secrets.PROFILE_NAME }}
+  #     - run: |
+  #         mkdir -p build/Payload && cp -R build/WallpaperMobile.xcarchive/Products/Applications/WallpaperMobile.app build/Payload/
+  #         cd build && zip -qry WallpaperMobile-signed.ipa Payload

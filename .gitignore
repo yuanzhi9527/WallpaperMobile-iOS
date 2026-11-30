@@ -1,0 +1,23 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift package manager
+.build/
+.swiftpm/
+Packages/
+
+# Local tooling
+Tools/codec-test/
+*.exe
+*.obj
+
+# macOS
+.DS_Store
