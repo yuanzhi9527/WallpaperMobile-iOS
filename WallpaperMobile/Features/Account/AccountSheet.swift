@@ -88,6 +88,7 @@ struct AccountSheet: View {
                 menuRow(icon: "info.circle", title: "关于 WallpaperMobile", subtitle: "版本 0.5.22") {
                     openAbout()
                 }
+                diagnosticsBlock
                 if app.account.isLoggedIn {
                     menuRow(icon: "rectangle.portrait.and.arrow.right",
                             title: "退出 Steam 登录",
@@ -100,6 +101,30 @@ struct AccountSheet: View {
             .padding(.horizontal, Metrics.screenPadding)
             .padding(.top, 4)
         }
+    }
+
+    /// Collapsible state dump. Exists because the interesting failures (keychain
+    /// unavailable, logon rejected, socket dropped) can only be observed on the
+    /// device, and a screenshot of this is enough to diagnose them.
+    private var diagnosticsBlock: some View {
+        DisclosureGroup {
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(app.account.diagnosticLines, id: \.self) { line in
+                    Text(line)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Palette.muted)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .padding(.top, 6)
+        } label: {
+            Text("诊断信息")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Palette.muted)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Palette.raised, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     private var menuTitle: String {

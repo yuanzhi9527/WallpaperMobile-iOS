@@ -64,6 +64,11 @@ final class DiscoverModel {
     }
 
     func load(reset: Bool) async {
+        // Two callers (the view's .task and AppModel.start) may race here. Give
+        // each load a generation so a cancelled one cannot clear the spinner of
+        // the load that replaced it -- otherwise the list spins forever.
+        generation &+= 1
+        let generation = self.generation
         loadTask?.cancel()
         let target = reset ? 1 : page + 1
         isLoading = true
@@ -76,10 +81,12 @@ final class DiscoverModel {
         }
         loadTask = job
         await job.value
+        if generation == self.generation { isLoading = false }
     }
 
+    private var generation = 0
+
     private func performLoad(page target: Int, reset: Bool) async {
-        defer { isLoading = false }
         do {
             try query.validate()
         } catch {
@@ -119,6 +126,7 @@ final class DiscoverModel {
         } catch {
             if Task.isCancelled { return }
             errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            Log.error("发现", "查询第 \(target) 页失败：\(errorMessage ?? "")")
         }
     }
 

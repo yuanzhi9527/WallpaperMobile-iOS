@@ -79,6 +79,18 @@ actor SteamSession {
     private(set) var heartbeatSeconds: Int32 = 9
     private(set) var status: SteamStatus = .offline
 
+    /// Invoked when the transport drops, so the UI can stop claiming "已登录".
+    private var transportLostHandler: (@Sendable () -> Void)?
+
+    func setTransportLostHandler(_ handler: (@Sendable () -> Void)?) {
+        transportLostHandler = handler
+    }
+
+    /// True only while a live socket exists. `status` alone is not enough: it is
+    /// set to `.loggedIn` by the logon reply and then never updated when the
+    /// connection silently dies.
+    var isConnected: Bool { socket != nil }
+
     private var pendingAuth: PendingAuth?
 
     private struct PendingAuth {
@@ -142,15 +154,18 @@ actor SteamSession {
     private func openSocket() async throws {
         if socket != nil { return }
         status = .connecting
+        Log.info("Steam", "开始建立 WebSocket 连接")
         var lastError: Error = SteamError.connection("")
         for host in hosts() {
             do {
                 try await openSocket(host: host)
+                Log.info("Steam", "已连接 \(host)")
                 lastHost = host
                 UserDefaults.standard.set(host, forKey: "steam.lastHost")
                 return
             } catch {
                 lastError = error
+                Log.warn("Steam", "连接失败 \(host)：\(error.localizedDescription)")
                 socket?.cancel(with: .goingAway, reason: nil)
                 socket = nil
                 receiver?.cancel()
@@ -205,6 +220,7 @@ actor SteamSession {
     private var currentSocket: URLSessionWebSocketTask? { socket }
 
     private func handleDisconnect(_ error: Error) async {
+        let hadSocket = socket != nil
         socket = nil
         steamID = 0
         status = .offline
@@ -216,6 +232,10 @@ actor SteamSession {
             continuation.resume(throwing: SteamError.transport("Steam 连接中断，请重新连接后重试。"))
         }
         pending.removeAll()
+        if hadSocket {
+            Log.warn("Steam", "连接中断：\(error.localizedDescription)")
+            transportLostHandler?()
+        }
     }
 
     private func startHeartbeat() {
@@ -346,11 +366,14 @@ actor SteamSession {
     }
 
     private func performLogon(header: SteamHeader, body: Data) async throws {
+        Log.info("Steam", "发送 Logon 请求")
         let reply = try await queueLogon(header: header, body: body)
         let result = SteamLogon.parseLogonResponse(reply.body)
         guard result.result == .ok else {
+            Log.error("Steam", "Logon 被拒绝：\(result.result) \(result.result.display)")
             throw SteamError.logon(result.result)
         }
+        Log.info("Steam", "Logon 成功 steamID=\(reply.header.steamID) cell=\(result.cellID)")
         steamID = reply.header.steamID != 0 ? reply.header.steamID : result.steamID
         cellID = result.cellID
         heartbeatSeconds = max(9, result.heartbeatSeconds)
@@ -389,6 +412,18 @@ actor SteamSession {
     // MARK: Unified service calls
 
     func call(_ method: String, _ request: Data, timeout: TimeInterval = 35) async throws -> Data {
+        let started = Date()
+        do {
+            let data = try await callUnlogged(method, request, timeout: timeout)
+            Log.debug("Steam", "\(method) ok \(Int(Date().timeIntervalSince(started) * 1000))ms \(data.count)B")
+            return data
+        } catch {
+            Log.error("Steam", "\(method) 失败：\(error.localizedDescription)")
+            throw error
+        }
+    }
+
+    private func callUnlogged(_ method: String, _ request: Data, timeout: TimeInterval) async throws -> Data {
         try await openSocket()
         let job = nextJobID()
         var header = SteamHeader(steamID: steamID)

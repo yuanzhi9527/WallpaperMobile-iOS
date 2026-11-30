@@ -74,7 +74,7 @@ struct DetailSheet: View {
 
     private func loadDetail() async {
         if !app.account.canBrowse && !app.account.isBusy {
-            await app.account.browsePublicly()
+            await app.account.ensureBrowsing()
         }
         guard app.account.canBrowse else {
             loadError = app.account.lastError.isEmpty ? "尚未连接 Steam。" : app.account.lastError
@@ -450,18 +450,20 @@ struct DetailSheet: View {
     }
 
     private func onlinePlay() {
-        guard app.account.isLoggedIn else {
-            app.toast.show("在线播放需要登录拥有 Wallpaper Engine 的 Steam 账号。")
-            app.showAccount = true
-            return
-        }
         guard current.isSupported else {
             app.toast.show("这个作品类型 iOS 暂不支持播放。")
             return
         }
-        // The player streams depot byte ranges on demand, nothing is saved.
-        // Keep the sheet open underneath so closing the player returns here.
-        app.onlineRequest = current
+        let item = current
+        Task {
+            guard await app.account.ensureLoggedIn() else {
+                app.toast.show("在线播放需要登录拥有 Wallpaper Engine 的 Steam 账号。")
+                app.showAccount = true
+                return
+            }
+            // The player streams depot byte ranges on demand.
+            app.onlineRequest = item
+        }
     }
 
     private func errorText(_ error: Error) -> String {

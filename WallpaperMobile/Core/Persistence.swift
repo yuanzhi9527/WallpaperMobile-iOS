@@ -203,10 +203,10 @@ enum KeychainStore {
         lastStatus = status
         if status == errSecSuccess {
             try? FileManager.default.removeItem(at: fallbackURL)
-            NSLog("[WallpaperMobile] token stored in keychain for %@", account)
+            Log.info("凭据", "refresh token 已写入钥匙串（\(account)）")
             return
         }
-        NSLog("[WallpaperMobile] keychain save failed (%d), using file fallback", status)
+        Log.warn("凭据", "钥匙串写入失败 \(status)，改用受保护文件")
         writeFallback(data)
     }
 
@@ -227,7 +227,7 @@ enum KeychainStore {
         }
         if let data = try? Data(contentsOf: fallbackURL),
            let token = String(data: data, encoding: .utf8), !token.isEmpty {
-            NSLog("[WallpaperMobile] token restored from file fallback (%@)", account)
+            Log.info("凭据", "从文件回退中恢复 token（\(account)）")
             return token
         }
         return nil
@@ -267,7 +267,7 @@ enum KeychainStore {
             var mutable = url
             try? mutable.setResourceValues(resource)
         } catch {
-            NSLog("[WallpaperMobile] token file fallback failed: %@", error.localizedDescription)
+            Log.error("凭据", "文件回退写入失败：\(error.localizedDescription)")
         }
     }
 }

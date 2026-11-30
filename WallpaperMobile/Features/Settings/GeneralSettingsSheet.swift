@@ -13,6 +13,7 @@ struct GeneralSettingsSheet: View {
 
     @State private var didPrime = false
     @State private var showAssist = false
+    @State private var showLogs = false
 
     private let gestureKey = "general.launcherGestureCompat"
 
@@ -28,6 +29,7 @@ struct GeneralSettingsSheet: View {
                                detail: "桌面不报告翻页位置时，按滑动推算",
                                isOn: $app.general.launcherGestureCompat)
                     assistRow
+                    logRow
                     Button("完成") { dismiss() }
                         .wmButton(.primary, height: 48, fillWidth: true)
                         .padding(.top, 4)
@@ -89,6 +91,36 @@ struct GeneralSettingsSheet: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Palette.text)
                     Text("系统已提供翻页位置，无需授权。")
+                        .font(Typography.tiny)
+                        .foregroundStyle(Palette.muted)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Palette.subtle)
+            }
+            .padding(12)
+            .frame(minHeight: 66)
+            .background(Palette.raised,
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// Opens the in-app log. Placed in Settings so it is reachable even when the
+    /// account sheet is unusable.
+    private var logRow: some View {
+        Button {
+            showLogs = true
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("诊断日志")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Palette.text)
+                    Text("连接、登录、下载与播放的详细记录，可复制反馈。")
                         .font(Typography.tiny)
                         .foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.leading)

@@ -125,10 +125,13 @@ final class DownloadManager {
             finish(jobID: jobID)
         }
 
-        guard account.isLoggedIn else {
+        guard await account.ensureLoggedIn() else {
+            let message = account.lastError.isEmpty
+                ? "下载需要登录拥有 Wallpaper Engine 的 Steam 账号。"
+                : account.lastError
             library.update(id: jobID) { job in
                 job.state = .error
-                job.error = "下载需要登录拥有 Wallpaper Engine 的 Steam 账号。"
+                job.error = message
                 job.message = ""
             }
             return
@@ -169,6 +172,7 @@ final class DownloadManager {
                 },
                 isCancelled: { token.isCancelled }
             )
+            Log.info("下载", "完成 \(jobID) \(result.size)B \(result.payloadName)")
             try promote(jobID: jobID, result: result)
         } catch is CancellationError {
             markStopped(jobID: jobID)
@@ -179,6 +183,7 @@ final class DownloadManager {
                 markStopped(jobID: jobID)
             } else {
                 let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                Log.error("下载", "任务 \(jobID) 失败：\(message)")
                 library.update(id: jobID) { job in
                     job.state = .error
                     job.error = message

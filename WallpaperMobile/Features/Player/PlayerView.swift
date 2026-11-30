@@ -294,6 +294,7 @@ struct PlayerView: View {
     /// pull the required byte ranges out of the depot.
     private func prepareStream(_ item: WorkshopItem) {
         let downloader = app.downloads.streamDownloader
+        WorkshopStreamLoader.lastError = ""
         let loader = WorkshopStreamLoader(downloader: downloader, item: item, kind: item.inferredKind)
         streamLoader = loader
         let asset = AVURLAsset(url: loader.url)
@@ -332,6 +333,8 @@ struct PlayerView: View {
         if errorText == nil, let item = player.currentItem, item.status == .failed {
             player.pause()
             isPlaying = false
+            let detail = WorkshopStreamLoader.lastError
+            if !detail.isEmpty { app.account.noteStreamFailure(detail) }
             errorText = item.error?.localizedDescription
                 ?? "视频可能已被移除，或此编码不受系统播放器支持。"
             return

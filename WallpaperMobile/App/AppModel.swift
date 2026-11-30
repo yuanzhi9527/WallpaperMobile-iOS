@@ -79,11 +79,9 @@ final class AppModel {
             toast.show(failure)
             #endif
         }
-        await account.restore()
+        await account.activate()
         // Even when the stored token cannot be used, browsing must still work.
-        if !account.canBrowse {
-            await account.browsePublicly()
-        }
+        await account.ensureBrowsing()
         await discover.loadIfNeeded()
     }
 
@@ -101,11 +99,22 @@ final class AppModel {
 
     /// Starts a download, or nudges the user to log in first.
     func requestDownload(_ item: WorkshopItem) {
-        guard account.isLoggedIn else {
-            toast.show("下载需要登录拥有 Wallpaper Engine 的 Steam 账号。")
-            showAccount = true
+        guard !account.isLoggedIn else {
+            startDownload(item)
             return
         }
+        // A stored token may be enough; try it before asking for a password.
+        Task {
+            if await account.ensureLoggedIn() {
+                startDownload(item)
+            } else {
+                toast.show("下载需要登录拥有 Wallpaper Engine 的 Steam 账号。")
+                showAccount = true
+            }
+        }
+    }
+
+    private func startDownload(_ item: WorkshopItem) {
         let kind = item.inferredKind
         let job = library.createJob(for: item, kind: kind)
         downloads.enqueue(jobID: job.id)

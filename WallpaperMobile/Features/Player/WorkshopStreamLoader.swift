@@ -17,6 +17,9 @@ final class WorkshopStreamLoader: NSObject, AVAssetResourceLoaderDelegate {
     private let queue = DispatchQueue(label: "wm.stream.loader")
 
     /// Manifest resolution happens once; every range request awaits the same task.
+    /// Last failure, surfaced by the player so "无法播放" is never a dead end.
+    static var lastError: String = ""
+
     private lazy var prepareTask: Task<WorkshopDownloader.StreamHandle, Error> = {
         Task { try await downloader.openStream(item: item, kind: kind) }
     }()
@@ -58,6 +61,8 @@ final class WorkshopStreamLoader: NSObject, AVAssetResourceLoaderDelegate {
         do {
             handle = try await prepareTask.value
         } catch {
+            Self.lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            Log.error("播放", "在线播放准备失败：\(Self.lastError)")
             request.finishLoading(with: error)
             return
         }
@@ -78,6 +83,7 @@ final class WorkshopStreamLoader: NSObject, AVAssetResourceLoaderDelegate {
             do {
                 if start < handle.size {
                     let bytes = try await downloader.streamData(handle, offset: start, length: wanted)
+                    Log.debug("播放", "范围 \(start)+\(wanted) -> \(bytes.count)B")
                     if bytes.isEmpty {
                         request.finishLoading(with: StreamError.shortRead)
                         return
@@ -85,6 +91,7 @@ final class WorkshopStreamLoader: NSObject, AVAssetResourceLoaderDelegate {
                     dataRequest.respond(with: bytes)
                 }
             } catch {
+                Self.lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
                 request.finishLoading(with: error)
                 return
             }
