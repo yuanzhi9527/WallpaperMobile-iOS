@@ -3,10 +3,24 @@
 在 iPhone 与 iPad 上浏览、下载并播放 Steam 创意工坊里的 Wallpaper Engine 壁纸。
 这是 Android 版 [WallpaperMobile 0.5.22](https://github.com/XiongFangzhou/WallpaperMobile) 的原生 Swift 移植。
 
-> **状态**：第一阶段（P1）工程已完成，包含 Steam 连接、创意工坊浏览/详情/评论、断点续传下载、
-> 本地库、播放器、效果设置、导出为视频/实况照片，以及 iPad 两栏布局与「壁纸展示模式」。
-> 场景（Scene）渲染为 P2，见 [Roadmap](Docs/04-roadmap.md)。工程需要 macOS + Xcode 16 编译，
-> 当前开发机没有 Xcode，**代码尚未经过编译器验证**，首次构建请按 [构建说明](Docs/02-build-and-run.md) 处理。
+> **状态**：P1 已完成并**通过 CI 编译与单元测试**（Xcode 26.3 / iOS 17+，41 个测试全绿）。
+> 包含 Steam 连接、创意工坊浏览/详情/评论、断点续传下载、本地库、播放器、效果设置、
+> 导出为视频/实况照片，以及 iPad 两栏布局与「壁纸展示模式」。
+> 场景（Scene）渲染为 P2，见 [Roadmap](Docs/04-roadmap.md)。
+
+## 下载可安装的 IPA
+
+每次推送到 `main` 都会自动构建，产物在 **[Releases › latest](https://github.com/yuanzhi9527/WallpaperMobile-iOS/releases/tag/latest)**：
+
+- `WallpaperMobile-unsigned.ipa` — 未签名包，用 Sideloadly 以你的 Apple ID 签名后装到 iPad
+- `WallpaperMobile-unsigned.ipa.sha256` — 校验值
+
+一步步的安装说明（含 Windows 侧签名、7 天续签、iPad 验收清单）见
+[完整操作手册](Docs/08-walkthrough.md)；想直接取包可以运行：
+
+```bash
+python3 Tools/probe/fetch_ipa.py      # 下载 + 打印 bundle id / 版本 / 架构 / 签名状态
+```
 
 ## 为什么需要重写而不是「打包 APK」
 

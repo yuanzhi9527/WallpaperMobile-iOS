@@ -1,15 +1,20 @@
 # 从零到 iPad 上跑起来：逐步操作手册
 
 面向**没有 Mac、没有开发者账号、第一次做 iOS 签名**的人。每一步都给出「点哪里 / 输入什么 / 看到什么算成功」。
-预计总耗时 60–90 分钟，其中构建等待约 10 分钟。
 
-- 需要准备：Windows 电脑、iPad（iPadOS 17+）、数据线、一个 Apple ID（建议小号）、一个 GitHub 账号
+> **当前进度**：阶段 0–3 已完成（代码已推送、CI 构建成功、41 个测试通过、IPA 已发布）。
+> **你现在只需要做阶段 4 → 5 → 6**，约 30 分钟。
+
+- 需要准备：Windows 电脑、iPad（iPadOS 17+）、数据线、一个 Apple ID（建议小号）
 - 全程不花钱
-- 卡住时对照 §9 故障排查
+- 卡住时对照 [阶段 9 故障排查](#阶段-9--故障排查)
+
+**成品 IPA**：<https://github.com/yuanzhi9527/WallpaperMobile-iOS/releases/tag/latest>
+（`WallpaperMobile-unsigned.ipa`，1.42 MB，sha256 `58447111…2e421`）
 
 ---
 
-## 阶段 0 · 先确认三件事
+## 阶段 0 · 先确认三件事（已完成 ✅）
 
 在 PowerShell 里跑（本机已经满足，留作换机时检查）：
 
@@ -44,7 +49,14 @@ Test-Path "D:\Users\zjw\Documents\deepseek-harness\default-workspace\wallpapermo
 
 ---
 
-## 阶段 2 · 把工程推上去（2 分钟）
+## 阶段 2 · 把工程推上去（已完成 ✅）
+
+> 这一阶段**已经做完了**：代码已推到
+> <https://github.com/yuanzhi9527/WallpaperMobile-iOS>，`main` 分支上是最新版本。
+> 如果你只是想装 App，可以直接跳到 **阶段 4（装工具）**，
+> IPA 在 <https://github.com/yuanzhi9527/WallpaperMobile-iOS/releases/tag/latest>。
+>
+> 下面保留原始步骤，供你换机或重建仓库时参考。
 
 工程目录里已经初始化好 git 并做过提交（`git log --oneline` 可看到）。你只需要接上远端并推送。
 
@@ -75,35 +87,41 @@ git push -u origin main
 
 ---
 
-## 阶段 3 · 触发构建（1 分钟操作 + 约 10 分钟等待）
+## 阶段 3 · 取成品 IPA（已完成 ✅ 无需操作）
+
+> **构建已经跑通了**：Xcode 26.3、`BUILD SUCCEEDED`、41 个单元测试全绿。
+> 直接打开 <https://github.com/yuanzhi9527/WallpaperMobile-iOS/releases/tag/latest>
+> 下载 `WallpaperMobile-unsigned.ipa` 即可，跳到 **阶段 4**。
+
+原始流程（以后你自己触发构建时用）：
 
 1. 仓库页面顶部标签栏点 **Actions**
-2. 如果提示 "Workflows aren't being run on this fork" 之类，点 **I understand my workflows, go ahead and enable them**
-3. 左侧列表点 **build-ios**
-4. 右侧有蓝色按钮 **Run workflow** → 下拉保持 `main` → 点绿色 **Run workflow**
-5. 等 5 秒刷新页面，会出现一条新的运行记录，点进去
+2. 左侧列表点 **build-ios**（首次需要点 **I understand my workflows, go ahead and enable them**）
+3. 右侧 **Run workflow** → 保持 `main` → 绿色按钮
+4. 等运行结束，底部 **Artifacts** 或 **Releases** 里都能拿到 IPA
 
-你会看到三个方块依次变色：
-
-```
-静态检查 (ubuntu)  →  单元测试 (macos-15)
-                   →  构建未签名 IPA (macos-15)
-```
-
-- **静态检查** 约 30 秒。失败说明工程文件本身有问题（脚本会打印具体原因）
-- **单元测试** 和 **构建未签名 IPA** 并行跑，各约 8–12 分钟（第一次要预热，之后有缓存会快些）
-
-### 3.1 如果构建失败（第一次很可能会）
-
-点进失败的那个 job，找 **「编译错误摘要」** 这一步，它会打印去重后的错误列表，形如：
+你会看到四个阶段：
 
 ```
-================ 编译错误（去重） ================
-WallpaperMobile/Features/Player/PlayerView.swift:123:45: error: value of type 'AVPlayer' has no member 'foo'
-================ ================================
+静态检查 (ubuntu) → 构建未签名 IPA (macos-15) → 单元测试 (macos-15) → 提交构建日志
 ```
 
-**把这一段整段复制给我**，我会按文件改。这也正是 CI 存在的意义——它就是那台你缺的 macOS 编译器。
+- **静态检查** 约 30 秒
+- **构建** 约 3–5 分钟（首次要预热，之后有缓存更快）
+- **单元测试** 约 2 分钟
+- 失败时日志会自动提交到仓库的 `ci-logs/errors.md`，**不登录也能看**
+
+### 3.1 如果构建失败
+
+打开仓库里的 [`ci-logs/errors.md`](https://github.com/yuanzhi9527/WallpaperMobile-iOS/blob/main/ci-logs/errors.md)，
+它已经把错误分成四段：
+
+1. **编译错误（error:）** — Swift/C 编译失败
+2. **链接错误（Undefined symbols / ld:）** — 符号缺失、库没链上
+3. **上下文** — 最后一个失败任务的记录
+4. 完整日志在 `ci-logs/build.log`
+
+把对应段贴给我即可。
 
 改完后：
 
@@ -115,19 +133,14 @@ git push
 
 push 会自动触发新的构建，不用再点 Run workflow。
 
-### 3.2 构建成功
+### 3.2 构建成功后产物在哪
 
-那次运行的页面**底部**有 **Artifacts** 区域：
+两条路都能拿到**同一个文件**：
 
-- `WallpaperMobile-unsigned` ← **要的就是这个**（zip，约 10–20 MB）
-- `test-log`（可选，测试日志）
-
-点 `WallpaperMobile-unsigned` 下载 → 解压 → 得到：
-
-```
-WallpaperMobile-unsigned.ipa
-WallpaperMobile-unsigned.ipa.sha256
-```
+| 位置 | 说明 |
+| --- | --- |
+| **Releases › latest** | `WallpaperMobile-unsigned.ipa` + `.sha256`，**无需登录**即可下载，永远指向最新成功构建 |
+| 那次 run 页面底部 **Artifacts** | `WallpaperMobile-unsigned`（zip），需要登录 |
 
 ---
 
@@ -202,13 +215,13 @@ WallpaperMobile-unsigned.ipa.sha256
 | # | 操作 | 成功标志 | 失败看哪 |
 | --- | --- | --- | --- |
 | 1 | 打开 App | 深色界面，看到「发现」标题 + 右上角账号胶囊 | 闪退 → 回阶段 5.1 |
-| 2 | 等 3–10 秒 | 出现「共 3,296,xxx 个作品」+ 封面网格 | 一直「连接中…」→ §9.1 |
+| 2 | 等 3–10 秒 | 出现「共 3,296,xxx 个作品」+ 封面网格 | 一直「连接中…」→ [9.1](#91-app-一直连接中无法连接-steam) |
 | 3 | 点右上角胶囊 → 「登录 Steam」 | 弹出登录表单 | — |
-| 4 | 输入账号密码 → 登录 | 若开了 Guard，会进验证码/设备确认页 | §9.3 |
+| 4 | 输入账号密码 → 登录 | 若开了 Guard，会进验证码/设备确认页 | 9.3 |
 | 5 | 搜索一个作品 → 点开详情 | 封面、评分、标签、描述、评论按钮都在 | — |
-| 6 | 点「下载」 | 「已保存」页顶部出现下载任务，进度条在走 | §9.4 |
+| 6 | 点「下载」 | 「已保存」页顶部出现下载任务，进度条在走 | 9.4 |
 | 7 | 下载完成 → 单击卡片 | 全屏播放器，视频循环播放 | — |
-| 8 | 长按卡片 → 设为壁纸 | 进入设置页，选「视频壁纸」→ 导出 | §9.5 |
+| 8 | 长按卡片 → 设为壁纸 | 进入设置页，选「视频壁纸」→ 导出 | 9.5 |
 | 9 | 打开「照片」App | 看到导出的视频（或实况照片） | — |
 | 10 | iPad 横屏 / 分屏 | 左侧出现侧栏（发现/收藏/已保存） | — |
 

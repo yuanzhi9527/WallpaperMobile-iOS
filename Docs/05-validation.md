@@ -106,30 +106,57 @@ python Tools\parse_swift.py
 局限：`-parse` **不做类型检查**，所以"成员不存在 / 少 import / 类型不匹配"这类错误
 仍要靠 CI 的 `xcodebuild` 发现。
 
-### 7. 类型检查（本机不可用）
+### 7. 类型检查（本机不可用，已由 CI 完成）
 
-试图在本机跑 `swiftc -typecheck` 需要 Windows 上的 Swift SDK + MSVC 头文件，结果因
-`x86intrin.h` 缺失（本机只有 VS2010 的头文件）而无法完成，`Tools/windows/shim/` 下留了
-一个 shim 供有完整 VS 的环境复用。**类型检查由 CI 的 macOS runner 承担**。
+本机试图跑 `swiftc -typecheck` 需要 Windows 上的 Swift SDK + MSVC 头文件，因 `x86intrin.h`
+缺失（本机只有 VS2010 的头文件）无法完成；`Tools/windows/shim/` 留了个 shim 供有完整 VS
+的环境复用。**类型检查与链接由 CI 的 macOS runner 承担，已通过。**
 
-## 已编写、但需要在 macOS 上执行
+## CI 实测结果（2026-11-30）
 
-| 项目 | 命令 | 说明 |
+仓库：<https://github.com/yuanzhi9527/WallpaperMobile-iOS>，runner `macos-15`，Xcode 26.3。
+
+| 项目 | 结果 |
+| --- | --- |
+| `静态检查`（ubuntu） | ✅ 工程生成、pbxproj 引用、编解码器回归全部通过 |
+| `构建未签名 IPA` | ✅ **BUILD SUCCEEDED**，产出 1.42 MB 的 `WallpaperMobile-unsigned.ipa` |
+| `单元测试` | ✅ **41 tests, 0 failures**（TEST SUCCEEDED） |
+| Release 发布 | ✅ 资产可匿名下载，sha256 与构建日志一致 |
+
+产物核对（`python3 Tools/probe/fetch_ipa.py`）：
+
+```
+size       : 1.42 MB
+sha256     : 58447111f8e15ec6e7be9a49fb4062874c4356f61f09c95ffd008e77b9d2e421
+bundle id  : dev.workshopvideo.WallpaperMobile
+version    : 0.5.22 (1)
+min iOS    : 17.0
+platform   : iPhoneOS
+executable : 6.0 MB  magic cf fa ed fe (Mach-O 64)  arch arm64
+code signed: False   (正确：留给 Sideloadly 重签)
+provisioned: False
+```
+
+### 这一轮修掉的真实缺陷（全部由 CI 日志定位）
+
+| # | 症状 | 根因 | 修复 |
+| --- | --- | --- | --- |
+| 1 | `Unable to find module dependency: 'XCTest'` | 测试目录名以主目录名开头，源文件被编进 app target | 生成器改用带分隔符的前缀判断 |
+| 2 | 16 个编译错误（proto/AVFoundation/Codable） | `raw.data` 当成字节、`littleEndian` 是只读、`EResult` 要 Int32、可选链、`Hashable` 缺链、`AVAssetWriter.currentTime` 不存在 | 逐个改；`ProtoReader` 暴露 `raw`；LivePhoto 用 `AVMetadataIdentifier(rawValue:)` + 末帧 PTS |
+| 3 | `SavedItem` 不符合 `Encodable` | `previewURL` 属性 vs `previewUrl` 键，自动合成失败 | 手写 `encode(to:)`，并加 `Tools/check_codable.py` 巡检 |
+| 4 | `memset` 隐式声明 | `wm_gzip.c` 漏 `<string.h>` | 补头文件 |
+| 5 | arm64 链接失败（`_ZSTD_XXH64*` 未定义） | 单文件生成器漏了上游 `XXH_INLINE_ALL` 等宏，xxHash 变成外部符号 | 对齐上游 `zstddeclib-in.c` 的宏；加 CI 回归检查 |
+| 6 | 5 个单元测试失败 | 4 个是测试期望写错（上海时区 epoch、页码边界、excluded 优先级），1 个是模型真问题（`pan`/`motionMode` 可能矛盾） | 修测试 + 让 `normalized()` 统一 `motionMode` 与 `pan`/`gyro` |
+
+## 仍然未验证（需要在设备上做）
+
+| 项目 | 原因 | 如何验证 |
 | --- | --- | --- |
-| 单元测试 | ⌘U 或 `xcodebuild test -scheme WallpaperMobile -destination 'platform=iOS Simulator,...'` | 4 个测试文件，覆盖查询/筛选/效果/清单解析 |
-| 类型检查 + 编译 | `xcodebuild -scheme WallpaperMobile -destination generic/platform=iOS build` | 首次可能需要按 `02-build-and-run.md` 修少量错误 |
-| 编解码自检 | 启动应用（DEBUG） | `CodecSelfTest` 会解码 `Resources/CodecVectors` 里的 zstd/LZMA 向量，失败会弹提示 |
-
-## 明确未验证（风险清单）
-
-1. **类型检查 / 链接**：本机只能做到语法解析（47 个文件全部通过），没有跑过完整
-   `swiftc -typecheck` 与链接。首次 CI 构建仍可能出现"成员不存在 / 类型不匹配"类错误。
-2. **CDN 下载全链路**：需要拥有 Wallpaper Engine 的 Steam 账号。协议按 JavaSteam +
-   DepotDownloader 的语义实现并逐字段核对 protobuf，但**没有跑通真实下载**。
-3. **LZMA/zstd 运行时**：源码编译通过，解码正确性只能靠设备自检或 `wmtest`。
-4. **实况照片**：`LivePhotoBuilder` 的元数据轨写法来自公开实现，未在设备上验证；
-   失败会自动回退为视频导出。
-5. **UI 细节**：文案与数值来自规格书，但实际排版/滚动手感需在模拟器上核对。
+| CDN 完整下载 | 需要拥有 Wallpaper Engine 的 Steam 账号 | 装到 iPad → 登录 → 下载一个视频作品 → 能播放即通过 |
+| LZMA/zstd 运行时正确性 | 需要真实 depot 分块或设备 | 启动时的 `CodecSelfTest` 会解码内置向量，失败会弹提示 |
+| 实况照片 | 需要真机相册 | 「设为壁纸 → 视频壁纸 → 导出」，去「照片」看是否能长按播放 |
+| 登录 / Guard | 需要真实账号 | 账号胶囊 → 登录 |
+| UI 手感 / iPad 分屏 | 需要真机或模拟器 | 按 [02-build-and-run.md](02-build-and-run.md) 的验收清单 |
 
 ## 复现清单（一次跑完）
 
