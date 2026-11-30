@@ -1,4 +1,4 @@
-# Xcode
+﻿# Xcode
 build/
 DerivedData/
 *.xcuserstate
@@ -21,6 +21,9 @@ __pycache__/
 *.pyc
 *.exe
 *.obj
+
+# CI logs are committed on purpose (public error reporting)
+!ci-logs/
 
 # macOS
 .DS_Store
