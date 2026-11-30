@@ -16,6 +16,9 @@ Packages/
 
 # Local tooling
 Tools/codec-test/
+Tools/__pycache__/
+__pycache__/
+*.pyc
 *.exe
 *.obj
 
