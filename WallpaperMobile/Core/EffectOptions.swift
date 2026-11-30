@@ -145,14 +145,25 @@ struct EffectOptions: Codable, Equatable, Hashable {
         flip = c.bool("flip", false)
         showColorOptions = c.bool("showColorOptions", true)
         xray = c.bool("xray", true)
-        if let motion {
-            motionMode = motion
-        } else if pan {
-            motionMode = .scroll
-        } else if gyro {
-            motionMode = .device
+        // `motionMode` is authoritative, but a record saved by an older build
+        // may only carry the `pan`/`gyro` flags. Android infers the mode when it
+        // is missing; do the same when it was written as `.disabled` but a flag
+        // says otherwise, so the two never contradict each other after loading.
+        if motion == nil || (motion == .disabled && (pan || gyro)) {
+            motionMode = pan ? .scroll : (gyro ? .device : .disabled)
         } else {
-            motionMode = .disabled
+            motionMode = motion ?? .disabled
+        }
+        switch motionMode {
+        case .scroll:
+            pan = true
+            gyro = false
+        case .device:
+            gyro = true
+            pan = false
+        case .disabled:
+            pan = false
+            gyro = false
         }
         backgroundColor = c.string("backgroundColor", "#000000")
         color = c.string("color", "#a9efd5")
@@ -192,6 +203,28 @@ struct EffectOptions: Codable, Equatable, Hashable {
         copy.fallbackPages = Int(Self.clamp(Double(copy.fallbackPages), 1, 12))
         copy.particleCount = Int(Self.clamp(Double(copy.particleCount), 4, 100))
         if copy.pageMode != .manual { copy.pageMode = .auto }
+        // `motionMode` is authoritative and `pan`/`gyro` are the legacy flags
+        // derived from it (see EffectOptions.motionMode on Android). Records
+        // written by older builds may only have the flags, so infer once here
+        // and then make the flags agree instead of letting the two disagree.
+        if copy.motionMode == .disabled {
+            if copy.pan {
+                copy.motionMode = .scroll
+            } else if copy.gyro {
+                copy.motionMode = .device
+            }
+        }
+        switch copy.motionMode {
+        case .scroll:
+            copy.pan = true
+            copy.gyro = false
+        case .device:
+            copy.gyro = true
+            copy.pan = false
+        case .disabled:
+            copy.pan = false
+            copy.gyro = false
+        }
         if !Self.isHexColor(copy.backgroundColor) { copy.backgroundColor = "#000000" }
         if !Self.isHexColor(copy.color) { copy.color = "#a9efd5" }
         if copy.frameRateVersion < 2 {

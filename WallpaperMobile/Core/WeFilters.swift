@@ -163,6 +163,10 @@ struct FilterSettings: Codable, Equatable {
         copy.text = String(text.prefix(200))
         copy.required = Self.clean(required)
         copy.excluded = Self.clean(excluded)
+        // A tag cannot be both required and excluded; the query validator
+        // rejects that, so saved state must never carry it. Exclusion wins
+        // because in this model unticking a box is the deliberate action
+        // (`check()` on Android removes `required` when you exclude a tag).
         copy.required.removeAll { copy.excluded.contains($0) }
         if !DateWindows.isValidDay(copy.fromDay) { copy.fromDay = "" }
         if !DateWindows.isValidDay(copy.toDay) { copy.toDay = "" }

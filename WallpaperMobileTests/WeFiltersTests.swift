@@ -51,8 +51,18 @@ final class WeFiltersTests: XCTestCase {
         settings.required = ["Animals", "NotARealTag", "Anime", "Anime"]
         settings.excluded = ["Anime"]
         let normalized = settings.normalized()
+        // `Anime` is excluded, so it must not survive as a requirement;
+        // `Animals` becomes `Animal`; unknown tags are dropped; duplicates collapse.
         XCTAssertEqual(normalized.required, ["Animal"])
-        XCTAssertFalse(normalized.excluded.contains("Anime"))
+        XCTAssertTrue(normalized.excluded.contains("Anime"))
+    }
+
+    func testNormalizedKeepsRequiredWhenNotExcluded() {
+        var settings = FilterSettings()
+        settings.required = ["Animals", "NotARealTag", "Anime", "Anime"]
+        settings.excluded = WeFilters.defaultExcluded
+        let normalized = settings.normalized()
+        XCTAssertEqual(normalized.required, ["Animal", "Anime"])
     }
 
     func testNormalizedClampsTextLength() {

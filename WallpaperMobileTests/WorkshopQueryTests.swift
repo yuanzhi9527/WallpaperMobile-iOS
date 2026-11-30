@@ -51,8 +51,10 @@ final class WorkshopQueryTests: XCTestCase {
     }
 
     func testShanghaiMidnight() {
-        // 2024-01-01 00:00 Asia/Shanghai == 2023-12-31T16:00:00Z
-        XCTAssertEqual(DateWindows.epochSeconds(fromDay: "2024-01-01"), 1_704_067_200)
+        // 2024-01-01 00:00 Asia/Shanghai (UTC+8) == 2023-12-31T16:00:00Z
+        XCTAssertEqual(DateWindows.epochSeconds(fromDay: "2024-01-01"), 1_704_038_400)
+        // Sanity check the offset: the difference from UTC midnight is exactly 8h.
+        XCTAssertEqual(1_704_067_200 - 1_704_038_400, 8 * 3600)
     }
 
     func testInvalidCalendarDatesAreRejected() {
@@ -70,10 +72,13 @@ final class WorkshopQueryTests: XCTestCase {
     }
 
     func testPageTargetParsing() throws {
-        XCTAssertEqual(try WorkshopPages.target(from: "3", total: 60), 3)
-        XCTAssertThrowsError(try WorkshopPages.target(from: "0", total: 60))
-        XCTAssertThrowsError(try WorkshopPages.target(from: "abc", total: 60))
-        XCTAssertThrowsError(try WorkshopPages.target(from: "7", total: 60))
+        // 90 items = 3 pages, so "3" is the last valid page.
+        XCTAssertEqual(try WorkshopPages.target(from: "3", total: 90), 3)
+        XCTAssertThrowsError(try WorkshopPages.target(from: "0", total: 90))
+        XCTAssertThrowsError(try WorkshopPages.target(from: "abc", total: 90))
+        XCTAssertThrowsError(try WorkshopPages.target(from: "7", total: 90))
+        // 60 items = 2 pages, so page 3 must be rejected.
+        XCTAssertThrowsError(try WorkshopPages.target(from: "3", total: 60))
     }
 
     func testDirectItemLinks() {
