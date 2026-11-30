@@ -3,6 +3,7 @@
  * libz.tbd; the app target links it with -lz. */
 #include "wm_codecs.h"
 
+#include <string.h>
 #include <zlib.h>
 
 static long wm_inflate(const void *src, size_t srcLen, void *dst, size_t dstCapacity, int windowBits) {
