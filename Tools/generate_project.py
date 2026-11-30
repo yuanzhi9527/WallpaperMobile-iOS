@@ -1,4 +1,4 @@
-﻿"""Generates WallpaperMobile.xcodeproj from the source tree.
+"""Generates WallpaperMobile.xcodeproj from the source tree.
 
 No XcodeGen dependency: the pbxproj is written directly (objectVersion 56) so
 the project can be regenerated after adding/removing files:
@@ -166,12 +166,18 @@ test_config_list = uid()
 proxy = uid()
 dependency = uid()
 
+APP_PREFIX = APP_DIR + os.sep
+TEST_PREFIX = TEST_DIR + os.sep
+
 build_entries = []
 file_entries = []
 for node in APP_FILES + TEST_FILES:
     if os.path.splitext(node.path)[1] in SOURCE_EXTENSIONS:
         node.build_id = uid()
-        phase = app_sources_phase if node.path.startswith(APP_DIR) else test_sources_phase
+        # NOTE: compare with the trailing separator. "WallpaperMobileTests/..."
+        # also starts with "WallpaperMobile", which used to put the test files
+        # into the app target and made the app fail on `import XCTest`.
+        phase = app_sources_phase if node.path.startswith(APP_PREFIX) else test_sources_phase
         build_entries.append((phase, node))
 
 for node in RESOURCES:
