@@ -12,8 +12,14 @@ struct GeneralSettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var didPrime = false
-    @State private var showAssist = false
-    @State private var showLogs = false
+    /// SwiftUI silently ignores a second `.sheet` on the same view, so both
+    /// destinations share one presentation slot.
+    private enum Route: String, Identifiable {
+        case assist, logs
+        var id: String { rawValue }
+    }
+
+    @State private var route: Route?
 
     private let gestureKey = "general.launcherGestureCompat"
 
@@ -46,8 +52,11 @@ struct GeneralSettingsSheet: View {
         .onChange(of: app.general.launcherGestureCompat) { _, value in
             UserDefaults.standard.set(value, forKey: gestureKey)
         }
-        .sheet(isPresented: $showAssist) {
-            assistCard
+        .sheet(item: $route) { destination in
+            switch destination {
+            case .assist: assistCard
+            case .logs: LogView()
+            }
         }
     }
 
@@ -83,7 +92,7 @@ struct GeneralSettingsSheet: View {
 
     private var assistRow: some View {
         Button {
-            showAssist = true
+            route = .assist
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -113,7 +122,7 @@ struct GeneralSettingsSheet: View {
     /// account sheet is unusable.
     private var logRow: some View {
         Button {
-            showLogs = true
+            route = .logs
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -140,7 +149,7 @@ struct GeneralSettingsSheet: View {
     }
 
     private var assistCard: some View {
-        SheetCard(title: "辅助事件同步", subtitle: "精确桌面同步", onClose: { showAssist = false }) {
+        SheetCard(title: "辅助事件同步", subtitle: "精确桌面同步", onClose: { route = nil }) {
             VStack(alignment: .leading, spacing: 12) {
                 Text("系统已提供翻页位置，无需授权。")
                     .font(Typography.body)
@@ -157,7 +166,7 @@ struct GeneralSettingsSheet: View {
                     }
                     .wmButton(.secondary, height: 46, fillWidth: true)
                 }
-                Button("知道了") { showAssist = false }
+                Button("知道了") { route = nil }
                     .wmButton(.primary, height: 48, fillWidth: true)
             }
             .padding(.horizontal, Metrics.screenPadding)

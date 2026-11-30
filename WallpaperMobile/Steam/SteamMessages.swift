@@ -669,15 +669,31 @@ enum SteamAuthMessages {
         var refreshToken: String
         var accessToken: String
         var accountName: String
+        /// Field/length inventory; tokens are never included.
+        var fieldDump: String = ""
     }
 
+    /// `CAuthentication_PollAuthSessionStatus_Response`:
+    /// 1 client_id, 2 refresh_token, 3 access_token, 5 account_name.
+    ///
+    /// The previous mapping used 3/4/6, i.e. it sent the *access* token to
+    /// `CMsgClientLogon.access_token`, which Steam rejects as
+    /// InvalidPassword even though the password was right.
     static func parsePoll(_ data: Data) -> PollResult {
         let r = ProtoReader(data)
+        let field2 = r.string(2) ?? ""
+        let field3 = r.string(3) ?? ""
+        let field5 = r.string(5) ?? ""
+        let field6 = r.string(6) ?? ""
+        let refresh = field2.isEmpty ? field3 : field2
+        let access = field3.isEmpty ? field2 : field3
+        let name = field5.isEmpty ? field6 : field5
         return PollResult(
             newClientID: r.uint(1) ?? 0,
-            refreshToken: r.string(3) ?? "",
-            accessToken: r.string(4) ?? "",
-            accountName: r.string(6) ?? ""
+            refreshToken: refresh,
+            accessToken: access,
+            accountName: name,
+            fieldDump: ProtoReader.fieldSummary(data)
         )
     }
 }

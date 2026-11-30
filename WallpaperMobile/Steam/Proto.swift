@@ -143,6 +143,47 @@ struct ProtoReader {
         }
     }
 
+    /// Lists `field:type(length)` without decoding values. Used to find out
+    /// which field carries a token when a response layout is uncertain.
+    /// Contents are never printed: only lengths, so tokens stay out of logs.
+    static func fieldSummary(_ data: Data) -> String {
+        var parts: [String] = []
+        var index = data.startIndex
+        let end = data.endIndex
+        while index < end, parts.count < 40 {
+            guard let (key, afterKey) = readVarint(data, index) else { break }
+            let field = Int(key >> 3)
+            let wire = Int(key & 7)
+            index = afterKey
+            switch wire {
+            case 0:
+                guard let (value, next) = readVarint(data, index) else {
+                    return parts.joined(separator: " ")
+                }
+                parts.append("\(field):varint(\(value))")
+                index = next
+            case 1:
+                parts.append("\(field):fixed64")
+                index += 8
+            case 2:
+                guard let (len, next) = readVarint(data, index) else {
+                    return parts.joined(separator: " ")
+                }
+                let count = Int(len)
+                index = next
+                parts.append("\(field):bytes(\(count))")
+                index += count
+            case 5:
+                parts.append("\(field):fixed32")
+                index += 4
+            default:
+                return parts.joined(separator: " ")
+            }
+            if index > end { break }
+        }
+        return parts.joined(separator: " ")
+    }
+
     private static func readVarint(_ data: Data, _ start: Data.Index) -> (UInt64, Data.Index)? {
         var result: UInt64 = 0
         var shift: UInt64 = 0

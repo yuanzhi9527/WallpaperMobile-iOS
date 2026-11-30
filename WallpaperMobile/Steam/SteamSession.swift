@@ -660,6 +660,7 @@ actor SteamSession {
                                                                         requestID: auth.requestID),
                                           timeout: 20)
                 let result = SteamAuthMessages.parsePoll(body)
+                Log.debug("Steam", "poll 字段：\(result.fieldDump)")
                 if result.newClientID != 0 {
                     auth.clientID = result.newClientID
                     pendingAuth?.clientID = result.newClientID

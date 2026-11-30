@@ -35,6 +35,8 @@ final class AccountStore {
     /// Last failure seen while starting an online stream (shown in diagnostics).
     private(set) var lastStreamError: String = ""
     private var lastRestoreAttempt = Date.distantPast
+    /// The name the user typed; Steam's poll response may omit it.
+    private var pendingAccountName = ""
 
     let session = SteamSession()
 
@@ -228,6 +230,7 @@ final class AccountStore {
         isBusy = true
         defer { isBusy = false }
         phase = .connecting
+        pendingAccountName = account.trimmingCharacters(in: .whitespaces)
         do {
             let challenge = try await session.beginPasswordLogin(account: account,
                                                                  password: password,
@@ -253,9 +256,12 @@ final class AccountStore {
     /// look like a successful login.
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
-        // Persist before the logon so a crash still leaves a usable token, and
-        // use the account name the user typed when Steam omits it.
-        let name = result.accountName.isEmpty ? Preferences.lastAccountName : result.accountName
+        Log.info("账号", "poll 结果：token \(result.refreshToken.count)B 账号名=\(result.accountName.isEmpty ? "(空)" : result.accountName)")
+        // Persist before the logon so a crash still leaves a usable token.
+        // The typed name is authoritative: the poll response can omit it.
+        var name = result.accountName
+        if name.isEmpty { name = pendingAccountName }
+        if name.isEmpty { name = Preferences.lastAccountName }
         if persistent {
             KeychainStore.save(result.refreshToken, account: name)
         }
@@ -268,10 +274,14 @@ final class AccountStore {
             phase = .offline
             socketAlive = false
             lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            // Release the auth lock, otherwise browsing stays blocked forever.
+            await session.cancelAuthorization()
+            Task { await self.ensureBrowsing() }
             throw error
         }
 
         accountName = name
+        pendingAccountName = ""
         socketAlive = await session.isConnected
         Log.info("账号", "登录完成：\(name) 连接=\(socketAlive)")
         guard socketAlive else {
@@ -285,7 +295,9 @@ final class AccountStore {
 
     func cancelLogin() async {
         await session.cancelAuthorization()
+        pendingAccountName = ""
         phase = canBrowse ? .anonymous : .offline
+        if phase == .offline { Task { await self.ensureBrowsing() } }
     }
 
     // MARK: Diagnostics
