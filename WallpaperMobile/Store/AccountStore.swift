@@ -140,19 +140,40 @@ final class AccountStore {
         try await session.submitGuardCode(code.trimmingCharacters(in: .whitespaces))
     }
 
-    /// Waits for the auth session to produce a refresh token, then logs on.
+    /// Waits for the auth session to produce a refresh token, then performs a
+    /// real CM logon.
+    ///
+    /// Two candidate tokens are tried in order because the poll response's
+    /// field layout has been observed to differ; whichever logs on is the one
+    /// we persist. The winner is logged so the mapping stops being a guess.
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
-        if persistent {
-            KeychainStore.save(result.refreshToken, account: result.accountName)
+        let name = result.accountName
+        var candidates = [result.refreshToken]
+        if !result.accessToken.isEmpty, result.accessToken != result.refreshToken {
+            candidates.append(result.accessToken)
         }
-        Preferences.lastAccountName = result.accountName
-        accountName = result.accountName
-        phase = .loggedIn
-        lastError = ""
-        // The auth session already authenticated us; make sure the CM is in a
-        // logged-on state for content calls.
-        try? await session.logon(token: result.refreshToken, accountName: result.accountName)
+        var lastFailure: Error?
+        for (index, token) in candidates.enumerated() where !token.isEmpty {
+            do {
+                try await session.logon(token: token, accountName: name)
+                if persistent {
+                    KeychainStore.save(token, account: name)
+                }
+                Preferences.lastAccountName = name
+                accountName = name
+                phase = .loggedIn
+                lastError = ""
+                Log.info("账号", "登录成功（候选 token #\(index + 1)，\(token.count)B）")
+                return
+            } catch {
+                lastFailure = error
+                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                Log.warn("账号", "候选 token #\(index + 1) 登录失败：\(lastError)")
+            }
+        }
+        phase = .offline
+        throw lastFailure ?? SteamError.auth(.fail)
     }
 
     func cancelLogin() async {

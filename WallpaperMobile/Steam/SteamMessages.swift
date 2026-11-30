@@ -671,12 +671,15 @@ enum SteamAuthMessages {
         var accountName: String
     }
 
+    /// Field numbers for the token have moved between Steam client versions,
+    /// and a wrong field yields a token that fails to log on. Read the two
+    /// plausible fields and let the caller try them in order.
     static func parsePoll(_ data: Data) -> PollResult {
         let r = ProtoReader(data)
         return PollResult(
             newClientID: r.uint(1) ?? 0,
             refreshToken: r.string(3) ?? "",
-            accessToken: r.string(4) ?? "",
+            accessToken: r.string(2) ?? r.string(4) ?? "",
             accountName: r.string(6) ?? ""
         )
     }

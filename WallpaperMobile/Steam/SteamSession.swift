@@ -82,6 +82,11 @@ actor SteamSession {
     /// Kept for the diagnostics panel: whether a socket currently exists.
     var isConnected: Bool { socket != nil }
 
+    /// Bumped for every new socket. A receiver only reports a failure if it
+    /// still belongs to the current connection; otherwise a late error from a
+    /// replaced socket nulls the new one ("已连接" then dead 97 ms later).
+    private var connectionGeneration = 0
+
     private var pendingAuth: PendingAuth?
 
     private struct PendingAuth {
@@ -112,6 +117,7 @@ actor SteamSession {
 
     func reset() async {
         closed = true
+        connectionGeneration &+= 1
         receiver?.cancel()
         heartbeat?.cancel()
         socket?.cancel(with: .goingAway, reason: nil)
@@ -175,13 +181,15 @@ actor SteamSession {
         task.resume()
         socket = task
         closed = false
+        connectionGeneration &+= 1
+        let generation = connectionGeneration
         lastPacketAt = Date()
-        startReceiver()
+        startReceiver(generation: generation)
         try await send(EMSG: .clientHello, header: SteamHeader(steamID: 0), body: SteamLogon.hello())
-        startHeartbeat()
+        startHeartbeat(generation: generation)
     }
 
-    private func startReceiver() {
+    private func startReceiver(generation: Int) {
         receiver?.cancel()
         receiver = Task { [weak self] in
             guard let self else { return }
@@ -200,7 +208,7 @@ actor SteamSession {
                         break
                     }
                 } catch {
-                    await self.handleDisconnect(error)
+                    await self.handleDisconnect(error, generation: generation)
                     return
                 }
             }
@@ -210,7 +218,8 @@ actor SteamSession {
     private var isClosed: Bool { closed }
     private var currentSocket: URLSessionWebSocketTask? { socket }
 
-    private func handleDisconnect(_ error: Error) async {
+    private func handleDisconnect(_ error: Error, generation: Int) async {
+        guard generation == connectionGeneration else { return }
         socket = nil
         steamID = 0
         status = .offline
@@ -225,7 +234,7 @@ actor SteamSession {
         Log.warn("Steam", "连接中断：\(error.localizedDescription)")
     }
 
-    private func startHeartbeat() {
+    private func startHeartbeat(generation: Int) {
         heartbeat?.cancel()
         heartbeat = Task { [weak self] in
             guard let self else { return }
@@ -236,7 +245,7 @@ actor SteamSession {
                 if stopped { return }
                 let idle = await self.idleSeconds
                 if idle > 45 {
-                    await self.handleDisconnect(SteamError.timeout)
+                    await self.handleDisconnect(SteamError.timeout, generation: generation)
                     return
                 }
                 try? await self.sendHeartbeat()
@@ -332,6 +341,9 @@ actor SteamSession {
     }
 
     func logonAnonymous() async throws {
+        // One logon per connection: reusing a socket that is already
+        // logged on makes Steam answer InvalidParam.
+        await reset()
         try await openSocket()
         let (header, body) = SteamLogon.anonymousLogon(machineID: DeviceIdentity.machineID)
         try await performLogon(header: header, body: body)
@@ -339,6 +351,9 @@ actor SteamSession {
     }
 
     func logon(token: String, accountName: String) async throws {
+        // The auth flow above used its own (anonymous) connection. Logging
+        // on again over it is what produced InvalidParam (EResult 8).
+        await reset()
         try await openSocket()
         let (header, body) = SteamLogon.tokenLogon(
             accountName: accountName,
