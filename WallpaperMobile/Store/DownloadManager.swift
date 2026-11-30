@@ -128,7 +128,7 @@ final class DownloadManager {
         guard account.isLoggedIn else {
             library.update(id: jobID) { job in
                 job.state = .error
-                job.error = message
+                job.error = "下载需要登录拥有 Wallpaper Engine 的 Steam 账号。"
                 job.message = ""
             }
             return
