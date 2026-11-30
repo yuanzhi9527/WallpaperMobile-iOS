@@ -271,6 +271,36 @@ struct SavedItem: Codable, Identifiable, Hashable {
         discardRequested = (try? c.decodeIfPresent(Bool.self, forKey: .discardRequested)) ?? false
         wallpaperFit = (try? c.decodeIfPresent(Bool.self, forKey: .wallpaperFit)) ?? false
     }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(itemId, forKey: .itemId)
+        try c.encode(title, forKey: .title)
+        try c.encode(previewURL, forKey: .previewUrl)
+        try c.encode(state, forKey: .state)
+        try c.encode(createdAt, forKey: .createdAt)
+        try c.encodeIfPresent(savedAt, forKey: .savedAt)
+        try c.encode(type, forKey: .type)
+        try c.encode(kind, forKey: .kind)
+        try c.encode(size, forKey: .size)
+        try c.encode(done, forKey: .done)
+        try c.encode(total, forKey: .total)
+        try c.encode(sha1, forKey: .sha1)
+        try c.encode(fileName, forKey: .fileName)
+        try c.encode(message, forKey: .message)
+        try c.encode(error, forKey: .error)
+        try c.encode(compatible, forKey: .compatible)
+        try c.encode(compatibilityReason, forKey: .compatibilityReason)
+        try c.encode(adapted, forKey: .adapted)
+        try c.encode(adaptationReport, forKey: .adaptationReport)
+        try c.encode(converter, forKey: .converter)
+        try c.encode(effects, forKey: .effects)
+        try c.encode(playbackPosition, forKey: .playbackPosition)
+        try c.encode(cancelRequested, forKey: .cancelRequested)
+        try c.encode(discardRequested, forKey: .discardRequested)
+        try c.encode(wallpaperFit, forKey: .wallpaperFit)
+    }
 }
 
 // MARK: - Wallpaper presentation
