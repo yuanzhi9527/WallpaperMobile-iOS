@@ -41,9 +41,14 @@ final class DownloadManager {
 
     var isActive: Bool { running != nil || !queue.isEmpty }
 
+    /// A second downloader reserved for online playback so streaming never
+    /// contends with (or is reset by) a running download job.
+    let streamDownloader: WorkshopDownloader
+
     init(library: LibraryStore, account: AccountStore) {
         self.library = library
         self.account = account
+        self.streamDownloader = WorkshopDownloader(session: account.session)
     }
 
     // MARK: Enqueue
@@ -145,6 +150,7 @@ final class DownloadManager {
         }
 
         var item = WorkshopItem(id: job.itemId)
+        item.contentHandle = job.contentHandle
         item.title = job.title
         item.previewURL = job.previewURL
         item.type = job.type

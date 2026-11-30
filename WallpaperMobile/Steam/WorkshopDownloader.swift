@@ -79,13 +79,18 @@ actor WorkshopDownloader {
     func download(item: WorkshopItem, kind: ItemKind, destination: URL,
                   progress: @escaping (Progress) -> Void,
                   isCancelled: @escaping () -> Bool) async throws -> Result {
-        guard item.contentHandle != 0 else { throw DownloadError.noManifest }
+        // `contentHandle` is only a cache: a job restored from disk may not
+        // have one, and `QueryFiles` does not always fill `hcontent_file`.
+        // Always ask GetDetails first, then fail with a real explanation.
+        var manifestID = item.contentHandle
+        if manifestID == 0 {
+            progress(Progress(done: 0, total: 0, message: "正在读取作品清单…"))
+            let details = (try? await session.details(id: item.id)) ?? item
+            manifestID = details.contentHandle
+        }
+        guard manifestID != 0 else { throw DownloadError.noManifest }
 
-        progress(Progress(done: 0, total: 0, message: "正在读取作品清单…"))
-        let details = (try? await session.details(id: item.id)) ?? item
-        guard details.contentHandle != 0 else { throw DownloadError.noManifest }
-
-        let manifest = try await loadManifest(manifestID: details.contentHandle,
+        let manifest = try await loadManifest(manifestID: manifestID,
                                               progress: progress,
                                               isCancelled: isCancelled)
         try checkCancelled(isCancelled)
@@ -315,4 +320,115 @@ actor WorkshopDownloader {
     private static func hex(_ data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
     }
+
+    // MARK: Online streaming
+
+    /// Everything the resource loader needs to serve a byte range without
+    /// downloading the whole workshop item first.
+    struct StreamHandle {
+        var file: DepotManifest.File
+        var size: UInt64
+        /// UTI of the container, e.g. `public.mpeg-4`.
+        var contentType: String
+    }
+
+    private static let streamCacheLimit = 48 * 1024 * 1024
+
+    /// Resolves the manifest and picks the playable payload file.
+    func openStream(item: WorkshopItem, kind: ItemKind) async throws -> StreamHandle {
+        var manifestID = item.contentHandle
+        if manifestID == 0 {
+            let details = (try? await session.details(id: item.id)) ?? item
+            manifestID = details.contentHandle
+        }
+        guard manifestID != 0 else { throw DownloadError.noManifest }
+
+        let manifest = try await loadManifest(manifestID: manifestID,
+                                              progress: { _ in },
+                                              isCancelled: { false })
+        var project: WorkshopProject?
+        if let projectFile = manifest.file(named: "project.json") {
+            project = (try? await fetchFileBytes(projectFile, depotID: Self.appID,
+                                                progress: { _ in }, isCancelled: { false }))
+                .flatMap(WorkshopProject.parse)
+        }
+        guard let payload = Self.pickPayload(project: project, manifest: manifest, kind: kind) else {
+            throw DownloadError.missingPayload(project?.file ?? "video")
+        }
+        let type = Self.contentType(for: payload.name)
+        guard !type.isEmpty else {
+            throw DownloadError.unsupported("这个作品的视频是 WebM 等 iOS 不支持的格式，请先下载再导出。")
+        }
+        return StreamHandle(file: payload, size: payload.size, contentType: type)
+    }
+
+    /// Reads `length` bytes at `offset`, pulling only the chunks that cover it.
+    func streamData(_ handle: StreamHandle, offset: UInt64, length: Int) async throws -> Data {
+        guard length > 0, offset < handle.size else { return Data() }
+        var result = Data()
+        result.reserveCapacity(length)
+
+        for part in Self.slices(chunks: handle.file.chunks, offset: offset, length: length) {
+            let plain = try await cachedChunk(part.chunk)
+            guard Int(part.to) <= plain.count, part.from < part.to else {
+                throw DownloadError.integrity
+            }
+            result.append(plain[Int(part.from)..<Int(part.to)])
+        }
+        return result
+    }
+
+    /// One contiguous piece of a decoded chunk that overlaps the requested range.
+    struct ChunkSlice: Equatable {
+        var chunk: DepotManifest.Chunk
+        /// Inclusive start inside the *decoded* chunk.
+        var from: UInt64
+        /// Exclusive end inside the *decoded* chunk.
+        var to: UInt64
+    }
+
+    /// Maps a file byte range onto the chunks that cover it.
+    ///
+    /// Pure function (no I/O) so the arithmetic is unit-testable: an off-by-one
+    /// here shows up as a corrupted video, which is hard to debug on device.
+    static func slices(chunks: [DepotManifest.Chunk], offset: UInt64, length: Int) -> [ChunkSlice] {
+        guard length > 0 else { return [] }
+        let end = offset + UInt64(length)
+        var result: [ChunkSlice] = []
+        for chunk in chunks.sorted(by: { $0.offset < $1.offset }) {
+            let chunkStart = chunk.offset
+            let chunkEnd = chunk.offset + UInt64(chunk.uncompressedLength)
+            if chunkEnd <= offset { continue }
+            if chunkStart >= end { break }
+            let from = max(offset, chunkStart) - chunkStart
+            let to = min(end, chunkEnd) - chunkStart
+            if from < to {
+                result.append(ChunkSlice(chunk: chunk, from: from, to: to))
+            }
+        }
+        return result
+    }
+
+    private func cachedChunk(_ chunk: DepotManifest.Chunk) async throws -> Data {
+        if let hit = streamChunks[chunk.id] { return hit }
+        let data = try await readChunk(chunk, depotID: Self.appID, isCancelled: { false })
+        if streamCacheBytes + data.count <= Self.streamCacheLimit {
+            streamChunks[chunk.id] = data
+            streamCacheBytes += data.count
+        }
+        return data
+    }
+
+    /// UTI of the container for the given file name.
+    /// "" means the system player cannot demux it (WebM/AVI).
+    static func contentType(for name: String) -> String {
+        switch (name as NSString).pathExtension.lowercased() {
+        case "mp4", "m4v": return "public.mpeg-4"
+        case "mov": return "com.apple.quicktime-movie"
+        default: return ""
+        }
+    }
+
+    private var streamChunks: [Data: Data] = [:]
+    private var streamCacheBytes = 0
 }

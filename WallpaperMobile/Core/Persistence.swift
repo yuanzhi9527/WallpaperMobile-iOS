@@ -154,46 +154,93 @@ enum Preferences {
     }
 }
 
-/// Keychain-backed credential storage (the iOS replacement for Android's
-/// Keystore blob). The refresh token is the only secret we keep.
+/// Credential storage for the Steam refresh token.
+///
+/// The Keychain is the intended home, but re-signed (Sideloadly / free Apple ID)
+/// builds frequently lack `keychain-access-groups`, so `SecItemAdd` returns
+/// `errSecMissingEntitlement` and the token silently disappears on relaunch —
+/// which is exactly "退出重进后登录状态消失". We therefore:
+///
+///   * key the item on a **fixed** account ("refreshToken") instead of the Steam
+///     account name, so a missing/renamed account can never orphan the token,
+///   * check every `OSStatus` and log it,
+///   * fall back to a file in Application Support protected with
+///     `NSFileProtectionCompleteUntilFirstUserAuthentication` when the Keychain
+///     is unusable.
 enum KeychainStore {
     private static let service = "dev.workshopvideo.steam"
+    /// Steam account names change/rename; the token must not be keyed on it.
+    private static let itemKey = "refreshToken"
+
+    private static var fallbackURL: URL {
+        AppPaths.root.appendingPathComponent("credentials.token", isDirectory: false)
+    }
+
+    private static var lastStatus: OSStatus = errSecSuccess
+    /// Exposed so Settings can explain why "记住登录" does not stick.
+    static var lastErrorDescription: String {
+        guard lastStatus != errSecSuccess else { return "" }
+        if let message = SecCopyErrorMessageString(lastStatus, nil) as String? {
+            return "钥匙串不可用（\(lastStatus)：\(message)），已改用受保护文件保存。"
+        }
+        return "钥匙串不可用（\(lastStatus)），已改用受保护文件保存。"
+    }
 
     static func save(_ value: String, account: String) {
         guard let data = value.data(using: .utf8) else { return }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: account
+            kSecAttrAccount as String: itemKey
         ]
         SecItemDelete(query as CFDictionary)
         var attributes = query
         attributes[kSecValueData as String] = data
         attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock
-        SecItemAdd(attributes as CFDictionary, nil)
+        // A non-synchronising item keeps working when iCloud Keychain is off.
+        attributes[kSecAttrSynchronizable as String] = false
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        lastStatus = status
+        if status == errSecSuccess {
+            try? FileManager.default.removeItem(at: fallbackURL)
+            NSLog("[WallpaperMobile] token stored in keychain for %@", account)
+            return
+        }
+        NSLog("[WallpaperMobile] keychain save failed (%d), using file fallback", status)
+        writeFallback(data)
     }
 
     static func read(account: String) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
+            kSecAttrAccount as String: itemKey,
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne
         ]
         var item: CFTypeRef?
-        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
-              let data = item as? Data else { return nil }
-        return String(data: data, encoding: .utf8)
+        let status = SecItemCopyMatching(query as CFDictionary, &item)
+        lastStatus = status == errSecItemNotFound ? errSecSuccess : status
+        if status == errSecSuccess, let data = item as? Data,
+           let token = String(data: data, encoding: .utf8), !token.isEmpty {
+            return token
+        }
+        if let data = try? Data(contentsOf: fallbackURL),
+           let token = String(data: data, encoding: .utf8), !token.isEmpty {
+            NSLog("[WallpaperMobile] token restored from file fallback (%@)", account)
+            return token
+        }
+        return nil
     }
 
     static func delete(account: String) {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: account
+            kSecAttrAccount as String: itemKey
         ]
         SecItemDelete(query as CFDictionary)
+        try? FileManager.default.removeItem(at: fallbackURL)
     }
 
     static func deleteAll() {
@@ -202,6 +249,26 @@ enum KeychainStore {
             kSecAttrService as String: service
         ]
         SecItemDelete(query as CFDictionary)
+        try? FileManager.default.removeItem(at: fallbackURL)
+    }
+
+    /// True when the token would survive a relaunch.
+    static var hasStoredToken: Bool {
+        read(account: Preferences.lastAccountName) != nil
+    }
+
+    private static func writeFallback(_ data: Data) {
+        let url = fallbackURL
+        AppPaths.ensure(url.deletingLastPathComponent())
+        do {
+            try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            var resource = URLResourceValues()
+            resource.isExcludedFromBackup = true
+            var mutable = url
+            try? mutable.setResourceValues(resource)
+        } catch {
+            NSLog("[WallpaperMobile] token file fallback failed: %@", error.localizedDescription)
+        }
     }
 }
 

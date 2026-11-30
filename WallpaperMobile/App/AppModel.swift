@@ -55,6 +55,8 @@ final class AppModel {
     var showSettings = false
     var showAbout = false
     var playerRequest: SavedItem?
+    /// Set by the detail sheet's 「在线播放」 button; the player streams it.
+    var onlineRequest: WorkshopItem?
     var isImmersive = false
     var didStart = false
 
@@ -78,6 +80,10 @@ final class AppModel {
             #endif
         }
         await account.restore()
+        // Even when the stored token cannot be used, browsing must still work.
+        if !account.canBrowse {
+            await account.browsePublicly()
+        }
         await discover.loadIfNeeded()
     }
 

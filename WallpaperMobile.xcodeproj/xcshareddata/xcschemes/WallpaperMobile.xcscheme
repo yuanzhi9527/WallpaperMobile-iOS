@@ -3,25 +3,25 @@
    <BuildAction parallelizeBuildables = "YES" buildImplicitDependencies = "YES">
       <BuildActionEntries>
          <BuildActionEntry buildForTesting = "YES" buildForRunning = "YES" buildForProfiling = "YES" buildForArchiving = "YES" buildForAnalyzing = "YES">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005A" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005C" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
          <TestableReference skipped = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005B" BuildableName = "WallpaperMobileTests.xctest" BlueprintName = "WallpaperMobileTests" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005D" BuildableName = "WallpaperMobileTests.xctest" BlueprintName = "WallpaperMobileTests" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
          </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle = "0" useCustomWorkingDirectory = "NO" ignoresPersistentStateOnLaunch = "NO" debugDocumentVersioning = "YES" debugServiceExtension = "internal" allowLocationSimulation = "YES">
       <BuildableProductRunnable runnableDebuggingMode = "0">
-         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005A" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
+         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005C" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
       </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction buildConfiguration = "Release" shouldUseLaunchSchemeArgsEnv = "YES" savedToolIdentifier = "" useCustomWorkingDirectory = "NO" debugDocumentVersioning = "YES">
       <BuildableProductRunnable runnableDebuggingMode = "0">
-         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005A" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
+         <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "A1B2C3D4E5F600000000005C" BuildableName = "WallpaperMobile.app" BlueprintName = "WallpaperMobile" ReferencedContainer = "container:WallpaperMobile.xcodeproj"/>
       </BuildableProductRunnable>
    </ProfileAction>
    <AnalyzeAction buildConfiguration = "Debug"/>

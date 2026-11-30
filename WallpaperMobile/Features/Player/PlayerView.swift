@@ -8,12 +8,39 @@ import UIKit
 /// 定位 · 左半屏上下滑亮度 · 右半屏上下滑快退/快进 · 双指捏合缩放。iOS 不允许
 /// 应用设置系统音量，所以没有移植音量手势。播完后播放按钮变成「重播」。
 struct PlayerView: View {
-    let job: SavedItem
+    /// Where the pixels come from. Online items stream straight out of the Steam
+    /// depot through `WorkshopStreamLoader`, so nothing is written to disk.
+    enum Source {
+        case local(SavedItem)
+        case online(WorkshopItem)
+    }
+
+    let source: Source
+
+    init(job: SavedItem) { self.source = .local(job) }
+    init(online item: WorkshopItem) { self.source = .online(item) }
+
+    private var job: SavedItem? {
+        if case .local(let value) = source { return value }
+        return nil
+    }
+
+    private var onlineItem: WorkshopItem? {
+        if case .online(let value) = source { return value }
+        return nil
+    }
+
+    private var titleText: String {
+        if let job { return job.title.isEmpty ? "播放" : job.title }
+        return onlineItem?.title.isEmpty == false ? onlineItem!.title : "在线播放"
+    }
 
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
 
     @State private var player: AVPlayer?
+    /// Held so the resource loader outlives the request (AVFoundation does not).
+    @State private var streamLoader: WorkshopStreamLoader?
     @State private var isPlaying = false
     @State private var duration = 0.0
     @State private var position = 0.0
@@ -39,7 +66,7 @@ struct PlayerView: View {
     @State private var lastPersist = Date.distantPast
 
     private enum DragKind: Equatable { case seek, brightness, vertical }
-    private var url: URL { AppPaths.videoURL(id: job.id) }
+    private var url: URL? { job.map { AppPaths.videoURL(id: $0.id) } }
     private var speeds: [Double] { [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 3] }
 
     var body: some View {
@@ -94,7 +121,7 @@ struct PlayerView: View {
                     .frame(width: 48, height: 48).contentShape(Rectangle())
             }
             .buttonStyle(.plain).accessibilityLabel("返回")
-            Text(job.title.isEmpty ? "播放" : job.title)
+            Text(titleText)
                 .font(.system(size: 15, weight: .bold)).foregroundStyle(Palette.text)
                 .lineLimit(1).shadow(color: .black.opacity(0.6), radius: 4)
             Spacer(minLength: 8)
@@ -242,13 +269,17 @@ struct PlayerView: View {
 
     private func prepare() {
         guard player == nil else { return }
-        guard FileManager.default.fileExists(atPath: url.path) else {
+        if let onlineItem {
+            prepareStream(onlineItem)
+            return
+        }
+        guard let url, FileManager.default.fileExists(atPath: url.path) else {
             errorText = "视频可能已被移除，或此编码不受系统播放器支持。"
             return
         }
         let created = AVPlayer(playerItem: AVPlayerItem(url: url))
         player = created
-        let saved = job.playbackPosition
+        let saved = job?.playbackPosition ?? 0
         if saved > 0.5 {
             position = saved
             created.seek(to: CMTime(seconds: saved, preferredTimescale: 600),
@@ -259,12 +290,34 @@ struct PlayerView: View {
         applyRate()
     }
 
+    /// Online playback: hand AVFoundation a custom-scheme URL and let the loader
+    /// pull the required byte ranges out of the depot.
+    private func prepareStream(_ item: WorkshopItem) {
+        let downloader = app.downloads.streamDownloader
+        let loader = WorkshopStreamLoader(downloader: downloader, item: item, kind: item.inferredKind)
+        streamLoader = loader
+        let asset = AVURLAsset(url: loader.url)
+        asset.resourceLoader.setDelegate(loader, queue: DispatchQueue(label: "wm.stream.delegate"))
+        let created = AVPlayer(playerItem: AVPlayerItem(asset: asset))
+        player = created
+        created.play()
+        isPlaying = true
+        applyRate()
+    }
+
     private func loadDuration() async {
-        let asset = AVURLAsset(url: url)
+        let asset: AVURLAsset
+        if let current = player?.currentItem?.asset as? AVURLAsset {
+            asset = current
+        } else if let url {
+            asset = AVURLAsset(url: url)
+        } else {
+            return
+        }
         guard let value = try? await asset.load(.duration),
               value.seconds.isFinite, value.seconds > 0 else { return }
         duration = value.seconds
-        if job.playbackPosition >= duration - 0.5 { seek(to: 0) }
+        if (job?.playbackPosition ?? 0) >= duration - 0.5 { seek(to: 0) }
     }
 
     private func tick() async {
@@ -333,6 +386,8 @@ struct PlayerView: View {
     }
 
     private func persist(_ seconds: Double) {
+        // Streaming items are not part of the library, so there is nothing to save.
+        guard let job else { return }
         app.library.update(id: job.id) { item in
             item.playbackPosition = max(0, seconds)
         }

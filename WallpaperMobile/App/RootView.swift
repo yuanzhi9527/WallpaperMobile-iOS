@@ -64,6 +64,9 @@ struct RootView: View {
         .fullScreenCover(item: $app.playerRequest) { job in
             PlayerView(job: job)
         }
+        .fullScreenCover(item: $app.onlineRequest) { item in
+            PlayerView(online: item)
+        }
         .toastOverlay()
     }
 

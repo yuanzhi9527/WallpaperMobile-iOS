@@ -119,6 +119,7 @@ final class LibraryStore {
                             previewURL: item.previewURL,
                             kind: kind,
                             type: item.type)
+        job.contentHandle = item.contentHandle
         job.state = .queued
         job.total = item.fileSize
         job.createdAt = Date()

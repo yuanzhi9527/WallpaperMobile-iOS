@@ -52,28 +52,51 @@ final class AccountStore {
     // MARK: Session restore
 
     /// Called once at launch: if a token exists, silently restore the session.
+    ///
+    /// The token is looked up by a fixed keychain item (not by account name), and
+    /// the account name is only used for the logon message, so a missing or
+    /// renamed account can no longer hide a valid token.
     func restore() async {
         guard phase == .offline else { return }
         let account = Preferences.lastAccountName
-        guard !account.isEmpty, let token = KeychainStore.read(account: account) else { return }
+        guard let token = KeychainStore.read(account: account) else { return }
         isRestoring = true
         defer { isRestoring = false }
-        await connect(using: token, account: account, silent: true)
+
+        // One retry: a cold start often races the network stack coming up.
+        for attempt in 0..<2 {
+            if await attemptTokenLogon(token: token, account: account) { return }
+            if attempt == 0 {
+                try? await Task.sleep(nanoseconds: 1_200_000_000)
+            }
+        }
+        // Keep the token: it may simply be a transient failure, and a later
+        // foreground re-check can still succeed.
+        phase = .offline
+        NSLog("[WallpaperMobile] stored token could not be used: %@", lastError)
     }
 
-    private func connect(using token: String, account: String, silent: Bool) async {
+    /// Re-attempts a silent restore when the app returns to the foreground.
+    func restoreIfNeeded() async {
+        guard phase == .offline, !isBusy, !isRestoring else { return }
+        guard KeychainStore.read(account: Preferences.lastAccountName) != nil else { return }
+        await restore()
+    }
+
+    @discardableResult
+    private func attemptTokenLogon(token: String, account: String) async -> Bool {
         phase = .connecting
         do {
             try await session.logon(token: token, accountName: account)
             accountName = account
             phase = .loggedIn
             lastError = ""
+            return true
         } catch {
             phase = .offline
             lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-            if !silent {
-                KeychainStore.delete(account: account)
-            }
+            NSLog("[WallpaperMobile] token logon failed: %@", lastError)
+            return false
         }
     }
 

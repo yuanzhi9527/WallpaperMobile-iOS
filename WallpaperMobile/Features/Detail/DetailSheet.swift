@@ -455,7 +455,13 @@ struct DetailSheet: View {
             app.showAccount = true
             return
         }
-        app.toast.show("在线播放暂未接入此版本，请先下载后播放。")
+        guard current.isSupported else {
+            app.toast.show("这个作品类型 iOS 暂不支持播放。")
+            return
+        }
+        // The player streams depot byte ranges on demand, nothing is saved.
+        // Keep the sheet open underneath so closing the player returns here.
+        app.onlineRequest = current
     }
 
     private func errorText(_ error: Error) -> String {

@@ -13,7 +13,7 @@ struct DepotManifest {
         var linkTarget: String
     }
 
-    struct Chunk {
+    struct Chunk: Equatable {
         var id: Data              // 20-byte chunk id (sha)
         var checksum: UInt32      // Adler-32 of the uncompressed chunk
         var offset: UInt64

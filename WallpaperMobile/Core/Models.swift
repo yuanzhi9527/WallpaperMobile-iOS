@@ -147,6 +147,7 @@ struct FavoriteItem: Codable, Identifiable, Hashable {
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(itemId, forKey: .itemId)
+        try c.encode(contentHandle, forKey: .contentHandle)
         try c.encode(title, forKey: .title)
         try c.encode(previewURL, forKey: .previewUrl)
         try c.encode(descriptionText, forKey: .descriptionText)
@@ -177,6 +178,9 @@ enum DownloadState: String, Codable {
 struct SavedItem: Codable, Identifiable, Hashable {
     var id: String
     var itemId: UInt64 = 0
+    /// Steam manifest id (`hcontent_file`). Needed to resume a
+    /// download after a restart without another details round-trip.
+    var contentHandle: UInt64 = 0
     var title: String = ""
     var previewURL: String = ""
     var state: DownloadState = .queued
@@ -228,7 +232,7 @@ struct SavedItem: Codable, Identifiable, Hashable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, itemId, title, previewUrl, state, createdAt, savedAt, type, kind, size, done, total,
+        case id, itemId, contentHandle, title, previewUrl, state, createdAt, savedAt, type, kind, size, done, total,
              sha1, fileName, message, error, compatible, compatibilityReason, adapted, adaptationReport,
              converter, effects, playbackPosition, cancelRequested, discardRequested, wallpaperFit
     }
@@ -246,6 +250,7 @@ struct SavedItem: Codable, Identifiable, Hashable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = (try? c.decode(String.self, forKey: .id)) ?? UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         itemId = (try? c.decodeIfPresent(UInt64.self, forKey: .itemId)) ?? 0
+        contentHandle = (try? c.decodeIfPresent(UInt64.self, forKey: .contentHandle)) ?? 0
         title = (try? c.decodeIfPresent(String.self, forKey: .title)) ?? ""
         previewURL = (try? c.decodeIfPresent(String.self, forKey: .previewUrl)) ?? ""
         state = (try? c.decodeIfPresent(DownloadState.self, forKey: .state)) ?? .paused
@@ -276,6 +281,7 @@ struct SavedItem: Codable, Identifiable, Hashable {
         var c = encoder.container(keyedBy: CodingKeys.self)
         try c.encode(id, forKey: .id)
         try c.encode(itemId, forKey: .itemId)
+        try c.encode(contentHandle, forKey: .contentHandle)
         try c.encode(title, forKey: .title)
         try c.encode(previewURL, forKey: .previewUrl)
         try c.encode(state, forKey: .state)
