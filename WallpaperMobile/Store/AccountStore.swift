@@ -149,27 +149,30 @@ final class AccountStore {
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
         let name = result.accountName
-        var candidates = [result.refreshToken]
-        if !result.accessToken.isEmpty, result.accessToken != result.refreshToken {
-            candidates.append(result.accessToken)
-        }
         var lastFailure: Error?
-        for (index, token) in candidates.enumerated() where !token.isEmpty {
-            do {
-                try await session.logon(token: token, accountName: name)
-                if persistent {
-                    KeychainStore.save(token, account: name)
+        // At most two token candidates x two logon shapes: enough to identify
+        // the real combination without hammering Steam's login endpoint.
+        let tokens = result.candidates.prefix(2)
+        for candidate in tokens {
+            for includeAccountName in [true, false] {
+                do {
+                    try await session.logon(token: candidate.value,
+                                            accountName: name,
+                                            includeAccountName: includeAccountName)
+                    if persistent {
+                        KeychainStore.save(candidate.value, account: name)
+                    }
+                    Preferences.lastAccountName = name
+                    accountName = name
+                    phase = .loggedIn
+                    lastError = ""
+                    Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B 带账号名=\(includeAccountName)")
+                    return
+                } catch {
+                    lastFailure = error
+                    lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                    Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B 带账号名=\(includeAccountName)：\(lastError)")
                 }
-                Preferences.lastAccountName = name
-                accountName = name
-                phase = .loggedIn
-                lastError = ""
-                Log.info("账号", "登录成功（候选 token #\(index + 1)，\(token.count)B）")
-                return
-            } catch {
-                lastFailure = error
-                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                Log.warn("账号", "候选 token #\(index + 1) 登录失败：\(lastError)")
             }
         }
         phase = .offline

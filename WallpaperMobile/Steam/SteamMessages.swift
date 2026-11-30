@@ -200,7 +200,8 @@ enum SteamLogon {
     }
 
     static func tokenLogon(accountName: String, accessToken: String, loginID: UInt32,
-                           machineID: Data, machineName: String, cellID: UInt32) -> (header: SteamHeader, body: Data) {
+                           machineID: Data, machineName: String, cellID: UInt32,
+                           includeAccountName: Bool = true) -> (header: SteamHeader, body: Data) {
         var header = SteamHeader()
         header.steamID = 0
         var w = ProtoWriter()
@@ -214,9 +215,16 @@ enum SteamLogon {
         w.uint(5, 1771)
         w.string(6, "english")
         w.uint(7, UInt64(osTypeIOS))
-        w.bool(8, true)
+        // Steam answers invalidPassword when it sees an account name but no usable
+        // credential, so the account name and should_remember_password can be sent
+        // together or omitted together; both shapes are worth trying.
+        if includeAccountName {
+            w.bool(8, true)
+        }
         w.bytes(30, machineID)
-        w.string(50, accountName)
+        if includeAccountName {
+            w.string(50, accountName)
+        }
         w.string(96, machineName)
         w.bool(102, true)
         w.string(108, accessToken)
@@ -669,6 +677,10 @@ enum SteamAuthMessages {
         var refreshToken: String
         var accessToken: String
         var accountName: String
+        /// Every token-shaped field, most likely first.
+        var candidates: [ProtoReader.TextField] = []
+        /// Field/length inventory for the log (never the values).
+        var inventory: String = ""
     }
 
     /// Field numbers for the token have moved between Steam client versions,
@@ -676,11 +688,28 @@ enum SteamAuthMessages {
     /// plausible fields and let the caller try them in order.
     static func parsePoll(_ data: Data) -> PollResult {
         let r = ProtoReader(data)
+        let fields = ProtoReader.textFields(data)
+        // Prefer the documented fields, then everything else by field order.
+        let preferred = [3, 2, 4, 5, 7, 8]
+        var ordered: [ProtoReader.TextField] = []
+        var seen = Set<String>()
+        for number in preferred {
+            for field in fields where field.field == number && !seen.contains(field.value) {
+                seen.insert(field.value)
+                ordered.append(field)
+            }
+        }
+        for field in fields where !seen.contains(field.value) {
+            seen.insert(field.value)
+            ordered.append(field)
+        }
         return PollResult(
             newClientID: r.uint(1) ?? 0,
             refreshToken: r.string(3) ?? "",
             accessToken: r.string(2) ?? r.string(4) ?? "",
-            accountName: r.string(6) ?? ""
+            accountName: r.string(6) ?? "",
+            candidates: ordered,
+            inventory: ProtoReader.fieldSummary(data)
         )
     }
 }

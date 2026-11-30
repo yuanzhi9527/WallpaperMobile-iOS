@@ -143,6 +143,50 @@ struct ProtoReader {
         }
     }
 
+    /// One length-delimited field that decodes to printable ASCII.
+    struct TextField {
+        var field: Int
+        var value: String
+        var length: Int
+    }
+
+    /// Every length-delimited field whose payload is short, printable and
+    /// whitespace-free -- i.e. something that could be a token.
+    static func textFields(_ data: Data) -> [TextField] {
+        var result: [TextField] = []
+        var index = data.startIndex
+        let end = data.endIndex
+        while index < end {
+            guard let (key, afterKey) = readVarint(data, index) else { break }
+            index = afterKey
+            let field = Int(key >> 3)
+            let wire = Int(key & 7)
+            switch wire {
+            case 0:
+                guard let (_, next) = readVarint(data, index) else { return result }
+                index = next
+            case 1:
+                index += 8
+            case 2:
+                guard let (len, next) = readVarint(data, index) else { return result }
+                index = next
+                let count = Int(len)
+                if count >= 16, index + count <= end,
+                   let text = String(data: data[index..<(index + count)], encoding: .utf8),
+                   text.allSatisfy({ $0.isASCII && !$0.isWhitespace }) {
+                    result.append(TextField(field: field, value: text, length: count))
+                }
+                index += count
+            case 5:
+                index += 4
+            default:
+                return result
+            }
+            if index > end { break }
+        }
+        return result
+    }
+
     /// Lists `field:type(length)` without decoding values. Used to find out
     /// which field carries a token when a response layout is uncertain.
     /// Contents are never printed: only lengths, so tokens stay out of logs.
