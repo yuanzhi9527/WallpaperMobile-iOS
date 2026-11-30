@@ -126,13 +126,13 @@ python Tools\parse_swift.py
 产物核对（`python3 Tools/probe/fetch_ipa.py`）：
 
 ```
-size       : 1.42 MB
-sha256     : 58447111f8e15ec6e7be9a49fb4062874c4356f61f09c95ffd008e77b9d2e421
+size       : 1.45 MB
+sha256     : cb41bdd47bc7551e11c6b9e2390ae47bb8ef4c511f99c581179abd32d1c69177
 bundle id  : dev.workshopvideo.WallpaperMobile
 version    : 0.5.22 (1)
 min iOS    : 17.0
 platform   : iPhoneOS
-executable : 6.0 MB  magic cf fa ed fe (Mach-O 64)  arch arm64
+executable : 6.1 MB  magic cf fa ed fe (Mach-O 64)  arch arm64
 code signed: False   (正确：留给 Sideloadly 重签)
 provisioned: False
 ```
@@ -147,6 +147,19 @@ provisioned: False
 | 4 | `memset` 隐式声明 | `wm_gzip.c` 漏 `<string.h>` | 补头文件 |
 | 5 | arm64 链接失败（`_ZSTD_XXH64*` 未定义） | 单文件生成器漏了上游 `XXH_INLINE_ALL` 等宏，xxHash 变成外部符号 | 对齐上游 `zstddeclib-in.c` 的宏；加 CI 回归检查 |
 | 6 | 5 个单元测试失败 | 4 个是测试期望写错（上海时区 epoch、页码边界、excluded 优先级），1 个是模型真问题（`pan`/`motionMode` 可能矛盾） | 修测试 + 让 `normalized()` 统一 `motionMode` 与 `pan`/`gyro` |
+
+
+### 真机反馈的三个 bug（第二轮修复）
+
+| # | 现象 | 根因 | 修复 |
+| --- | --- | --- | --- |
+| 7 | 点「在线播放」只弹 在线播放暂未接入此版本 | 该按钮从未实现，只有一条 toast | 新增 WorkshopStreamLoader：用 AVAssetResourceLoader 按字节范围从 depot 取块，AVPlayer 边拉边播；PlayerView 增加 .online(WorkshopItem) 来源 |
+| 8 | 杀掉 App 重进后登录状态消失 | KeychainStore.save 忽略 OSStatus；侧载重签的应用常拿不到 keychain 权限（errSecMissingEntitlement）→ token 从未落盘。另外 token 以账号名为 key，账号为空时读不到 | token 改为固定 key（
+efreshToken）；校验 OSStatus 并在失败时写入 Application Support/credentials.token（NSFileProtectionCompleteUntilFirstUserAuthentication）；
+estore() 加一次重试，回到前台时再试一次；仍失败则退回匿名浏览 |
+| 9 | 下载报「该作品未提供 Steam 内容清单」 | DownloadManager 从 SavedItem 重建 WorkshopItem 时没有带 contentHandle，download() 的第一个守卫直接抛错，根本没走到 GetDetails | SavedItem 增加并持久化 contentHandle；download() 改为先取详情再判断，只有真的拿不到清单才报错 |
+
+新增 7 个单元测试固定住「字节范围→分块」的映射（StreamingTests）：越界、跨块、块边界、乱序块，以及容器类型白名单（WebM/AVI 明确拒绝）。
 
 ## 仍然未验证（需要在设备上做）
 
