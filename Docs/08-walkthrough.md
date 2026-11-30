@@ -46,7 +46,7 @@ Test-Path "D:\Users\zjw\Documents\deepseek-harness\default-workspace\wallpapermo
 
 ## 阶段 2 · 把工程推上去（2 分钟）
 
-工程目录里已经初始化好 git 并做过首次提交（commit `e9749b8`，102 个文件）。你只需要接上远端并推送。
+工程目录里已经初始化好 git 并做过提交（`git log --oneline` 可看到）。你只需要接上远端并推送。
 
 ```powershell
 cd D:\Users\zjw\Documents\deepseek-harness\default-workspace\wallpapermobile-ios

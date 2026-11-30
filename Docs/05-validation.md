@@ -85,22 +85,45 @@ python Tools/validate_project.py
 ```
 
 检查项：pbxproj 内对象引用完整性、源文件是否都进入 target、Swift 花括号/圆括号配平、
-U+FFFD 乱码、RootView 依赖的视图类型是否存在、模块 import 是否缺失。
+U+FFFD 乱码、RootView 依赖的视图类型是否存在、模块 import 是否缺失、重复类型声明。
 
 当前结果：`0 problems`（在最后一次生成工程后运行）。
+
+### 6. Swift 语法解析（真编译器，非自制检查）
+
+装了 Swift for Windows 6.4.3 之后，本机可以跑 Swift 的**语法解析器**：
+
+```powershell
+python Tools\parse_swift.py
+# using C:\Users\zjw\AppData\Local\Programs\Swift\Toolchains\6.4.3+Asserts\usr\bin\swift-frontend.exe
+# parsed 47 file(s), 0 failure(s)
+```
+
+`-parse` 是真编译器前端，能抓出自制脚本看不到的错误：闭包不配平、字符串字面量未闭合、
+参数列表缺逗号、泛型括号错位等。已用一个人为破坏的文件验证过它会报错（
+`error: expected '}' in struct`），不是"永远通过"的空检查。
+
+局限：`-parse` **不做类型检查**，所以"成员不存在 / 少 import / 类型不匹配"这类错误
+仍要靠 CI 的 `xcodebuild` 发现。
+
+### 7. 类型检查（本机不可用）
+
+试图在本机跑 `swiftc -typecheck` 需要 Windows 上的 Swift SDK + MSVC 头文件，结果因
+`x86intrin.h` 缺失（本机只有 VS2010 的头文件）而无法完成，`Tools/windows/shim/` 下留了
+一个 shim 供有完整 VS 的环境复用。**类型检查由 CI 的 macOS runner 承担**。
 
 ## 已编写、但需要在 macOS 上执行
 
 | 项目 | 命令 | 说明 |
 | --- | --- | --- |
-| 单元测试 | ⌘U 或 `xcodebuild test -scheme WallpaperMobile -destination 'platform=iOS Simulator,name=iPad Pro 13-inch (M4)'` | 4 个测试文件，覆盖查询/筛选/效果/清单解析 |
-| 编译 | `xcodebuild -scheme WallpaperMobile -destination generic/platform=iOS build` | 首次可能需要按 `02-build-and-run.md` 修少量错误 |
+| 单元测试 | ⌘U 或 `xcodebuild test -scheme WallpaperMobile -destination 'platform=iOS Simulator,...'` | 4 个测试文件，覆盖查询/筛选/效果/清单解析 |
+| 类型检查 + 编译 | `xcodebuild -scheme WallpaperMobile -destination generic/platform=iOS build` | 首次可能需要按 `02-build-and-run.md` 修少量错误 |
 | 编解码自检 | 启动应用（DEBUG） | `CodecSelfTest` 会解码 `Resources/CodecVectors` 里的 zstd/LZMA 向量，失败会弹提示 |
 
 ## 明确未验证（风险清单）
 
-1. **Xcode 编译**：没有 macOS，无法运行 `swiftc`。代码刻意限定在保守 API（见构建文档的
-   「编译错误速查」）。
+1. **类型检查 / 链接**：本机只能做到语法解析（47 个文件全部通过），没有跑过完整
+   `swiftc -typecheck` 与链接。首次 CI 构建仍可能出现"成员不存在 / 类型不匹配"类错误。
 2. **CDN 下载全链路**：需要拥有 Wallpaper Engine 的 Steam 账号。协议按 JavaSteam +
    DepotDownloader 的语义实现并逐字段核对 protobuf，但**没有跑通真实下载**。
 3. **LZMA/zstd 运行时**：源码编译通过，解码正确性只能靠设备自检或 `wmtest`。

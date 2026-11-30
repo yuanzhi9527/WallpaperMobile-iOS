@@ -44,8 +44,10 @@ MIT 许可的 Java 源码做原生重写**。哪些逻辑能 1:1 照搬、哪些
 
 ## 快速开始
 
-**没有 Mac？** 不需要。用 GitHub Actions 的 macOS 机器编译，回到 Windows 用 Apple ID 签名安装到 iPad：
-步骤见 [没有 Mac 怎么构建和安装](Docs/07-build-without-mac.md)。
+**没有 Mac？** 不需要。用 GitHub Actions 的 macOS 机器编译，回到 Windows 用 Apple ID 签名安装到 iPad。
+
+- **一步步照着做**：[完整操作手册](Docs/08-walkthrough.md)（从建仓库到 iPad 上跑起来，10 个阶段）
+- 只想看原理和取舍：[没有 Mac 怎么构建和安装](Docs/07-build-without-mac.md)
 
 有一台 Mac 时：
 
@@ -90,6 +92,7 @@ Docs/          移植报告、构建说明、平台限制、路线图、规格�
 | --- | --- |
 | [移植报告](Docs/01-port-report.md) | APK 勘察、协议线上验证、1:1 移植清单、风险登记册 |
 | [构建与运行](Docs/02-build-and-run.md) | Xcode 设置、常见编译/运行错误、iPad 验收清单 |
+| [**完整操作手册**](Docs/08-walkthrough.md) | **从零到 iPad 安装：建仓库、跑 CI、签名、验收、续签、排错** |
 | [没有 Mac 怎么构建](Docs/07-build-without-mac.md) | GitHub Actions 编译 + Windows 签名安装（免费 Apple ID 也可） |
 | [iOS 平台限制](Docs/03-ios-limits.md) | 为什么没有动态壁纸、替代设计、评审注意 |
 | [路线图](Docs/04-roadmap.md) | P1.5 设备验证项、P2 场景引擎拆解、P3 |
