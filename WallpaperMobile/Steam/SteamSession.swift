@@ -593,7 +593,9 @@ actor SteamSession {
 
     /// Polls until Steam hands back a refresh token (device confirmation or
     /// after a guard code). Times out after three minutes.
-    func pollAuthorization() async throws -> (accountName: String, refreshToken: String) {
+    /// Returns the whole poll result so the caller can try more than one token
+    /// candidate (the token field number has been observed to vary).
+    func pollAuthorization() async throws -> SteamAuthMessages.PollResult {
         guard var auth = pendingAuth else { throw SteamError.auth(.fail) }
         let deadline = Date().addingTimeInterval(180)
         var lastError: Error?
