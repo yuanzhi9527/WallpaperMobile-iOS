@@ -124,10 +124,12 @@ final class LogSink: @unchecked Sendable {
     // MARK: File mirror
 
     private static var directory: URL {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory,
-                                            in: .userDomainMask).first
+        // Documents (not Application Support) so the log is reachable from the
+        // Files app and from desktop tools such as 爱思助手 / iMazing, which is
+        // how a bug report gets to us in full instead of as screenshots.
+        let base = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return base.appendingPathComponent("WallpaperMobile/logs", isDirectory: true)
+        return base.appendingPathComponent("logs", isDirectory: true)
     }
 
     static var fileURL: URL? {
