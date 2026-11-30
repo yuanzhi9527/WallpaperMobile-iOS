@@ -44,6 +44,13 @@ jobs:
           test -s WallpaperMobile/ThirdParty/zstd_single.c
           test -s WallpaperMobile/ThirdParty/wm_codecs.c
           test -s WallpaperMobile/ThirdParty/wm_gzip.c
+      - name: 生成物回归（xxHash 必须内联，否则 arm64 链接失败）
+        run: |
+          # 回归用例：曾经因为丢了 XXH_INLINE_ALL，zstd 产生外部 ZSTD_XXH64
+          # 符号，编译通过但链接失败。这里在 Linux 上提前发现。
+          grep -q "define XXH_INLINE_ALL" WallpaperMobile/ThirdParty/zstd_single.c \
+            || { echo "zstd_single.c 缺少 XXH_INLINE_ALL"; exit 1; }
+          python3 Tools/vendor_codecs.py --check-only
 
   build:
     name: 构建未签名 IPA
@@ -92,9 +99,25 @@ jobs:
             echo "- Xcode：$(xcodebuild -version | head -1)"
             echo "- 提交：\`${GITHUB_SHA}\`"
             echo
+            echo "## 编译错误（error:）"
             echo '```text'
             grep -E "error:" "$CI_LOGS/build.log" 2>/dev/null | sed 's/^ *//' | sort -u | head -150 \
               || echo "(没有 error: 行)"
+            echo '```'
+            echo
+            echo "## 链接错误（Undefined symbols / ld:）"
+            echo '```text'
+            # 链接失败的细节通常只在 ld 的 "Undefined symbols" 段里，
+            # 那条 "linker command failed" 本身没有任何信息量。
+            awk '/Undefined symbols for architecture/{flag=1} flag{print} /^ld: symbol\(s\) not found/{if(flag) exit}' \
+              "$CI_LOGS/build.log" | head -80 || true
+            grep -E "^ld: |library not found|framework not found|duplicate symbol" "$CI_LOGS/build.log" \
+              | sed 's/^ *//' | sort -u | head -40 || true
+            echo '```'
+            echo
+            echo "## 上下文（最后一个失败任务前后 60 行）"
+            echo '```text'
+            grep -n -E "^(CompileC|Ld|error:|ld: )" "$CI_LOGS/build.log" | tail -5 || true
             echo '```'
           } > "$CI_LOGS/errors.md"
           cat "$CI_LOGS/errors.md"
