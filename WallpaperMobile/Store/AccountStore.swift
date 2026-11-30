@@ -139,6 +139,7 @@ final class AccountStore {
 
     @discardableResult
     private func attemptTokenLogon(token: String, account: String) async -> Bool {
+        guard !(await session.isAuthenticating) else { return false }
         phase = .connecting
         do {
             // A stale socket left over from the auth flow rejects a second logon,
@@ -162,6 +163,7 @@ final class AccountStore {
     // MARK: Public browsing
 
     func browsePublicly(force: Bool = false) async {
+        guard !(await session.isAuthenticating) else { return }
         if !force, canBrowse { return }
         if !force, phase == .anonymous || phase == .loggedIn { return }
         isBusy = true
@@ -184,6 +186,8 @@ final class AccountStore {
     /// Ensures a usable session before a query. Reconnects when the socket died
     /// while the app was in the background instead of failing the request.
     func ensureBrowsing() async {
+        // A password login owns the connection; do not disturb it.
+        guard !(await session.isAuthenticating) else { return }
         await refreshSocketState()
         if canBrowse { return }
         if KeychainStore.hasStoredToken {

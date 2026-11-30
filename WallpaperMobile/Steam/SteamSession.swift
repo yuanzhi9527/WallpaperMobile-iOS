@@ -11,6 +11,14 @@ enum SteamError: LocalizedError {
     case cancelled
     case denied(String)
 
+    /// Transport-level failures where a reconnect + retry is safe.
+    var isRecoverable: Bool {
+        switch self {
+        case .notConnected, .transport: return true
+        default: return false
+        }
+    }
+
     var errorDescription: String? {
         switch self {
         case .notConnected: return "尚未连接 Steam。"
@@ -79,6 +87,14 @@ actor SteamSession {
     private(set) var heartbeatSeconds: Int32 = 9
     private(set) var status: SteamStatus = .offline
 
+    /// Bumped every time a socket is opened. A receiver only reacts to a
+    /// failure if it still belongs to the current connection, otherwise a
+    /// late error from a replaced socket would null the new one.
+    private var connectionGeneration = 0
+
+    /// True while a password/guard-code flow is waiting for Steam.
+    var isAuthenticating: Bool { pendingAuth != nil }
+
     /// Invoked when the transport drops, so the UI can stop claiming "已登录".
     private var transportLostHandler: (@Sendable () -> Void)?
 
@@ -139,7 +155,34 @@ actor SteamSession {
     }
 
     func disconnect() async {
+        // A password login owns the connection; a background refresh must
+        // not kill it (that produced "尚未连接 Steam" on the guard-code sheet).
+        guard pendingAuth == nil else {
+            Log.warn("Steam", "登录进行中，忽略断线请求")
+            return
+        }
         await reset()
+    }
+
+    /// Tears the socket down without touching `pendingAuth`, then lets the
+    /// next `call` reconnect. Used to retry a request after suspension.
+    private func hardReconnect() async {
+        connectionGeneration &+= 1
+        receiver?.cancel()
+        receiver = nil
+        heartbeat?.cancel()
+        heartbeat = nil
+        socket?.cancel(with: .goingAway, reason: nil)
+        socket = nil
+        for (_, continuation) in pending {
+            continuation.resume(throwing: SteamError.transport("正在重连，请重试。"))
+        }
+        pending.removeAll()
+        if let waiter = logonWaiter {
+            waiter.resume(throwing: SteamError.transport("正在重连，请重试。"))
+            logonWaiter = nil
+        }
+        status = .offline
     }
 
     private func hosts() -> [String] {
@@ -184,13 +227,15 @@ actor SteamSession {
         task.resume()
         socket = task
         closed = false
+        connectionGeneration &+= 1
+        let generation = connectionGeneration
         lastPacketAt = Date()
-        startReceiver()
+        startReceiver(generation: generation)
         try await send(EMSG: .clientHello, header: SteamHeader(steamID: 0), body: SteamLogon.hello())
         startHeartbeat()
     }
 
-    private func startReceiver() {
+    private func startReceiver(generation: Int) {
         receiver?.cancel()
         receiver = Task { [weak self] in
             guard let self else { return }
@@ -209,7 +254,7 @@ actor SteamSession {
                         break
                     }
                 } catch {
-                    await self.handleDisconnect(error)
+                    await self.handleDisconnect(error, generation: generation)
                     return
                 }
             }
@@ -219,7 +264,9 @@ actor SteamSession {
     private var isClosed: Bool { closed }
     private var currentSocket: URLSessionWebSocketTask? { socket }
 
-    private func handleDisconnect(_ error: Error) async {
+    private func handleDisconnect(_ error: Error, generation: Int) async {
+        // A stale receiver must not clear the socket that replaced it.
+        guard generation == connectionGeneration else { return }
         let hadSocket = socket != nil
         socket = nil
         steamID = 0
@@ -419,6 +466,16 @@ actor SteamSession {
             return data
         } catch {
             Log.error("Steam", "\(method) 失败：\(error.localizedDescription)")
+            // iOS closes the WebSocket while the app is suspended, e.g. when
+            // the user switches to Mail to read a guard code. Reconnect and
+            // retry once: every unified call we make is a read.
+            if let steamError = error as? SteamError, steamError.isRecoverable {
+                Log.warn("Steam", "\(method) 连接异常，重连后重试一次")
+                await hardReconnect()
+                let data = try await callUnlogged(method, request, timeout: timeout)
+                Log.info("Steam", "\(method) 重试成功")
+                return data
+            }
             throw error
         }
     }
