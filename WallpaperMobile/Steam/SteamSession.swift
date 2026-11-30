@@ -350,7 +350,8 @@ actor SteamSession {
         status = .anonymous
     }
 
-    func logon(token: String, accountName: String, includeAccountName: Bool = true) async throws {
+    func logon(token: String, accountName: String, includeAccountName: Bool = true,
+               tokenField: Int = 108, clientInstanceID: UInt64? = nil) async throws {
         // The auth flow above used its own (anonymous) connection. Logging
         // on again over it is what produced InvalidParam (EResult 8).
         await reset()
@@ -362,7 +363,9 @@ actor SteamSession {
             machineID: DeviceIdentity.machineID,
             machineName: DeviceIdentity.machineName,
             cellID: cellID,
-            includeAccountName: includeAccountName
+            includeAccountName: includeAccountName,
+            tokenField: tokenField,
+            clientInstanceID: clientInstanceID
         )
         try await performLogon(header: header, body: body)
         status = .loggedIn(name: accountName)

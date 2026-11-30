@@ -201,7 +201,9 @@ enum SteamLogon {
 
     static func tokenLogon(accountName: String, accessToken: String, loginID: UInt32,
                            machineID: Data, machineName: String, cellID: UInt32,
-                           includeAccountName: Bool = true) -> (header: SteamHeader, body: Data) {
+                           includeAccountName: Bool = true,
+                           tokenField: Int = 108,
+                           clientInstanceID: UInt64? = nil) -> (header: SteamHeader, body: Data) {
         var header = SteamHeader()
         header.steamID = 0
         var w = ProtoWriter()
@@ -227,7 +229,10 @@ enum SteamLogon {
         }
         w.string(96, machineName)
         w.bool(102, true)
-        w.string(108, accessToken)
+        if let clientInstanceID {
+            w.uint(100, clientInstanceID)
+        }
+        w.string(tokenField, accessToken)
         return (header, w.data)
     }
 

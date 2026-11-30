@@ -149,16 +149,31 @@ final class AccountStore {
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
         let name = result.accountName
+
+        // First: ask Steam what these tokens actually are. ud decides whether
+        // CMsgClientLogon can accept them at all, and that is the one fact we have
+        // not been able to see from the device until now.
+        for candidate in result.candidates.prefix(2) {
+            let description = await SteamTokenInspector.describe(candidate.value)
+            Log.info("账号", "token field=\(candidate.field) \(candidate.length)B → \(description)")
+        }
+
+        // Then try the remaining plausible shapes. ccess_token is documented at
+        // field 108; one working implementation puts it at 111, and a real Steam
+        // client also sends client_instance_id.
+        let shapes: [(field: Int, instanceID: Bool, label: String)] = [
+            (111, false, "field111"),
+            (108, true, "field108+instance")
+        ]
         var lastFailure: Error?
-        // At most two token candidates x two logon shapes: enough to identify
-        // the real combination without hammering Steam's login endpoint.
-        let tokens = result.candidates.prefix(2)
-        for candidate in tokens {
-            for includeAccountName in [true, false] {
+        for candidate in result.candidates.prefix(2) {
+            for shape in shapes {
                 do {
                     try await session.logon(token: candidate.value,
                                             accountName: name,
-                                            includeAccountName: includeAccountName)
+                                            includeAccountName: true,
+                                            tokenField: shape.field,
+                                            clientInstanceID: shape.instanceID ? UInt64.random(in: 1...UInt64.max) : nil)
                     if persistent {
                         KeychainStore.save(candidate.value, account: name)
                     }
@@ -166,12 +181,12 @@ final class AccountStore {
                     accountName = name
                     phase = .loggedIn
                     lastError = ""
-                    Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B 带账号名=\(includeAccountName)")
+                    Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B \(shape.label)")
                     return
                 } catch {
                     lastFailure = error
                     lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                    Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B 带账号名=\(includeAccountName)：\(lastError)")
+                    Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B \(shape.label)：\(lastError)")
                 }
             }
         }
