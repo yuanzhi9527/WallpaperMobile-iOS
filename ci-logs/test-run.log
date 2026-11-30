@@ -30,9 +30,9 @@ CreateBuildDescription
 
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
 
-ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
-
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
 
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
@@ -40,12 +40,8 @@ ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/acto
 
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
-Build description signature: bdaf665e3af942e8c0aed9a4bbb602e9
-Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/XCBuildData/bdaf665e3af942e8c0aed9a4bbb602e9.xcbuilddata
-ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
-    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
-
+Build description signature: 3b16495761372d31668d0fcf79b50ff3
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/XCBuildData/3b16495761372d31668d0fcf79b50ff3.xcbuilddata
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products
@@ -54,13 +50,17 @@ CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Wallpaper
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex
 
-WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile-e52998ff4bcfc91f99bed7f065e9bdc1-VFS-iphonesimulator/all-product-headers.yaml
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
-    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile-e52998ff4bcfc91f99bed7f065e9bdc1-VFS-iphonesimulator/all-product-headers.yaml
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
 
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile-e52998ff4bcfc91f99bed7f065e9bdc1-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile-e52998ff4bcfc91f99bed7f065e9bdc1-VFS-iphonesimulator/all-product-headers.yaml
 
 CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
@@ -74,13 +74,13 @@ CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/Wallpaper
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile.xcodeproj
     builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
 
-WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.hmap (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.hmap
-
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/empty-WallpaperMobileTests.plist (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/empty-WallpaperMobileTests.plist
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.hmap (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.hmap
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyStaticMetadataFileList (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -130,13 +130,13 @@ WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMo
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-OutputFileMap.json
 
-WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.hmap (in target 'WallpaperMobile' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.hmap
-
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyStaticMetadataFileList (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.hmap (in target 'WallpaperMobile' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.hmap
 
 WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyMetadataFileList (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -195,13 +195,13 @@ WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMo
     write-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
 -target arm64-apple-ios17.0-simulator '-std=gnu17' -fmodules -gmodules '-fmodules-cache-path=/Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex' -fpascal-strings -O0 -fno-common '-DDEBUG=1' -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -g -iquote /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-generated-files.hmap -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-own-target-headers.hmap -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-all-target-headers.hmap -iquote /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-project-headers.hmap -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/include -I/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources-normal/arm64 -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources/arm64 -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources -F/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator
 
-MkDir /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest
-
 MkDir /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest
 
 MkDir /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Frameworks (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -302,27 +302,27 @@ SwiftDriver WallpaperMobile normal arm64 com.apple.xcode.tools.swift.compiler (i
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name WallpaperMobile -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile-Swift.h -import-objc-header /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/WallpaperMobile-Bridging-Header.h -working-directory /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS -experimental-emit-module-separately -disable-cmo
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrauth-CZL36FG0U9UDJOEX9L3FXUWIA.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-33CWZXW11OZOMTWZRLCD0C8RL.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrcheck-6MBIPEOAY3QFNOGD7KTTMFJDP.pcm
 
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-6LCDW2X4QH61HTTYRGLQBESQW.pcm
+
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stddef-7E87Y9J0BNCH4XX2IAP5XDESI.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdarg-80ZVKY6E4LAN7AUQTEVS4RY7V.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DeveloperToolsSupport-33CWZXW11OZOMTWZRLCD0C8RL.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_AvailabilityInternal-4V57YXGECA9I7A18YE4AZ18UT.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ptrauth-CZL36FG0U9UDJOEX9L3FXUWIA.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_SwiftConcurrencyShims-8BG66MPCCFZ034WL46G8AIOMU.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdbool-1UXPX3B11292KP95VIAL067GG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation1-3G1G2HIAH6SIFQYIS4IGRG9K5.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdarg-80ZVKY6E4LAN7AUQTEVS4RY7V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_AvailabilityInternal-4V57YXGECA9I7A18YE4AZ18UT.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_float-6MDK9TTC7Y990V1SQ766WW7N3.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/SwiftShims-6LCDW2X4QH61HTTYRGLQBESQW.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation1-3G1G2HIAH6SIFQYIS4IGRG9K5.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ExtensionFoundation-CXYWUSQ9TKWVS8IQZEJIA1KEN.pcm
 
@@ -330,112 +330,112 @@ SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/D
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_limits-2GYMI6Y6AKJGFCC0QMUX60YK3.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/sys_types-5QLYYOGRMBZAAHJJMAP88HZNN.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdint-1OVBP598DZ3VJ55SGHRZ1C4D9.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_tgmath-2Z1ASP3VD7IZJNZW2BCQAV4TS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdint-1OVBP598DZ3VJ55SGHRZ1C4D9.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/sys_types-5QLYYOGRMBZAAHJJMAP88HZNN.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_DarwinFoundation3-C8UVO5ZVDG973VE3DX4T12OBK.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-DR6RSGL8IBBY2GG5306ZP0H13.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_stdatomic-2XZ8UROLTLCI13Y1JP6QH2LP0.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CommonCrypto-825XGA16BD8ISKYY2TS171FKQ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_intrinsics-DR6RSGL8IBBY2GG5306ZP0H13.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_Builtin_inttypes-4Z6A8UX8B0YZJH0KTX924DI7X.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/simd-DBMJFF248XW8DXTA4QUHZJ1WZ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CommonCrypto-825XGA16BD8ISKYY2TS171FKQ.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Darwin-6ZVD5NW04TCIQZ8726EP05A39.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/simd-DBMJFF248XW8DXTA4QUHZJ1WZ.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/MachO-4CQBMVXBOKSK2C9Z6XSTZSW3S.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ObjectiveC-2IRV0CDRUFRYGXQH66GKVC4XR.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Spatial-1LRC6TAWALEGJUK2Q5BJGPWS5.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_object-2758PO7LAOX6UMJPKISAZH9YU.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os_workgroup-BWFEHK3FDZ9DKOBII1N6WWDLI.pcm
 
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Spatial-1LRC6TAWALEGJUK2Q5BJGPWS5.pcm
+
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Dispatch-43L2DSGUH8RHE0QR4Q83CQF9C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/dnssd-EMZ5FTLAWBHNNLCX8V0L0GE69.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreFoundation-AJWFL3GD51D9IUVH2LV6D6HP2.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/XPC-CPXSBW94ITF2WX3R678JNHCYF.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/dnssd-EMZ5FTLAWBHNNLCX8V0L0GE69.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/os-BDOG33IB6KQOBMDJOUNVF3T9M.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CFNetwork-ASE9SLVVXF6GUCM7S844D8K9C.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreAudioTypes-4LR6M65Z6YLB8E9JBZXJ6H09C.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Security-54VT4O3II9P0ST7N8CF014ESH.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreGraphics-CTHKLL96U3DCYFOSTO6MXH930.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreAudio-1JHUEYMCOMZUR5TXZ7EC9OWP5.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Security-54VT4O3II9P0ST7N8CF014ESH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Foundation-7HFQENLCUQJQREKF9ZLJ50PC5.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CFNetwork-ASE9SLVVXF6GUCM7S844D8K9C.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/ImageIO-6PBSX0EYTP8X400C9MG4LADUX.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreText-F58TJC839JZB2DJ01TC1Z4YHL.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_LocationEssentials-4KKALQ8I5LIQIUYGQ6XKCZ7U.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Foundation-7HFQENLCUQJQREKF9ZLJ50PC5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Accessibility-6FG87DK9SPI4T0QHFCHM4NFZE.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreAudioTypes-4LR6M65Z6YLB8E9JBZXJ6H09C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreAudio-1JHUEYMCOMZUR5TXZ7EC9OWP5.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreMIDI-SLA7BSRTVLMKU05GD72WRKK7.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/IOSurface-4C7FWRJH8NB3N52BUKSWZONAS.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Network-DEXPE07AE5VZXCGTBVE1AVZK0.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Metal-52IQ97TX69Z6C2TZ3UKJUJSXC.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreData-EVB5CDSP53FTVTC07TU1YORII.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreTransferable-5JEXE1NIWJVMJ3EYIBJBURR9K.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/AVRouting-7X01VG0PO9Z9KLVXFMAE6TCK3.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DataDetection-1TMDP7GX8NWQVAM8USPT5JMD3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Network-DEXPE07AE5VZXCGTBVE1AVZK0.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UniformTypeIdentifiers-2S1BDQTEKO5TI7VAWKY25YF5F.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreData-EVB5CDSP53FTVTC07TU1YORII.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIUtilities-202TAD0X89CDF4MKIHELUTP14.pcm
-
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OSLog-BP9Q4EAVMM7Y34WGM0BO48XTJ.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Symbols-D5QQG547RCDBUN3J9S5LKUM2S.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/FileProvider-DV9JY4DMOYOUNB5ZGBVDL2JXP.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreLocation-DMAPPBH0GUP37EDJ0RNGZIA4E.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/OpenGLES-6KMO59LISEY5AL07BUBBCDPOH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/AudioToolbox-9OOJFSBLQZAU69WU1612XHP5P.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UIUtilities-202TAD0X89CDF4MKIHELUTP14.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Accessibility-6FG87DK9SPI4T0QHFCHM4NFZE.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/UserNotifications-5GKI6XQ86U8Q1TD2H7CXMXQDD.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/DataDetection-1TMDP7GX8NWQVAM8USPT5JMD3.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/IOSurface-4C7FWRJH8NB3N52BUKSWZONAS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreVideo-2QKOEU1UUQKSK5VD1NT1IIWO0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/FileProvider-DV9JY4DMOYOUNB5ZGBVDL2JXP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/_LocationEssentials-4KKALQ8I5LIQIUYGQ6XKCZ7U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Symbols-D5QQG547RCDBUN3J9S5LKUM2S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Metal-52IQ97TX69Z6C2TZ3UKJUJSXC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/AudioToolbox-9OOJFSBLQZAU69WU1612XHP5P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreLocation-DMAPPBH0GUP37EDJ0RNGZIA4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/AVRouting-7X01VG0PO9Z9KLVXFMAE6TCK3.pcm
 
 LinkAssetCatalog /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Assets.xcassets (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app --plist-output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/AppIcon76x76@2x~ipad.png (in target 'WallpaperMobile' from project 'WallpaperMobile')
 note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Assets.car (in target 'WallpaperMobile' from project 'WallpaperMobile')
 note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/AppIcon60x60@2x.png (in target 'WallpaperMobile' from project 'WallpaperMobile')
-note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/AppIcon76x76@2x~ipad.png (in target 'WallpaperMobile' from project 'WallpaperMobile')
 
 ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Info.plist /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Info.plist (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-infoPlistUtility /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/assetcatalog_generated_info.plist -o /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreVideo-2QKOEU1UUQKSK5VD1NT1IIWO0.pcm
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/CoreImage-4X56MDIG2UE4ZR59NHN6BRBCR.pcm
 
@@ -461,13 +461,8 @@ SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'WallpaperM
 
 SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'WallpaperMobile' from project 'WallpaperMobile')
 
-SwiftEmitModule normal arm64 Emitting\ module\ for\ WallpaperMobile (in target 'WallpaperMobile' from project 'WallpaperMobile')
-
-EmitSwiftModule normal arm64 (in target 'WallpaperMobile' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    
-
 SwiftCompile normal arm64 Compiling\ CommentsSheet.swift,\ DetailSheet.swift,\ DiscoverView.swift,\ FilterSheet.swift,\ AmbientPickerSheet.swift,\ AmbientWallpaperView.swift,\ LivePhotoBuilder.swift,\ WallpaperExporter.swift,\ FavoritesView.swift,\ PlayerView.swift,\ SavedView.swift,\ AboutSheet.swift,\ GeneralSettingsSheet.swift,\ EffectPanelView.swift,\ WallpaperSetupView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Detail/CommentsSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Detail/DetailSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Discover/DiscoverView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Discover/FilterSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Display/AmbientPickerSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Display/AmbientWallpaperView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Export/LivePhotoBuilder.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Export/WallpaperExporter.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Favorites/FavoritesView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Player/PlayerView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Saved/SavedView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Settings/AboutSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Settings/GeneralSettingsSheet.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Setup/EffectPanelView.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Setup/WallpaperSetupView.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
+
 SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Detail/CommentsSheet.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
@@ -537,6 +532,12 @@ SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile
     
 
 SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Features/Setup/WallpaperSetupView.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ WallpaperMobile (in target 'WallpaperMobile' from project 'WallpaperMobile')
+
+EmitSwiftModule normal arm64 (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
 
@@ -714,13 +715,13 @@ SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/Wal
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/DerivedSources/WallpaperMobile-Swift.h
 
-Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftdoc (in target 'WallpaperMobile' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftdoc
-
 Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftmodule (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftdoc (in target 'WallpaperMobile' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.swiftdoc
 
 Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.abi.json (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -843,9 +844,9 @@ SwiftDriver WallpaperMobileTests normal arm64 com.apple.xcode.tools.swift.compil
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-1IBJEV88IV4O76XEROAU7LMQO.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-4PFF5ZKVQYHHD5LICWBGLHCHO.pcm
-
 SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2UTKUQ40L7Q1H.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-4PFF5ZKVQYHHD5LICWBGLHCHO.pcm
 
 SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-2NCIBZJYL0EAL.swiftmodule
 
@@ -855,9 +856,9 @@ EmitSwiftModule normal arm64 (in target 'WallpaperMobileTests' from project 'Wal
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
 
-SwiftCompile normal arm64 Compiling\ WeFiltersTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 Compiling\ WorkshopQueryTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
 
-SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
 
@@ -867,15 +868,11 @@ SwiftDriver\ Compilation\ Requirements WallpaperMobileTests normal arm64 com.app
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name WallpaperMobileTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-Swift.h -working-directory /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS -experimental-emit-module-separately -disable-cmo
 
-SwiftDriverJobDiscovery normal arm64 Compiling WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftDriverJobDiscovery normal arm64 Compiling AppModel.swift, RemoteImage.swift, RootView.swift, Theme.swift, Toast.swift, WallpaperMobileApp.swift, EffectOptions.swift, Formatting.swift, Models.swift, Persistence.swift, WeFilters.swift, WorkshopQuery.swift, AccountSheet.swift, Feedback.swift, WorkshopCard.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
 
-SwiftCompile normal arm64 Compiling\ EffectOptionsTests.swift,\ ProtoTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/EffectOptionsTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 Compiling\ WeFiltersTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
 
-SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/EffectOptionsTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    
-
-SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
 
@@ -883,7 +880,7 @@ SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/Wal
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources/WallpaperMobileTests-Swift.h
 
-SwiftDriverJobDiscovery normal arm64 Compiling EffectOptionsTests.swift, ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftDriverJobDiscovery normal arm64 Compiling WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
 
 Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobileTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.swiftmodule (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -901,19 +898,23 @@ Copy /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfg
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobileTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
 
-SwiftCompile normal arm64 Compiling\ WorkshopQueryTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 Compiling\ EffectOptionsTests.swift,\ ProtoTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/EffectOptionsTests.swift /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
 
-SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/EffectOptionsTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     
 
-SwiftDriverJobDiscovery normal arm64 Compiling WorkshopQueryTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+SwiftCompile normal arm64 /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobileTests/ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling WeFiltersTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EffectOptionsTests.swift, ProtoTests.swift (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
 
 SwiftDriver\ Compilation WallpaperMobileTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name WallpaperMobileTests -Onone -enforce-exclusivity\=checked @/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-Swift.h -working-directory /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling AppModel.swift, RemoteImage.swift, RootView.swift, Theme.swift, Toast.swift, WallpaperMobileApp.swift, EffectOptions.swift, Formatting.swift, Models.swift, Persistence.swift, WeFilters.swift, WorkshopQuery.swift, AccountSheet.swift, Feedback.swift, WorkshopCard.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
 
 SwiftDriverJobDiscovery normal arm64 Compiling CommentsSheet.swift, DetailSheet.swift, DiscoverView.swift, FilterSheet.swift, AmbientPickerSheet.swift, AmbientWallpaperView.swift, LivePhotoBuilder.swift, WallpaperExporter.swift, FavoritesView.swift, PlayerView.swift, SavedView.swift, AboutSheet.swift, GeneralSettingsSheet.swift, EffectPanelView.swift, WallpaperSetupView.swift (in target 'WallpaperMobile' from project 'WallpaperMobile')
 
@@ -934,22 +935,22 @@ Ld /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwy
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile-ExecutorLinkFileList-normal-arm64.txt /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile.debug.dylib -o /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile
 
-ExtractAppIntentsMetadata (in target 'WallpaperMobile' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.wuM18x/Metal.xctoolchain --module-name WallpaperMobile --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier dev.workshopvideo.WallpaperMobile --output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-11-30 09:46:08.365 appintentsmetadataprocessor[4195:15180] Starting appintentsmetadataprocessor export
-2026-11-30 09:46:08.373 appintentsmetadataprocessor[4195:15180] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
-
 CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.wuM18x/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.IHMdjX/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'WallpaperMobile' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.IHMdjX/Metal.xctoolchain --module-name WallpaperMobile --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier dev.workshopvideo.WallpaperMobile --output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/Objects-normal/arm64/WallpaperMobile.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-30 10:01:20.671 appintentsmetadataprocessor[2854:11747] Starting appintentsmetadataprocessor export
+2026-11-30 10:01:20.676 appintentsmetadataprocessor[2854:11747] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 AppIntentsSSUTraining (in target 'WallpaperMobile' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/ssu --bundle-id dev.workshopvideo.WallpaperMobile --product-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobile.build/WallpaperMobile.DependencyMetadataFileList --archive-ssu-assets
-2026-11-30 09:46:08.418 appintentsnltrainingprocessor[4196:15183] Parsing options for appintentsnltrainingprocessor
-2026-11-30 09:46:08.420 appintentsnltrainingprocessor[4196:15183] No AppShortcuts found - Skipping.
+2026-11-30 10:01:20.712 appintentsnltrainingprocessor[2855:11754] Parsing options for appintentsnltrainingprocessor
+2026-11-30 10:01:20.713 appintentsnltrainingprocessor[2855:11754] No AppShortcuts found - Skipping.
 
 ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/empty-WallpaperMobileTests.plist (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -959,22 +960,22 @@ Ld /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwy
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.swiftmodule @/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/WallpaperMobile.debug.dylib -o /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/WallpaperMobileTests
 
-CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
-    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/WallpaperMobileTests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.wuM18x/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
-Ignoring --strip-bitcode because --sign was not passed
-
 ExtractAppIntentsMetadata (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
-    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.wuM18x/Metal.xctoolchain --module-name WallpaperMobileTests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier dev.workshopvideo.WallpaperMobileTests --output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/WallpaperMobileTests --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-11-30 09:46:08.875 appintentsmetadataprocessor[4203:15213] Starting appintentsmetadataprocessor export
-2026-11-30 09:46:08.877 appintentsmetadataprocessor[4203:15213] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.IHMdjX/Metal.xctoolchain --module-name WallpaperMobileTests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier dev.workshopvideo.WallpaperMobileTests --output /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/WallpaperMobileTests --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/Objects-normal/arm64/WallpaperMobileTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-11-30 10:01:21.257 appintentsmetadataprocessor[2858:11779] Starting appintentsmetadataprocessor export
+2026-11-30 10:01:21.259 appintentsmetadataprocessor[2858:11779] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
+    cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/WallpaperMobileTests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.IHMdjX/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/ssu --bundle-id dev.workshopvideo.WallpaperMobileTests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Intermediates.noindex/WallpaperMobile.build/Debug-iphonesimulator/WallpaperMobileTests.build/WallpaperMobileTests.DependencyMetadataFileList --archive-ssu-assets
-2026-11-30 09:46:08.907 appintentsnltrainingprocessor[4204:15214] Parsing options for appintentsnltrainingprocessor
-2026-11-30 09:46:08.908 appintentsnltrainingprocessor[4204:15214] No AppShortcuts found - Skipping.
+2026-11-30 10:01:21.285 appintentsnltrainingprocessor[2859:11780] Parsing options for appintentsnltrainingprocessor
+2026-11-30 10:01:21.285 appintentsnltrainingprocessor[2859:11780] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app/PlugIns/WallpaperMobileTests.xctest (in target 'WallpaperMobileTests' from project 'WallpaperMobile')
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
@@ -996,127 +997,125 @@ Touch /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsf
     cd /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS
     /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Build/Products/Debug-iphonesimulator/WallpaperMobile.app
 
-2026-11-30 09:48:27.849037+0000 WallpaperMobile[6035:22526] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-11-30 09:48:28.070648+0000 WallpaperMobile[6035:22526] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-Test Suite 'All tests' started at 2026-11-30 09:48:30.053.
-Test Suite 'WallpaperMobileTests.xctest' started at 2026-11-30 09:48:30.055.
-Test Suite 'DepotManifestTests' started at 2026-11-30 09:48:30.056.
+Test Suite 'All tests' started at 2026-11-30 10:04:30.145.
+Test Suite 'WallpaperMobileTests.xctest' started at 2026-11-30 10:04:30.147.
+Test Suite 'DepotManifestTests' started at 2026-11-30 10:04:30.148.
 Test Case '-[WallpaperMobileTests.DepotManifestTests testFileLookupNormalizesSeparators]' started.
-Test Case '-[WallpaperMobileTests.DepotManifestTests testFileLookupNormalizesSeparators]' passed (0.009 seconds).
+Test Case '-[WallpaperMobileTests.DepotManifestTests testFileLookupNormalizesSeparators]' passed (0.021 seconds).
 Test Case '-[WallpaperMobileTests.DepotManifestTests testParseManifest]' started.
-Test Case '-[WallpaperMobileTests.DepotManifestTests testParseManifest]' passed (0.001 seconds).
-Test Suite 'DepotManifestTests' passed at 2026-11-30 09:48:30.067.
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
-Test Suite 'EffectOptionsTests' started at 2026-11-30 09:48:30.067.
+Test Case '-[WallpaperMobileTests.DepotManifestTests testParseManifest]' passed (0.003 seconds).
+Test Suite 'DepotManifestTests' passed at 2026-11-30 10:04:30.175.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.024 (0.027) seconds
+Test Suite 'EffectOptionsTests' started at 2026-11-30 10:04:30.175.
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testClamping]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testClamping]' passed (0.019 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testClamping]' passed (0.013 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testDefaultsMatchAndroid]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testDefaultsMatchAndroid]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testDefaultsMatchAndroid]' passed (0.131 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testInvalidColoursAreReplaced]' started.
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testInvalidColoursAreReplaced]' passed (0.002 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testLayerOverridesAreClampedAndPruned]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testLayerOverridesAreClampedAndPruned]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testLayerOverridesAreClampedAndPruned]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testLegacyThirtyFPSMigrates]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testLegacyThirtyFPSMigrates]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testLegacyThirtyFPSMigrates]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testMotionApproachConverges]' started.
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testMotionApproachConverges]' passed (0.002 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testMotionInference]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testMotionInference]' passed (0.011 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testMotionInference]' passed (0.031 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testNonFiniteValuesFallBack]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testNonFiniteValuesFallBack]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testNonFiniteValuesFallBack]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testRoundTrip]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testRoundTrip]' passed (0.005 seconds).
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testRoundTrip]' passed (0.008 seconds).
 Test Case '-[WallpaperMobileTests.EffectOptionsTests testVideoPresetDropsSceneOptions]' started.
-Test Case '-[WallpaperMobileTests.EffectOptionsTests testVideoPresetDropsSceneOptions]' passed (1.609 seconds).
-Test Suite 'EffectOptionsTests' passed at 2026-11-30 09:48:31.840.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 1.652 (1.773) seconds
-Test Suite 'ProtoTests' started at 2026-11-30 09:48:31.840.
+Test Case '-[WallpaperMobileTests.EffectOptionsTests testVideoPresetDropsSceneOptions]' passed (0.002 seconds).
+Test Suite 'EffectOptionsTests' passed at 2026-11-30 10:04:30.400.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.198 (0.225) seconds
+Test Suite 'ProtoTests' started at 2026-11-30 10:04:30.400.
 Test Case '-[WallpaperMobileTests.ProtoTests testAdler32MatchesReference]' started.
-Test Case '-[WallpaperMobileTests.ProtoTests testAdler32MatchesReference]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.ProtoTests testAdler32MatchesReference]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.ProtoTests testEnvelopeRoundTrip]' started.
 Test Case '-[WallpaperMobileTests.ProtoTests testEnvelopeRoundTrip]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.ProtoTests testHeaderRoundTrip]' started.
-Test Case '-[WallpaperMobileTests.ProtoTests testHeaderRoundTrip]' passed (0.000 seconds).
+Test Case '-[WallpaperMobileTests.ProtoTests testHeaderRoundTrip]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.ProtoTests testHexHelpers]' started.
-Test Case '-[WallpaperMobileTests.ProtoTests testHexHelpers]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.ProtoTests testHexHelpers]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.ProtoTests testNegativeIntEncodesAsTenBytes]' started.
-Test Case '-[WallpaperMobileTests.ProtoTests testNegativeIntEncodesAsTenBytes]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.ProtoTests testNegativeIntEncodesAsTenBytes]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.ProtoTests testVarintRoundTrip]' started.
-Test Case '-[WallpaperMobileTests.ProtoTests testVarintRoundTrip]' passed (0.004 seconds).
-Test Suite 'ProtoTests' passed at 2026-11-30 09:48:31.852.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.008 (0.012) seconds
-Test Suite 'WeFiltersTests' started at 2026-11-30 09:48:31.852.
+Test Case '-[WallpaperMobileTests.ProtoTests testVarintRoundTrip]' passed (0.807 seconds).
+Test Suite 'ProtoTests' passed at 2026-11-30 10:04:37.962.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.813 (7.562) seconds
+Test Suite 'WeFiltersTests' started at 2026-11-30 10:04:37.963.
 Test Case '-[WallpaperMobileTests.WeFiltersTests testDefaultsExcludeAdultAndUnspecified]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testDefaultsExcludeAdultAndUnspecified]' passed (0.032 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testDefaultsExcludeAdultAndUnspecified]' passed (0.002 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testFullyExcludedGroupIsDropped]' started.
 Test Case '-[WallpaperMobileTests.WeFiltersTests testFullyExcludedGroupIsDropped]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testMigrationAliases]' started.
 Test Case '-[WallpaperMobileTests.WeFiltersTests testMigrationAliases]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedClampsTextLength]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedClampsTextLength]' passed (0.000 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedClampsTextLength]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedDropsUnknownTagsAndAliases]' started.
-Test Case '-[WallpaperMobileTests.WeFil2026-11-30 09:48:41.370845+0000 WallpaperMobile[6035:22526] [Client] XPC connection interrupted
-tersTests testNormalizedDropsUnknownTagsAndAliases]' passed (0.000 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedDropsUnknownTagsAndAliases]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedKeepsRequiredWhenNotExcluded]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedKeepsRequiredWhenNotExcluded]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testNormalizedKeepsRequiredWhenNotExcluded]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testPartiallyExcludedGroupSurvives]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testPartiallyExcludedGroupSurvives]' passed (0.001 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testPartiallyExcludedGroupSurvives]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testQueryUsesWireExcluded]' started.
 Test Case '-[WallpaperMobileTests.WeFiltersTests testQueryUsesWireExcluded]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testSetAllWorksOnResolutionGroup]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testSetAllWorksOnResolutionGroup]' passed (0.080 seconds).
+Test Case '-[WallpaperMobileTests.WeFiltersTests testSetAllWorksOnResolutionGroup]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testTogglingNeverAddsRequired]' started.
 Test Case '-[WallpaperMobileTests.WeFiltersTests testTogglingNeverAddsRequired]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WeFiltersTests testUncheckingAddsExclusionAndCheckingRemovesIt]' started.
-Test Case '-[WallpaperMobileTests.WeFiltersTests testUncheckingAddsExclusionAndCheckingRemovesIt]' passed (0.000 seconds).
-Test Suite 'WeFiltersTests' passed at 2026-11-30 09:48:48.021.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.117 (16.168) seconds
-Test Suite 'WorkshopQueryTests' started at 2026-11-30 09:48:48.021.
+Test Case '-[WallpaperMobileTests.WeFiltersTests testUncheckingAddsExclusionAndCheckingRemovesIt]' passed (0.001 seconds).
+Test Suite 'WeFiltersTests' passed at 2026-11-30 10:04:38.436.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.008 (0.473) seconds
+Test Suite 'WorkshopQueryTests' started at 2026-11-30 10:04:40.721.
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testCreatedRangeIsInclusive]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testCreatedRangeIsInclusive]' passed (0.006 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testCreatedRangeIsInclusive]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testDirectItemLinks]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testDirectItemLinks]' passed (0.004 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testDirectItemLinks]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testExactSearchWrapsInQuotes]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testExactSearchWrapsInQuotes]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testExactSearchWrapsInQuotes]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testInvalidCalendarDatesAreRejected]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testInvalidCalendarDatesAreRejected]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testInvalidCalendarDatesAreRejected]' passed (0.003 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testPageCountRounding]' started.
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testPageCountRounding]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testPageTargetParsing]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testPageTargetParsing]' passed (0.006 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testPageTargetParsing]' passed (0.007 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testQuickChips]' started.
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testQuickChips]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testShanghaiMidnight]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testShanghaiMidnight]' passed (0.002 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testShanghaiMidnight]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testSortValuesAreTranslatedForPublishedFileAPI]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testSortValuesAreTranslatedForPublishedFileAPI]' passed (0.000 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testSortValuesAreTranslatedForPublishedFileAPI]' passed (0.064 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testTitleOnlyFilter]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testTitleOnlyFilter]' passed (1.150 seconds).
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testTitleOnlyFilter]' passed (0.000 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testValidationRejectsOverlappingTags]' started.
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testValidationRejectsOverlappingTags]' passed (0.001 seconds).
 Test Case '-[WallpaperMobileTests.WorkshopQueryTests testValidationRejectsTooManyPages]' started.
-Test Case '-[WallpaperMobileTests.WorkshopQueryTests testValidationRejectsTooManyPages]' passed (0.001 seconds).
-Test Suite 'WorkshopQueryTests' passed at 2026-11-30 09:48:57.690.
-	 Executed 12 tests, with 0 failures (0 unexpected) in 1.175 (9.669) seconds
-Test Suite 'WallpaperMobileTests.xctest' passed at 2026-11-30 09:48:57.690.
-	 Executed 41 tests, with 0 failures (0 unexpected) in 2.962 (27.634) seconds
-Test Suite 'All tests' passed at 2026-11-30 09:48:57.690.
-	 Executed 41 tests, with 0 failures (0 unexpected) in 2.962 (27.637) seconds
-2026-11-30 09:48:59.974845+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:48:59.975424+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:01.149004+0000 WallpaperMobile[6035:23302] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:01.149366+0000 WallpaperMobile[6035:23302] [connection] nw_socket_set_connection_idle [C3.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:01.213809+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:01.244050+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:06.586777+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:06.964287+0000 WallpaperMobile[6035:23160] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
-2026-11-30 09:49:08.883282+0000 WallpaperMobile[6035:23297] [Default] Xcode took 10.56 seconds to acknowledge that testing finished.
-2026-11-30 09:50:10.706 xcodebuild[2679:10926] [MT] IDETestOperationsObserverDebug: 241.346 elapsed -- Testing started completed.
-2026-11-30 09:50:10.706 xcodebuild[2679:10926] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-11-30 09:50:10.706 xcodebuild[2679:10926] [MT] IDETestOperationsObserverDebug: 241.346 sec, +241.346 sec -- end
+Test Case '-[WallpaperMobileTests.WorkshopQueryTests testValidationRejectsTooManyPages]' passed (0.000 seconds).
+Test Suite 'WorkshopQueryTests' passed at 2026-11-30 10:04:40.807.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.082 (0.086) seconds
+Test Suite 'WallpaperMobileTests.xctest' passed at 2026-11-30 10:04:40.815.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 1.125 (10.667) seconds
+Test Suite 'All tests' passed at 2026-11-30 10:04:40.815.
+	 Executed 41 tests, with 0 failures (0 unexpected) in 1.125 (10.670) seconds
+2026-11-30 10:04:43.178667+0000 WallpaperMobile[4372:19810] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:04:43.180649+0000 WallpaperMobile[4372:19810] [connection] nw_socket_set_connection_idle [C2.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:04:44.065651+0000 WallpaperMobile[4372:19273] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:04:44.070669+0000 WallpaperMobile[4372:19273] [connection] nw_socket_set_connection_idle [C4.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:04:44.113043+0000 WallpaperMobile[4372:19273] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:04:44.116494+0000 WallpaperMobile[4372:19273] [connection] nw_socket_set_connection_idle [C5.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-11-30 10:05:04.121260+0000 WallpaperMobile[4372:19811] [Default] Task <21E5B694-2337-4074-B603-D09731C0C999>.<1> finished with error [-1001] Error Domain=NSURLErrorDomain Code=-1001 "请求超时。" UserInfo={_kCFStreamErrorCodeKey=-2102, NSUnderlyingError=0x600000c2b120 {Error Domain=kCFErrorDomainCFNetwork Code=-1001 "(null)" UserInfo={_kCFStreamErrorCodeKey=-2102, _kCFStreamErrorDomainKey=4}}, _NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <21E5B694-2337-4074-B603-D09731C0C999>.<1>, _NSURLErrorRelatedURLSessionTaskErrorKey=(
+    "LocalDataTask <21E5B694-2337-4074-B603-D09731C0C999>.<1>"
+), NSLocalizedDescription=请求超时。, NSErrorFailingURLStringKey=https://images.steamusercontent.com/ugc/15710700078111171397/8EA94A77D4518E087CAD9E2C7A56AB770739261E/, NSErrorFailingURLKey=https://images.steamusercontent.com/ugc/15710700078111171397/8EA94A77D4518E087CAD9E2C7A56AB770739261E/, _kCFStreamErrorDomainKey=4}
+2026-11-30 10:05:24.134529+0000 WallpaperMobile[4372:19273] [Default] Xcode took 42.99 seconds to acknowledge that testing finished.
+2026-11-30 10:05:37.394 xcodebuild[1651:8262] [MT] IDETestOperationsObserverDebug: 255.872 elapsed -- Testing started completed.
+2026-11-30 10:05:37.395 xcodebuild[1651:8262] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 10:05:37.395 xcodebuild[1651:8262] [MT] IDETestOperationsObserverDebug: 255.872 sec, +255.872 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Logs/Test/Test-WallpaperMobile-2026.11.30_09-45-17-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/WallpaperMobile-fxtumzsfgwysnfdikgflrzbymfxf/Logs/Test/Test-WallpaperMobile-2026.11.30_10-00-41-+0000.xcresult
 
 ** TEST SUCCEEDED **
 
