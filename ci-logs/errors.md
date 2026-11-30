@@ -1,9 +1,9 @@
 # 编译错误摘要
 
-- 时间：2026-11-30 08:58:43 UTC
+- 时间：2026-11-30 09:04:58 UTC
 - Xcode：Xcode 26.3
-- 提交：`296e4101420a05b0a5bbd472160f2c2b7f5b0080`
+- 提交：`3e96d44dd9a900bf5f2fc49141952d139071779f`
 
 ```text
-/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Core/Models.swift:177:8: error: type 'SavedItem' does not conform to protocol 'Encodable'
+/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty/wm_gzip.c:13:5: error: call to undeclared library function 'memset' with type 'void *(void *, int, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 ```
