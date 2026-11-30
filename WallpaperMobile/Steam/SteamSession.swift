@@ -611,9 +611,9 @@ actor SteamSession {
                     auth.clientID = result.newClientID
                     pendingAuth?.clientID = result.newClientID
                 }
-                if !result.refreshToken.isEmpty {
+                if !result.refreshToken.isEmpty || !result.accessToken.isEmpty {
                     pendingAuth = nil
-                    return (result.accountName, result.refreshToken)
+                    return result
                 }
             } catch {
                 lastError = error
