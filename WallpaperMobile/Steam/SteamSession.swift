@@ -75,6 +75,9 @@ actor SteamSession {
     private var closed = false
 
     private(set) var steamID: UInt64 = 0
+    /// SteamID reported by BeginAuthSessionViaCredentials, needed later to mint
+    /// a client-audience token.
+    private var authSteamID: UInt64 = 0
     private(set) var cellID: UInt32 = 0
     private(set) var heartbeatSeconds: Int32 = 9
     private(set) var status: SteamStatus = .offline
@@ -597,6 +600,22 @@ actor SteamSession {
 
     /// Polls until Steam hands back a refresh token (device confirmation or
     /// after a guard code). Times out after three minutes.
+    /// Exchanges a refresh token for a token CMsgClientLogon will accept.
+    ///
+    /// The auth flow's own tokens come back rejected as invalidPassword, which is
+    /// what a token with the wrong audience looks like. GenerateAccessTokenForApp
+    /// mints one for aud:[\client\] from the still-anonymous session.
+    func generateAccessToken(refreshToken: String) async throws -> String {
+        let id = authSteamID != 0 ? authSteamID : steamID
+        let body = try await call(SteamAuthMessages.generateAccessToken,
+                                  SteamAuthMessages.generateAccessTokenRequest(refreshToken: refreshToken,
+                                                                              steamID: id),
+                                  timeout: 25)
+        let result = SteamAuthMessages.parseAccessToken(body)
+        guard !result.accessToken.isEmpty else { throw SteamError.auth(.fail) }
+        return result.accessToken
+    }
+
     /// Returns the whole poll result so the caller can try more than one token
     /// candidate (the token field number has been observed to vary).
     func pollAuthorization() async throws -> SteamAuthMessages.PollResult {

@@ -149,46 +149,61 @@ final class AccountStore {
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
         let name = result.accountName
+        // The long-lived token is what auto-login needs later.
+        let refreshToken = result.candidates.first(where: { .field == 3 })?.value
+            ?? result.candidates.first?.value
+            ?? result.refreshToken
 
-        // First: ask Steam what these tokens actually are. ud decides whether
-        // CMsgClientLogon can accept them at all, and that is the one fact we have
-        // not been able to see from the device until now.
-        for candidate in result.candidates.prefix(2) {
-            let description = await SteamTokenInspector.describe(candidate.value)
-            Log.info("账号", "token field=\(candidate.field) \(candidate.length)B → \(description)")
+        var lastFailure: Error?
+
+        // Step 1: mint a client-audience token. The auth flow's own tokens are
+        // rejected by CMsgClientLogon (invalidPassword), which is exactly what a
+        // wrong-audience token looks like.
+        if !refreshToken.isEmpty {
+            do {
+                let accessToken = try await session.generateAccessToken(refreshToken: refreshToken)
+                Log.info("账号", "已换取 client 受众 token（\(accessToken.count)B）")
+                try await session.logon(token: accessToken, accountName: name)
+                if persistent, result.accountName.isEmpty == false || !name.isEmpty {
+                    KeychainStore.save(refreshToken, account: name)
+                }
+                Preferences.lastAccountName = name
+                accountName = name
+                phase = .loggedIn
+                lastError = ""
+                Log.info("账号", "登录成功（换取后的 access token）")
+                return
+            } catch {
+                lastFailure = error
+                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                Log.warn("账号", "换取 token 后登录失败：\(lastError)")
+            }
         }
 
-        // Then try the remaining plausible shapes. ccess_token is documented at
-        // field 108; one working implementation puts it at 111, and a real Steam
-        // client also sends client_instance_id.
-        let shapes: [(field: Int, instanceID: Bool, label: String)] = [
-            (111, false, "field111"),
-            (108, true, "field108+instance")
-        ]
-        var lastFailure: Error?
+        // Step 2: fall back to the tokens exactly as poll returned them.
         for candidate in result.candidates.prefix(2) {
-            for shape in shapes {
-                do {
-                    try await session.logon(token: candidate.value,
-                                            accountName: name,
-                                            includeAccountName: true,
-                                            tokenField: shape.field,
-                                            clientInstanceID: shape.instanceID ? UInt64.random(in: 1...UInt64.max) : nil)
-                    if persistent {
-                        KeychainStore.save(candidate.value, account: name)
-                    }
-                    Preferences.lastAccountName = name
-                    accountName = name
-                    phase = .loggedIn
-                    lastError = ""
-                    Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B \(shape.label)")
-                    return
-                } catch {
-                    lastFailure = error
-                    lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                    Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B \(shape.label)：\(lastError)")
+            do {
+                try await session.logon(token: candidate.value, accountName: name)
+                if persistent {
+                    KeychainStore.save(candidate.value, account: name)
                 }
+                Preferences.lastAccountName = name
+                accountName = name
+                phase = .loggedIn
+                lastError = ""
+                Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B")
+                return
+            } catch {
+                lastFailure = error
+                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B：\(lastError)")
             }
+        }
+
+        // Step 3: keep the token so a later launch can retry auto-login.
+        if persistent, !refreshToken.isEmpty, !name.isEmpty {
+            KeychainStore.save(refreshToken, account: name)
+            Preferences.lastAccountName = name
         }
         phase = .offline
         throw lastFailure ?? SteamError.auth(.fail)

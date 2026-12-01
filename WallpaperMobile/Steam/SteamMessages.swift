@@ -677,6 +677,28 @@ enum SteamAuthMessages {
         return w.data
     }
 
+    static let generateAccessToken = "Authentication.GenerateAccessTokenForApp#1"
+
+    /// CAuthentication_AccessToken_GenerateForApp_Request:
+    /// 1 refresh_token, 2 steamid, 3 renewal_type.
+    ///
+    /// Needed because the tokens PollAuthSessionStatus returns are not accepted
+    /// by CMsgClientLogon; this call mints a token with aud:["client"].
+    static func generateAccessTokenRequest(refreshToken: String, steamID: UInt64,
+                                           renewalType: Int32 = 1) -> Data {
+        var w = ProtoWriter()
+        w.string(1, refreshToken)
+        w.fixed64(2, steamID)
+        w.int(3, renewalType)
+        return w.data
+    }
+
+    /// CAuthentication_AccessToken_GenerateForApp_Response: 1 access_token, 2 refresh_token.
+    static func parseAccessToken(_ data: Data) -> (accessToken: String, refreshToken: String) {
+        let r = ProtoReader(data)
+        return (r.string(1) ?? "", r.string(2) ?? "")
+    }
+
     struct PollResult {
         var newClientID: UInt64
         var refreshToken: String
