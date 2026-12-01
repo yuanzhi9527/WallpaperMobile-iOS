@@ -593,9 +593,23 @@ actor SteamSession {
         guard let pending = pendingPassword else { throw SteamError.auth(.fail) }
         await reset()
         try await openSocket()
+        // Field 51 carries the RSA-encrypted password as base64, exactly like the
+        // auth-v2 flow does. Sending the plaintext makes Steam answer
+        // invalidPassword even when the password is correct.
+        let keyBody = try await call(SteamAuthMessages.getPasswordRSAPublicKey,
+                                     SteamAuthMessages.rsaKeyRequest(accountName: pending.account))
+        guard let rsa = SteamAuthMessages.parseRSAKey(keyBody) else {
+            throw SteamError.auth(.fail)
+        }
+        guard let encrypted = SteamCrypto.rsaEncryptPKCS1(plaintext: Data(pending.password.utf8),
+                                                          modulusHex: rsa.modulus,
+                                                          exponentHex: rsa.exponent) else {
+            throw SteamError.auth(.fail)
+        }
+        let encryptedPassword = SteamCrypto.base64WithoutPadding(encrypted)
         let (header, body) = SteamLogon.passwordLogon(
             accountName: pending.account,
-            password: pending.password,
+            password: encryptedPassword,
             authCode: authCode,
             loginID: SteamCrypto.randomLoginID(),
             machineID: DeviceIdentity.machineID,
