@@ -24,25 +24,25 @@ enum SteamJWT {
         return object
     }
 
-    /// `aud=[client] sub=7656… iss=steam` or `非 JWT / 解析失败`.
+    /// `aud=[client] sub=7656… iss=steam` or a short reason why it failed.
     static func summary(_ token: String) -> String {
-        guard let claims else { return "无法解析（不是 JWT）" }
+        guard let payload = claims(token) else { return "无法解析（不是 JWT）" }
         let audience: String
-        if let list = claims["aud"] as? [String] {
+        if let list = payload["aud"] as? [String] {
             audience = list.joined(separator: ",")
-        } else if let single = claims["aud"] as? String {
+        } else if let single = payload["aud"] as? String {
             audience = single
         } else {
             audience = "?"
         }
-        let sub = claims["sub"] as? String ?? "?"
-        let issuer = claims["iss"] as? String ?? "?"
-        return "aud=[\(audience)] sub=\(sub) iss=\(issuer)"
+        let subject = payload["sub"] as? String ?? "?"
+        let issuer = payload["iss"] as? String ?? "?"
+        return "aud=[\(audience)] sub=\(subject) iss=\(issuer)"
     }
 
     /// SteamID from the `sub` claim, used when the auth response did not carry it.
     static func steamID(_ token: String) -> UInt64 {
-        guard let claims, let sub = claims["sub"] as? String else { return 0 }
-        return UInt64(sub) ?? 0
+        guard let payload = claims(token), let subject = payload["sub"] as? String else { return 0 }
+        return UInt64(subject) ?? 0
     }
 }
