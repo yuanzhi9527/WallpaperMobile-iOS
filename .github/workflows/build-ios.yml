@@ -15,7 +15,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-ios-${{ github.ref }}
+  # Versioned on purpose: a run stuck in the old group makes every later push
+  # queue forever, which is what happened to the 3fd6dbe build on 2026-11-30.
+  group: build-ios-v2-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
