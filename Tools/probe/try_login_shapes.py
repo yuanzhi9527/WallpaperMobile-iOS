@@ -94,12 +94,24 @@ def rsa_encrypt_pkcs1v15(message, modulus, exponent):
 
 # -------------------------------------------------------------- auth-v2 work
 
+def safe_packets(steam, timeout):
+    """Reads packets, tolerating a frame we cannot decode.
+
+    The CM occasionally sends a message this diagnostic parser does not model;
+    crashing there would hide the result we actually came for.
+    """
+    try:
+        return steam.packets(timeout)
+    except ValueError:
+        return []
+
+
 def call_service(steam, method, request, deadline=30):
     job = steam.next_job()
     steam.send(EMSG_SERVICE_CALL, steam.header(job=job, name=method), request)
     end = time.time() + deadline
     while time.time() < end:
-        for emsg, hdr, body in steam.packets(end - time.time()):
+        for emsg, hdr, body in safe_packets(steam, end - time.time()):
             if emsg == EMSG_CLIENT_LOGGED_OFF:
                 raise RuntimeError("logged off")
             if emsg in (EMSG_SERVICE, EMSG_SERVICE_RESPONSE) and g(hdr, 11) == job:
@@ -212,7 +224,7 @@ def try_logon(label, header_steamid, body):
             steam.send(EMSG_CLIENT_LOGON, out, body)
             deadline = time.time() + 25
             while time.time() < deadline:
-                for emsg, hdr, response in steam.packets(deadline - time.time()):
+                for emsg, hdr, response in safe_packets(steam, deadline - time.time()):
                     if emsg in (EMSG_CLIENT_LOGON_RESPONSE, EMSG_CLIENT_LOGGED_OFF):
                         fields = parse(response)
                         eresult = g(fields, 1)
@@ -257,7 +269,8 @@ def main():
         try:
             steam = Steam(host, log=lambda *_a: None)
             steam.hello()
-            print("      已连接", host)
+            steam.logon_anonymous()
+            print("      已连接并匿名登录", host)
             break
         except Exception as error:  # noqa: BLE001
             print("      连接失败", host, error)
@@ -268,7 +281,14 @@ def main():
 
     try:
         print("\n[2/4] 提交账号密码（BeginAuthSessionViaCredentials）…")
-        session = begin_auth(steam, account, password)
+        try:
+            session = begin_auth(steam, account, password)
+        except Exception as error:  # noqa: BLE001
+            print("      账号密码被拒绝：%s" % error)
+            print("      这一步用的就是 App 里同一套 auth-v2 调用。")
+            print("      eresult 5 = 密码错误；若能确认密码无误，说明账号名写法需要检查")
+            print("      （例如应为邮箱还是账号名）。" )
+            return
         print("      client_id=%s steamid=%s 待验证方式=%d 种"
               % (session["client_id"], session["steamid"], len(session["confirmations"])))
         for raw in session["confirmations"]:
