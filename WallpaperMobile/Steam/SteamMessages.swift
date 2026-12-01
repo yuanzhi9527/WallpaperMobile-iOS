@@ -182,6 +182,14 @@ enum SteamLogon {
     static let protocolVersion: UInt32 = 65_581
     /// Anonymous SteamID: universe public (1), account type anon user (10).
     static let anonymousSteamID: UInt64 = (1 << 56) | (10 << 52)
+    /// Individual account, public universe, desktop instance:
+    /// `new SteamID(0, 1, Universe.Public, EAccountType.Individual)`.
+    ///
+    /// `CMsgClientLogon` must carry this in the proto header for Steam to
+    /// treat the message as a credential logon. With a zero steamid it answers
+    /// the generic `invalidPassword` *without* `eresult_extended`, which is
+    /// exactly the response that kept this login failing.
+    static let individualSteamID: UInt64 = (1 << 56) | (1 << 52) | (1 << 32)
     /// `EOSType.IOSUnknown` (-600) encoded as an unsigned varint, matching how
     /// Steam sends negative macOS/iOS OSType values.
     static let osTypeIOS: UInt32 = 0xFFFF_FDA8
@@ -209,7 +217,7 @@ enum SteamLogon {
                            tokenField: Int = 108,
                            clientInstanceID: UInt64? = nil) -> (header: SteamHeader, body: Data) {
         var header = SteamHeader()
-        header.steamID = 0
+        header.steamID = individualSteamID
         var w = ProtoWriter()
         w.uint(1, UInt64(protocolVersion))
         // obfuscated_private_ip.v4 — LoginID obfuscates the client instance.
@@ -279,7 +287,9 @@ enum SteamLogon {
                               loginID: UInt32, machineID: Data, machineName: String,
                               cellID: UInt32, rememberPassword: Bool) -> (header: SteamHeader, body: Data) {
         var header = SteamHeader()
-        header.steamID = 0
+        // Not zero: a zero steamid makes Steam reject the logon without ever
+        // evaluating the credentials.
+        header.steamID = individualSteamID
         var w = ProtoWriter()
         w.uint(1, UInt64(protocolVersion))
         var ip = ProtoWriter()
@@ -308,7 +318,7 @@ enum SteamLogon {
                               machineID: Data, machineName: String,
                               cellID: UInt32) -> (header: SteamHeader, body: Data) {
         var header = SteamHeader()
-        header.steamID = 0
+        header.steamID = individualSteamID
         var w = ProtoWriter()
         w.uint(1, UInt64(protocolVersion))
         var ip = ProtoWriter()
