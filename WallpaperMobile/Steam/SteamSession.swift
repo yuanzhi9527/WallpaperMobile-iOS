@@ -659,6 +659,22 @@ actor SteamSession {
         }
     }
 
+    /// eresult_extended (field 10). When eresult is the generic
+    /// invalidPassword, this field is what distinguishes "bad password" from
+    /// "the request never reached the credential check".
+    private func extendedResult(_ body: Data) -> String {
+        let r = ProtoReader(body)
+        guard let value = r.int32(10) else { return "无" }
+        return "\(value)"
+    }
+
+    /// ccount_flags (field 6): locked / limited / reset-needed states.
+    private func accountFlags(_ body: Data) -> String {
+        let r = ProtoReader(body)
+        guard let value = r.uint(6) else { return "无" }
+        return "0x" + String(value, radix: 16)
+    }
+
     /// Logs on with a remembered login_key; no password involved.
     func logonWithLoginKey(_ loginKey: String, accountName: String) async throws {
         await reset()
