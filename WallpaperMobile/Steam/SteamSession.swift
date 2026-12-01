@@ -78,6 +78,9 @@ actor SteamSession {
     /// SteamID reported by BeginAuthSessionViaCredentials, needed later to mint
     /// a client-audience token.
     private var authSteamID: UInt64 = 0
+
+    /// SteamID from BeginAuthSessionViaCredentials; needed by the token exchange.
+    var pendingAuthSteamID: UInt64 { authSteamID }
     private(set) var cellID: UInt32 = 0
     private(set) var heartbeatSeconds: Int32 = 9
     private(set) var status: SteamStatus = .offline

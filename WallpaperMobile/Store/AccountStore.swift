@@ -156,27 +156,47 @@ final class AccountStore {
 
         var lastFailure: Error?
 
-        // Step 1: mint a client-audience token. The auth flow's own tokens are
-        // rejected by CMsgClientLogon (invalidPassword), which is exactly what a
-        // wrong-audience token looks like.
-        if !refreshToken.isEmpty {
+        // Step 1: mint a client-audience token. Tried over HTTPS first because the
+        // CM variant of the same call answered 没有访问权限.
+        let steamID = await session.pendingAuthSteamID
+        Log.info("账号", "交换 token 使用 steamid=\(steamID)")
+        if !refreshToken.isEmpty, steamID != 0 {
             do {
-                let accessToken = try await session.generateAccessToken(refreshToken: refreshToken)
-                Log.info("账号", "已换取 client 受众 token（\(accessToken.count)B）")
+                let accessToken = try await SteamTokenExchanger.exchange(refreshToken: refreshToken,
+                                                                       steamID: steamID)
+                Log.info("账号", "HTTPS 换取成功（\(accessToken.count)B）")
                 try await session.logon(token: accessToken, accountName: name)
-                if persistent, result.accountName.isEmpty == false || !name.isEmpty {
+                if persistent, !name.isEmpty {
                     KeychainStore.save(refreshToken, account: name)
                 }
                 Preferences.lastAccountName = name
                 accountName = name
                 phase = .loggedIn
                 lastError = ""
-                Log.info("账号", "登录成功（换取后的 access token）")
+                Log.info("账号", "登录成功（HTTPS 换取后的 token）")
                 return
             } catch {
                 lastFailure = error
                 lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                Log.warn("账号", "换取 token 后登录失败：\(lastError)")
+                Log.warn("账号", "HTTPS 换取失败：\(lastError)")
+            }
+            do {
+                let accessToken = try await session.generateAccessToken(refreshToken: refreshToken)
+                Log.info("账号", "CM 换取成功（\(accessToken.count)B）")
+                try await session.logon(token: accessToken, accountName: name)
+                if persistent, !name.isEmpty {
+                    KeychainStore.save(refreshToken, account: name)
+                }
+                Preferences.lastAccountName = name
+                accountName = name
+                phase = .loggedIn
+                lastError = ""
+                Log.info("账号", "登录成功（CM 换取后的 token）")
+                return
+            } catch {
+                lastFailure = error
+                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                Log.warn("账号", "CM 换取失败：\(lastError)")
             }
         }
 
