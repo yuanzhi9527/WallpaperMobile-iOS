@@ -240,6 +240,35 @@ enum SteamLogon {
         return (header, w.data)
     }
 
+    /// Field names for `CMsgClientLogon`, used by the diagnostic dump.
+    static let logonRequestNames: [Int: String] = [
+        1: "protocol_version", 2: "obf_private_ip", 3: "cell_id",
+        4: "last_session_id", 5: "client_package_version", 6: "client_language",
+        7: "client_os_type", 8: "should_remember_password", 9: "wine_version",
+        11: "obfuscated_private_ip", 22: "client_supplied_steamid",
+        30: "machine_id", 31: "launcher_type", 41: "steam2_auth_ticket",
+        42: "email_address", 50: "account_name", 51: "password",
+        52: "game_server_token", 60: "login_key", 70: "was_converted",
+        80: "anon_user_target", 81: "resolved_steamid", 84: "auth_code",
+        85: "otp_type", 86: "otp_value", 87: "otp_identifier",
+        90: "sony_psn_ticket", 94: "game_server_app_id",
+        96: "machine_name", 97: "machine_name_userchosen", 102: "supports_rate_limit",
+        103: "web_logon_nonce", 108: "access_token", 111: "gaming_device_type"
+    ]
+
+    /// Fields that must never be written to the log.
+    static let logonSecretFields: Set<Int> = [30, 41, 51, 52, 60, 84, 90, 103, 108]
+
+    /// Field names for `CMsgClientLogonResponse`.
+    static let logonResponseNames: [Int: String] = [
+        1: "eresult", 2: "legacy_heartbeat", 3: "heartbeat_seconds",
+        4: "deprecated_public_ip", 6: "account_flags", 7: "cell_id",
+        8: "email_domain", 9: "cell_id_ping_threshold", 10: "eresult_extended",
+        11: "webapi_authenticate_user_nonce", 12: "vanity_url",
+        13: "client_supplied_steamid", 20: "client_supplied_steamid2",
+        21: "token_id", 22: "force_password_reset"
+    ]
+
     /// `CMsgClientLogon` with a password, the way the desktop client does it.
     ///
     /// 1 protocol_version, 2 obfuscated ip, 3 cell_id, 5 client package version,

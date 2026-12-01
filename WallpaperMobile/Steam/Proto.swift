@@ -228,6 +228,61 @@ struct ProtoReader {
         return parts.joined(separator: " ")
     }
 
+    /// Field-by-field dump with real names, for diagnosing protocol rejections.
+    ///
+    /// Varints are printed with their value, short printable strings as their
+    /// text, everything else as its byte length. Fields named in `secrets` are
+    /// always reduced to `(len=N)` so credentials never reach the log.
+    static func annotated(_ data: Data, names: [Int: String] = [:],
+                          secrets: Set<Int> = []) -> String {
+        var parts: [String] = []
+        var index = data.startIndex
+        let end = data.endIndex
+        while index < end, parts.count < 60 {
+            guard let (key, afterKey) = readVarint(data, index) else { break }
+            let field = Int(key >> 3)
+            let wire = Int(key & 7)
+            index = afterKey
+            let label = names[field].map { "\(field):\($0)" } ?? "\(field)"
+            switch wire {
+            case 0:
+                guard let (value, next) = readVarint(data, index) else {
+                    return parts.joined(separator: " ")
+                }
+                parts.append("\(label)=\(value)")
+                index = next
+            case 1:
+                parts.append("\(label)=fixed64")
+                index += 8
+            case 2:
+                guard let (len, next) = readVarint(data, index) else {
+                    return parts.joined(separator: " ")
+                }
+                let count = Int(len)
+                index = next
+                let isSecret = secrets.contains(field)
+                var printed = false
+                if !isSecret, count <= 48, index + count <= end {
+                    let slice = data[index..<(index + count)]
+                    if let text = String(data: slice, encoding: .utf8),
+                       text.unicodeScalars.allSatisfy({ $0.value >= 32 && $0.value < 127 }) {
+                        parts.append("\(label)=\"\(text)\"")
+                        printed = true
+                    }
+                }
+                if !printed { parts.append("\(label)(len=\(count))") }
+                index += count
+            case 5:
+                parts.append("\(label)=fixed32")
+                index += 4
+            default:
+                return parts.joined(separator: " ")
+            }
+            if index > end { break }
+        }
+        return parts.isEmpty ? "(空)" : parts.joined(separator: " ")
+    }
+
     private static func readVarint(_ data: Data, _ start: Data.Index) -> (UInt64, Data.Index)? {
         var result: UInt64 = 0
         var shift: UInt64 = 0
