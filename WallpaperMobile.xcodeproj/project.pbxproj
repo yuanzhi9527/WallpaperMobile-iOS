@@ -7,77 +7,78 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1B2C3D4E5F600000000006D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000003 /* AppModel.swift */; };
-		A1B2C3D4E5F600000000006E /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000004 /* RemoteImage.swift */; };
-		A1B2C3D4E5F600000000006F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000005 /* RootView.swift */; };
-		A1B2C3D4E5F6000000000070 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000006 /* Theme.swift */; };
-		A1B2C3D4E5F6000000000071 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000007 /* Toast.swift */; };
-		A1B2C3D4E5F6000000000072 /* WallpaperMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000008 /* WallpaperMobileApp.swift */; };
-		A1B2C3D4E5F6000000000073 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000B /* AppLog.swift */; };
-		A1B2C3D4E5F6000000000074 /* EffectOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000C /* EffectOptions.swift */; };
-		A1B2C3D4E5F6000000000075 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000D /* Formatting.swift */; };
-		A1B2C3D4E5F6000000000076 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000E /* Models.swift */; };
-		A1B2C3D4E5F6000000000077 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000F /* Persistence.swift */; };
-		A1B2C3D4E5F6000000000078 /* WeFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000010 /* WeFilters.swift */; };
-		A1B2C3D4E5F6000000000079 /* WorkshopQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000011 /* WorkshopQuery.swift */; };
-		A1B2C3D4E5F600000000007A /* AccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000014 /* AccountSheet.swift */; };
-		A1B2C3D4E5F600000000007B /* Feedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000016 /* Feedback.swift */; };
-		A1B2C3D4E5F600000000007C /* WorkshopCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000017 /* WorkshopCard.swift */; };
-		A1B2C3D4E5F600000000007D /* CommentsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000019 /* CommentsSheet.swift */; };
-		A1B2C3D4E5F600000000007E /* DetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001A /* DetailSheet.swift */; };
-		A1B2C3D4E5F600000000007F /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001C /* DiscoverView.swift */; };
-		A1B2C3D4E5F6000000000080 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001D /* FilterSheet.swift */; };
-		A1B2C3D4E5F6000000000081 /* AmbientPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001F /* AmbientPickerSheet.swift */; };
-		A1B2C3D4E5F6000000000082 /* AmbientWallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000020 /* AmbientWallpaperView.swift */; };
-		A1B2C3D4E5F6000000000083 /* LivePhotoBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000022 /* LivePhotoBuilder.swift */; };
-		A1B2C3D4E5F6000000000084 /* WallpaperExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000023 /* WallpaperExporter.swift */; };
-		A1B2C3D4E5F6000000000085 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000025 /* FavoritesView.swift */; };
-		A1B2C3D4E5F6000000000086 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000027 /* PlayerView.swift */; };
-		A1B2C3D4E5F6000000000087 /* WorkshopStreamLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000028 /* WorkshopStreamLoader.swift */; };
-		A1B2C3D4E5F6000000000088 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002A /* SavedView.swift */; };
-		A1B2C3D4E5F6000000000089 /* AboutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002C /* AboutSheet.swift */; };
-		A1B2C3D4E5F600000000008A /* GeneralSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002D /* GeneralSettingsSheet.swift */; };
-		A1B2C3D4E5F600000000008B /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002E /* LogView.swift */; };
-		A1B2C3D4E5F600000000008C /* EffectPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000030 /* EffectPanelView.swift */; };
-		A1B2C3D4E5F600000000008D /* WallpaperSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000031 /* WallpaperSetupView.swift */; };
-		A1B2C3D4E5F600000000008E /* CodecSelfTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003B /* CodecSelfTest.swift */; };
-		A1B2C3D4E5F600000000008F /* Codecs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003C /* Codecs.swift */; };
-		A1B2C3D4E5F6000000000090 /* DepotManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003D /* DepotManifest.swift */; };
-		A1B2C3D4E5F6000000000091 /* Proto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003E /* Proto.swift */; };
-		A1B2C3D4E5F6000000000092 /* SteamCDN.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003F /* SteamCDN.swift */; };
-		A1B2C3D4E5F6000000000093 /* SteamCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000040 /* SteamCrypto.swift */; };
-		A1B2C3D4E5F6000000000094 /* SteamMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000041 /* SteamMessages.swift */; };
-		A1B2C3D4E5F6000000000095 /* SteamSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000042 /* SteamSession.swift */; };
-		A1B2C3D4E5F6000000000096 /* SteamTokenExchanger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000043 /* SteamTokenExchanger.swift */; };
-		A1B2C3D4E5F6000000000097 /* SteamTokenInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000044 /* SteamTokenInspector.swift */; };
-		A1B2C3D4E5F6000000000098 /* WorkshopDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000045 /* WorkshopDownloader.swift */; };
-		A1B2C3D4E5F6000000000099 /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000047 /* AccountStore.swift */; };
-		A1B2C3D4E5F600000000009A /* DiscoverModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000048 /* DiscoverModel.swift */; };
-		A1B2C3D4E5F600000000009B /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000049 /* DownloadManager.swift */; };
-		A1B2C3D4E5F600000000009C /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004A /* LibraryStore.swift */; };
-		A1B2C3D4E5F600000000009D /* LzmaDec.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004D /* LzmaDec.c */; };
-		A1B2C3D4E5F600000000009E /* wm_codecs.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000050 /* wm_codecs.c */; };
-		A1B2C3D4E5F600000000009F /* wm_gzip.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000052 /* wm_gzip.c */; };
-		A1B2C3D4E5F60000000000A0 /* zstd_single.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000053 /* zstd_single.c */; };
-		A1B2C3D4E5F60000000000A1 /* EffectOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000056 /* EffectOptionsTests.swift */; };
-		A1B2C3D4E5F60000000000A2 /* ProtoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000057 /* ProtoTests.swift */; };
-		A1B2C3D4E5F60000000000A3 /* StreamingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000058 /* StreamingTests.swift */; };
-		A1B2C3D4E5F60000000000A4 /* WeFiltersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000059 /* WeFiltersTests.swift */; };
-		A1B2C3D4E5F60000000000A5 /* WorkshopQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000005A /* WorkshopQueryTests.swift */; };
-		A1B2C3D4E5F60000000000A6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000009 /* Assets.xcassets */; };
-		A1B2C3D4E5F60000000000A7 /* vector.bin in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000035 /* vector.bin */; };
-		A1B2C3D4E5F60000000000A8 /* vector.lzma in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000036 /* vector.lzma */; };
-		A1B2C3D4E5F60000000000A9 /* vector.props in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000037 /* vector.props */; };
-		A1B2C3D4E5F60000000000AA /* vector.zst in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000038 /* vector.zst */; };
-		A1B2C3D4E5F60000000000AB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000039 /* PrivacyInfo.xcprivacy */; };
+		A1B2C3D4E5F600000000006E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000003 /* AppModel.swift */; };
+		A1B2C3D4E5F600000000006F /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000004 /* RemoteImage.swift */; };
+		A1B2C3D4E5F6000000000070 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000005 /* RootView.swift */; };
+		A1B2C3D4E5F6000000000071 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000006 /* Theme.swift */; };
+		A1B2C3D4E5F6000000000072 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000007 /* Toast.swift */; };
+		A1B2C3D4E5F6000000000073 /* WallpaperMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000008 /* WallpaperMobileApp.swift */; };
+		A1B2C3D4E5F6000000000074 /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000B /* AppLog.swift */; };
+		A1B2C3D4E5F6000000000075 /* EffectOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000C /* EffectOptions.swift */; };
+		A1B2C3D4E5F6000000000076 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000D /* Formatting.swift */; };
+		A1B2C3D4E5F6000000000077 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000E /* Models.swift */; };
+		A1B2C3D4E5F6000000000078 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000F /* Persistence.swift */; };
+		A1B2C3D4E5F6000000000079 /* WeFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000010 /* WeFilters.swift */; };
+		A1B2C3D4E5F600000000007A /* WorkshopQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000011 /* WorkshopQuery.swift */; };
+		A1B2C3D4E5F600000000007B /* AccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000014 /* AccountSheet.swift */; };
+		A1B2C3D4E5F600000000007C /* Feedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000016 /* Feedback.swift */; };
+		A1B2C3D4E5F600000000007D /* WorkshopCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000017 /* WorkshopCard.swift */; };
+		A1B2C3D4E5F600000000007E /* CommentsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000019 /* CommentsSheet.swift */; };
+		A1B2C3D4E5F600000000007F /* DetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001A /* DetailSheet.swift */; };
+		A1B2C3D4E5F6000000000080 /* DiscoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001C /* DiscoverView.swift */; };
+		A1B2C3D4E5F6000000000081 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001D /* FilterSheet.swift */; };
+		A1B2C3D4E5F6000000000082 /* AmbientPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001F /* AmbientPickerSheet.swift */; };
+		A1B2C3D4E5F6000000000083 /* AmbientWallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000020 /* AmbientWallpaperView.swift */; };
+		A1B2C3D4E5F6000000000084 /* LivePhotoBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000022 /* LivePhotoBuilder.swift */; };
+		A1B2C3D4E5F6000000000085 /* WallpaperExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000023 /* WallpaperExporter.swift */; };
+		A1B2C3D4E5F6000000000086 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000025 /* FavoritesView.swift */; };
+		A1B2C3D4E5F6000000000087 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000027 /* PlayerView.swift */; };
+		A1B2C3D4E5F6000000000088 /* WorkshopStreamLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000028 /* WorkshopStreamLoader.swift */; };
+		A1B2C3D4E5F6000000000089 /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002A /* SavedView.swift */; };
+		A1B2C3D4E5F600000000008A /* AboutSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002C /* AboutSheet.swift */; };
+		A1B2C3D4E5F600000000008B /* GeneralSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002D /* GeneralSettingsSheet.swift */; };
+		A1B2C3D4E5F600000000008C /* LogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002E /* LogView.swift */; };
+		A1B2C3D4E5F600000000008D /* EffectPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000030 /* EffectPanelView.swift */; };
+		A1B2C3D4E5F600000000008E /* WallpaperSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000031 /* WallpaperSetupView.swift */; };
+		A1B2C3D4E5F600000000008F /* CodecSelfTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003B /* CodecSelfTest.swift */; };
+		A1B2C3D4E5F6000000000090 /* Codecs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003C /* Codecs.swift */; };
+		A1B2C3D4E5F6000000000091 /* DepotManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003D /* DepotManifest.swift */; };
+		A1B2C3D4E5F6000000000092 /* Proto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003E /* Proto.swift */; };
+		A1B2C3D4E5F6000000000093 /* SteamCDN.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003F /* SteamCDN.swift */; };
+		A1B2C3D4E5F6000000000094 /* SteamCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000040 /* SteamCrypto.swift */; };
+		A1B2C3D4E5F6000000000095 /* SteamJWT.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000041 /* SteamJWT.swift */; };
+		A1B2C3D4E5F6000000000096 /* SteamMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000042 /* SteamMessages.swift */; };
+		A1B2C3D4E5F6000000000097 /* SteamSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000043 /* SteamSession.swift */; };
+		A1B2C3D4E5F6000000000098 /* SteamTokenExchanger.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000044 /* SteamTokenExchanger.swift */; };
+		A1B2C3D4E5F6000000000099 /* SteamTokenInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000045 /* SteamTokenInspector.swift */; };
+		A1B2C3D4E5F600000000009A /* WorkshopDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000046 /* WorkshopDownloader.swift */; };
+		A1B2C3D4E5F600000000009B /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000048 /* AccountStore.swift */; };
+		A1B2C3D4E5F600000000009C /* DiscoverModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000049 /* DiscoverModel.swift */; };
+		A1B2C3D4E5F600000000009D /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004A /* DownloadManager.swift */; };
+		A1B2C3D4E5F600000000009E /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004B /* LibraryStore.swift */; };
+		A1B2C3D4E5F600000000009F /* LzmaDec.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004E /* LzmaDec.c */; };
+		A1B2C3D4E5F60000000000A0 /* wm_codecs.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000051 /* wm_codecs.c */; };
+		A1B2C3D4E5F60000000000A1 /* wm_gzip.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000053 /* wm_gzip.c */; };
+		A1B2C3D4E5F60000000000A2 /* zstd_single.c in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000054 /* zstd_single.c */; };
+		A1B2C3D4E5F60000000000A3 /* EffectOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000057 /* EffectOptionsTests.swift */; };
+		A1B2C3D4E5F60000000000A4 /* ProtoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000058 /* ProtoTests.swift */; };
+		A1B2C3D4E5F60000000000A5 /* StreamingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000059 /* StreamingTests.swift */; };
+		A1B2C3D4E5F60000000000A6 /* WeFiltersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000005A /* WeFiltersTests.swift */; };
+		A1B2C3D4E5F60000000000A7 /* WorkshopQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000005B /* WorkshopQueryTests.swift */; };
+		A1B2C3D4E5F60000000000A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000009 /* Assets.xcassets */; };
+		A1B2C3D4E5F60000000000A9 /* vector.bin in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000035 /* vector.bin */; };
+		A1B2C3D4E5F60000000000AA /* vector.lzma in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000036 /* vector.lzma */; };
+		A1B2C3D4E5F60000000000AB /* vector.props in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000037 /* vector.props */; };
+		A1B2C3D4E5F60000000000AC /* vector.zst in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000038 /* vector.zst */; };
+		A1B2C3D4E5F60000000000AD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000039 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		A1B2C3D4E5F600000000006B /* PBXContainerItemProxy */ = {
+		A1B2C3D4E5F600000000006C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = A1B2C3D4E5F600000000005F /* Project object */;
+			containerPortal = A1B2C3D4E5F6000000000060 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = A1B2C3D4E5F6000000000060;
+			remoteGlobalIDString = A1B2C3D4E5F6000000000061;
 			remoteInfo = WallpaperMobile;
 		};
 /* End PBXContainerItemProxy section */
@@ -129,48 +130,49 @@
 		A1B2C3D4E5F600000000003E /* Proto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Proto.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F600000000003F /* SteamCDN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamCDN.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000040 /* SteamCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamCrypto.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000041 /* SteamMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamMessages.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000042 /* SteamSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamSession.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000043 /* SteamTokenExchanger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamTokenExchanger.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000044 /* SteamTokenInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamTokenInspector.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000045 /* WorkshopDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopDownloader.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000047 /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000048 /* DiscoverModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverModel.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000049 /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000004A /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000004C /* 7zTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = 7zTypes.h; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000004D /* LzmaDec.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LzmaDec.c; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000004E /* LzmaDec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LzmaDec.h; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000004F /* Precomp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Precomp.h; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000050 /* wm_codecs.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wm_codecs.c; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000051 /* wm_codecs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wm_codecs.h; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000052 /* wm_gzip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wm_gzip.c; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000053 /* zstd_single.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zstd_single.c; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000054 /* WallpaperMobile-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WallpaperMobile-Bridging-Header.h"; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000056 /* EffectOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectOptionsTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000057 /* ProtoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtoTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000058 /* StreamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000059 /* WeFiltersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeFiltersTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000005A /* WorkshopQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopQueryTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000041 /* SteamJWT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamJWT.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000042 /* SteamMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamMessages.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000043 /* SteamSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamSession.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000044 /* SteamTokenExchanger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamTokenExchanger.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000045 /* SteamTokenInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SteamTokenInspector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000046 /* WorkshopDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopDownloader.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000048 /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000049 /* DiscoverModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverModel.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004A /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004B /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004D /* 7zTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = 7zTypes.h; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004E /* LzmaDec.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = LzmaDec.c; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004F /* LzmaDec.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LzmaDec.h; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000050 /* Precomp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Precomp.h; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000051 /* wm_codecs.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wm_codecs.c; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000052 /* wm_codecs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = wm_codecs.h; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000053 /* wm_gzip.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = wm_gzip.c; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000054 /* zstd_single.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = zstd_single.c; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000055 /* WallpaperMobile-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WallpaperMobile-Bridging-Header.h"; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000057 /* EffectOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectOptionsTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000058 /* ProtoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProtoTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000059 /* StreamingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamingTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000005A /* WeFiltersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeFiltersTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000005B /* WorkshopQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopQueryTests.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000035 /* vector.bin */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector.bin; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000036 /* vector.lzma */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector.lzma; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000037 /* vector.props */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector.props; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000038 /* vector.zst */ = {isa = PBXFileReference; lastKnownFileType = text; path = vector.zst; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000039 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000005B /* WallpaperMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WallpaperMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1B2C3D4E5F600000000005C /* WallpaperMobileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WallpaperMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F600000000005C /* WallpaperMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WallpaperMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F600000000005D /* WallpaperMobileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WallpaperMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A1B2C3D4E5F6000000000064 /* Frameworks */ = {
+		A1B2C3D4E5F6000000000065 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1B2C3D4E5F6000000000066 /* Frameworks */ = {
+		A1B2C3D4E5F6000000000067 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -180,12 +182,12 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A1B2C3D4E5F600000000005D = {
+		A1B2C3D4E5F600000000005E = {
 			isa = PBXGroup;
 			children = (
 				A1B2C3D4E5F6000000000001 /* WallpaperMobile */,
-				A1B2C3D4E5F6000000000055 /* WallpaperMobileTests */,
-				A1B2C3D4E5F600000000005E /* Products */,
+				A1B2C3D4E5F6000000000056 /* WallpaperMobileTests */,
+				A1B2C3D4E5F600000000005F /* Products */,
 			);
 			sourceTree = "<group>";
 		};
@@ -199,9 +201,9 @@
 			A1B2C3D4E5F6000000000032 /* Info.plist */,
 			A1B2C3D4E5F6000000000033 /* Resources */,
 			A1B2C3D4E5F600000000003A /* Steam */,
-			A1B2C3D4E5F6000000000046 /* Store */,
-			A1B2C3D4E5F600000000004B /* ThirdParty */,
-			A1B2C3D4E5F6000000000054 /* WallpaperMobile-Bridging-Header.h */,
+			A1B2C3D4E5F6000000000047 /* Store */,
+			A1B2C3D4E5F600000000004C /* ThirdParty */,
+			A1B2C3D4E5F6000000000055 /* WallpaperMobile-Bridging-Header.h */,
 			);
 			path = WallpaperMobile;
 			sourceTree = "<group>";
@@ -377,58 +379,59 @@
 			A1B2C3D4E5F600000000003E /* Proto.swift */,
 			A1B2C3D4E5F600000000003F /* SteamCDN.swift */,
 			A1B2C3D4E5F6000000000040 /* SteamCrypto.swift */,
-			A1B2C3D4E5F6000000000041 /* SteamMessages.swift */,
-			A1B2C3D4E5F6000000000042 /* SteamSession.swift */,
-			A1B2C3D4E5F6000000000043 /* SteamTokenExchanger.swift */,
-			A1B2C3D4E5F6000000000044 /* SteamTokenInspector.swift */,
-			A1B2C3D4E5F6000000000045 /* WorkshopDownloader.swift */,
+			A1B2C3D4E5F6000000000041 /* SteamJWT.swift */,
+			A1B2C3D4E5F6000000000042 /* SteamMessages.swift */,
+			A1B2C3D4E5F6000000000043 /* SteamSession.swift */,
+			A1B2C3D4E5F6000000000044 /* SteamTokenExchanger.swift */,
+			A1B2C3D4E5F6000000000045 /* SteamTokenInspector.swift */,
+			A1B2C3D4E5F6000000000046 /* WorkshopDownloader.swift */,
 			);
 			path = Steam;
 			sourceTree = "<group>";
 		};
-		A1B2C3D4E5F6000000000046 /* Store */ = {
+		A1B2C3D4E5F6000000000047 /* Store */ = {
 			isa = PBXGroup;
 			children = (
-			A1B2C3D4E5F6000000000047 /* AccountStore.swift */,
-			A1B2C3D4E5F6000000000048 /* DiscoverModel.swift */,
-			A1B2C3D4E5F6000000000049 /* DownloadManager.swift */,
-			A1B2C3D4E5F600000000004A /* LibraryStore.swift */,
+			A1B2C3D4E5F6000000000048 /* AccountStore.swift */,
+			A1B2C3D4E5F6000000000049 /* DiscoverModel.swift */,
+			A1B2C3D4E5F600000000004A /* DownloadManager.swift */,
+			A1B2C3D4E5F600000000004B /* LibraryStore.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
 		};
-		A1B2C3D4E5F600000000004B /* ThirdParty */ = {
+		A1B2C3D4E5F600000000004C /* ThirdParty */ = {
 			isa = PBXGroup;
 			children = (
-			A1B2C3D4E5F600000000004C /* 7zTypes.h */,
-			A1B2C3D4E5F600000000004D /* LzmaDec.c */,
-			A1B2C3D4E5F600000000004E /* LzmaDec.h */,
-			A1B2C3D4E5F600000000004F /* Precomp.h */,
-			A1B2C3D4E5F6000000000050 /* wm_codecs.c */,
-			A1B2C3D4E5F6000000000051 /* wm_codecs.h */,
-			A1B2C3D4E5F6000000000052 /* wm_gzip.c */,
-			A1B2C3D4E5F6000000000053 /* zstd_single.c */,
+			A1B2C3D4E5F600000000004D /* 7zTypes.h */,
+			A1B2C3D4E5F600000000004E /* LzmaDec.c */,
+			A1B2C3D4E5F600000000004F /* LzmaDec.h */,
+			A1B2C3D4E5F6000000000050 /* Precomp.h */,
+			A1B2C3D4E5F6000000000051 /* wm_codecs.c */,
+			A1B2C3D4E5F6000000000052 /* wm_codecs.h */,
+			A1B2C3D4E5F6000000000053 /* wm_gzip.c */,
+			A1B2C3D4E5F6000000000054 /* zstd_single.c */,
 			);
 			path = ThirdParty;
 			sourceTree = "<group>";
 		};
-		A1B2C3D4E5F6000000000055 /* WallpaperMobileTests */ = {
+		A1B2C3D4E5F6000000000056 /* WallpaperMobileTests */ = {
 			isa = PBXGroup;
 			children = (
-			A1B2C3D4E5F6000000000056 /* EffectOptionsTests.swift */,
-			A1B2C3D4E5F6000000000057 /* ProtoTests.swift */,
-			A1B2C3D4E5F6000000000058 /* StreamingTests.swift */,
-			A1B2C3D4E5F6000000000059 /* WeFiltersTests.swift */,
-			A1B2C3D4E5F600000000005A /* WorkshopQueryTests.swift */,
+			A1B2C3D4E5F6000000000057 /* EffectOptionsTests.swift */,
+			A1B2C3D4E5F6000000000058 /* ProtoTests.swift */,
+			A1B2C3D4E5F6000000000059 /* StreamingTests.swift */,
+			A1B2C3D4E5F600000000005A /* WeFiltersTests.swift */,
+			A1B2C3D4E5F600000000005B /* WorkshopQueryTests.swift */,
 			);
 			path = WallpaperMobileTests;
 			sourceTree = "<group>";
 		};
-		A1B2C3D4E5F600000000005E /* Products */ = {
+		A1B2C3D4E5F600000000005F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1B2C3D4E5F600000000005B /* WallpaperMobile.app */,
-				A1B2C3D4E5F600000000005C /* WallpaperMobileTests.xctest */,
+				A1B2C3D4E5F600000000005C /* WallpaperMobile.app */,
+				A1B2C3D4E5F600000000005D /* WallpaperMobileTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -436,13 +439,13 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1B2C3D4E5F6000000000060 /* WallpaperMobile */ = {
+		A1B2C3D4E5F6000000000061 /* WallpaperMobile */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1B2C3D4E5F6000000000069 /* Build configuration list for PBXNativeTarget "WallpaperMobile" */;
+			buildConfigurationList = A1B2C3D4E5F600000000006A /* Build configuration list for PBXNativeTarget "WallpaperMobile" */;
 			buildPhases = (
-				A1B2C3D4E5F6000000000062 /* Sources */,
-				A1B2C3D4E5F6000000000064 /* Frameworks */,
-				A1B2C3D4E5F6000000000063 /* Resources */,
+				A1B2C3D4E5F6000000000063 /* Sources */,
+				A1B2C3D4E5F6000000000065 /* Frameworks */,
+				A1B2C3D4E5F6000000000064 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -450,47 +453,47 @@
 			);
 			name = WallpaperMobile;
 			productName = WallpaperMobile;
-			productReference = A1B2C3D4E5F600000000005B /* WallpaperMobile.app */;
+			productReference = A1B2C3D4E5F600000000005C /* WallpaperMobile.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A1B2C3D4E5F6000000000061 /* WallpaperMobileTests */ = {
+		A1B2C3D4E5F6000000000062 /* WallpaperMobileTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1B2C3D4E5F600000000006A /* Build configuration list for PBXNativeTarget "WallpaperMobileTests" */;
+			buildConfigurationList = A1B2C3D4E5F600000000006B /* Build configuration list for PBXNativeTarget "WallpaperMobileTests" */;
 			buildPhases = (
-				A1B2C3D4E5F6000000000065 /* Sources */,
-				A1B2C3D4E5F6000000000066 /* Frameworks */,
-				A1B2C3D4E5F6000000000067 /* Resources */,
+				A1B2C3D4E5F6000000000066 /* Sources */,
+				A1B2C3D4E5F6000000000067 /* Frameworks */,
+				A1B2C3D4E5F6000000000068 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				A1B2C3D4E5F600000000006C /* PBXTargetDependency */,
+				A1B2C3D4E5F600000000006D /* PBXTargetDependency */,
 			);
 			name = WallpaperMobileTests;
 			productName = WallpaperMobileTests;
-			productReference = A1B2C3D4E5F600000000005C /* WallpaperMobileTests.xctest */;
+			productReference = A1B2C3D4E5F600000000005D /* WallpaperMobileTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A1B2C3D4E5F600000000005F /* Project object */ = {
+		A1B2C3D4E5F6000000000060 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					A1B2C3D4E5F6000000000060 = {
-						CreatedOnToolsVersion = 16.0;
-					};
 					A1B2C3D4E5F6000000000061 = {
 						CreatedOnToolsVersion = 16.0;
-						TestTargetID = A1B2C3D4E5F6000000000060;
+					};
+					A1B2C3D4E5F6000000000062 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = A1B2C3D4E5F6000000000061;
 					};
 				};
 			};
-			buildConfigurationList = A1B2C3D4E5F6000000000068 /* Build configuration list for PBXProject "WallpaperMobile" */;
+			buildConfigurationList = A1B2C3D4E5F6000000000069 /* Build configuration list for PBXProject "WallpaperMobile" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = "zh-Hans";
 			hasScannedForEncodings = 0;
@@ -499,32 +502,32 @@
 				Base,
 				"zh-Hans",
 			);
-			mainGroup = A1B2C3D4E5F600000000005D;
-			productRefGroup = A1B2C3D4E5F600000000005E /* Products */;
+			mainGroup = A1B2C3D4E5F600000000005E;
+			productRefGroup = A1B2C3D4E5F600000000005F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1B2C3D4E5F6000000000060 /* WallpaperMobile */,
-				A1B2C3D4E5F6000000000061 /* WallpaperMobileTests */,
+				A1B2C3D4E5F6000000000061 /* WallpaperMobile */,
+				A1B2C3D4E5F6000000000062 /* WallpaperMobileTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		A1B2C3D4E5F6000000000063 /* Resources */ = {
+		A1B2C3D4E5F6000000000064 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F60000000000A6 /* Assets.xcassets in Resources */,
-				A1B2C3D4E5F60000000000A7 /* vector.bin in Resources */,
-				A1B2C3D4E5F60000000000A8 /* vector.lzma in Resources */,
-				A1B2C3D4E5F60000000000A9 /* vector.props in Resources */,
-				A1B2C3D4E5F60000000000AA /* vector.zst in Resources */,
-				A1B2C3D4E5F60000000000AB /* PrivacyInfo.xcprivacy in Resources */,
+				A1B2C3D4E5F60000000000A8 /* Assets.xcassets in Resources */,
+				A1B2C3D4E5F60000000000A9 /* vector.bin in Resources */,
+				A1B2C3D4E5F60000000000AA /* vector.lzma in Resources */,
+				A1B2C3D4E5F60000000000AB /* vector.props in Resources */,
+				A1B2C3D4E5F60000000000AC /* vector.zst in Resources */,
+				A1B2C3D4E5F60000000000AD /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1B2C3D4E5F6000000000067 /* Resources */ = {
+		A1B2C3D4E5F6000000000068 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -534,89 +537,90 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A1B2C3D4E5F6000000000062 /* Sources */ = {
+		A1B2C3D4E5F6000000000063 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F600000000006D /* AppModel.swift in Sources */,
-				A1B2C3D4E5F600000000006E /* RemoteImage.swift in Sources */,
-				A1B2C3D4E5F600000000006F /* RootView.swift in Sources */,
-				A1B2C3D4E5F6000000000070 /* Theme.swift in Sources */,
-				A1B2C3D4E5F6000000000071 /* Toast.swift in Sources */,
-				A1B2C3D4E5F6000000000072 /* WallpaperMobileApp.swift in Sources */,
-				A1B2C3D4E5F6000000000073 /* AppLog.swift in Sources */,
-				A1B2C3D4E5F6000000000074 /* EffectOptions.swift in Sources */,
-				A1B2C3D4E5F6000000000075 /* Formatting.swift in Sources */,
-				A1B2C3D4E5F6000000000076 /* Models.swift in Sources */,
-				A1B2C3D4E5F6000000000077 /* Persistence.swift in Sources */,
-				A1B2C3D4E5F6000000000078 /* WeFilters.swift in Sources */,
-				A1B2C3D4E5F6000000000079 /* WorkshopQuery.swift in Sources */,
-				A1B2C3D4E5F600000000007A /* AccountSheet.swift in Sources */,
-				A1B2C3D4E5F600000000007B /* Feedback.swift in Sources */,
-				A1B2C3D4E5F600000000007C /* WorkshopCard.swift in Sources */,
-				A1B2C3D4E5F600000000007D /* CommentsSheet.swift in Sources */,
-				A1B2C3D4E5F600000000007E /* DetailSheet.swift in Sources */,
-				A1B2C3D4E5F600000000007F /* DiscoverView.swift in Sources */,
-				A1B2C3D4E5F6000000000080 /* FilterSheet.swift in Sources */,
-				A1B2C3D4E5F6000000000081 /* AmbientPickerSheet.swift in Sources */,
-				A1B2C3D4E5F6000000000082 /* AmbientWallpaperView.swift in Sources */,
-				A1B2C3D4E5F6000000000083 /* LivePhotoBuilder.swift in Sources */,
-				A1B2C3D4E5F6000000000084 /* WallpaperExporter.swift in Sources */,
-				A1B2C3D4E5F6000000000085 /* FavoritesView.swift in Sources */,
-				A1B2C3D4E5F6000000000086 /* PlayerView.swift in Sources */,
-				A1B2C3D4E5F6000000000087 /* WorkshopStreamLoader.swift in Sources */,
-				A1B2C3D4E5F6000000000088 /* SavedView.swift in Sources */,
-				A1B2C3D4E5F6000000000089 /* AboutSheet.swift in Sources */,
-				A1B2C3D4E5F600000000008A /* GeneralSettingsSheet.swift in Sources */,
-				A1B2C3D4E5F600000000008B /* LogView.swift in Sources */,
-				A1B2C3D4E5F600000000008C /* EffectPanelView.swift in Sources */,
-				A1B2C3D4E5F600000000008D /* WallpaperSetupView.swift in Sources */,
-				A1B2C3D4E5F600000000008E /* CodecSelfTest.swift in Sources */,
-				A1B2C3D4E5F600000000008F /* Codecs.swift in Sources */,
-				A1B2C3D4E5F6000000000090 /* DepotManifest.swift in Sources */,
-				A1B2C3D4E5F6000000000091 /* Proto.swift in Sources */,
-				A1B2C3D4E5F6000000000092 /* SteamCDN.swift in Sources */,
-				A1B2C3D4E5F6000000000093 /* SteamCrypto.swift in Sources */,
-				A1B2C3D4E5F6000000000094 /* SteamMessages.swift in Sources */,
-				A1B2C3D4E5F6000000000095 /* SteamSession.swift in Sources */,
-				A1B2C3D4E5F6000000000096 /* SteamTokenExchanger.swift in Sources */,
-				A1B2C3D4E5F6000000000097 /* SteamTokenInspector.swift in Sources */,
-				A1B2C3D4E5F6000000000098 /* WorkshopDownloader.swift in Sources */,
-				A1B2C3D4E5F6000000000099 /* AccountStore.swift in Sources */,
-				A1B2C3D4E5F600000000009A /* DiscoverModel.swift in Sources */,
-				A1B2C3D4E5F600000000009B /* DownloadManager.swift in Sources */,
-				A1B2C3D4E5F600000000009C /* LibraryStore.swift in Sources */,
-				A1B2C3D4E5F600000000009D /* LzmaDec.c in Sources */,
-				A1B2C3D4E5F600000000009E /* wm_codecs.c in Sources */,
-				A1B2C3D4E5F600000000009F /* wm_gzip.c in Sources */,
-				A1B2C3D4E5F60000000000A0 /* zstd_single.c in Sources */,
+				A1B2C3D4E5F600000000006E /* AppModel.swift in Sources */,
+				A1B2C3D4E5F600000000006F /* RemoteImage.swift in Sources */,
+				A1B2C3D4E5F6000000000070 /* RootView.swift in Sources */,
+				A1B2C3D4E5F6000000000071 /* Theme.swift in Sources */,
+				A1B2C3D4E5F6000000000072 /* Toast.swift in Sources */,
+				A1B2C3D4E5F6000000000073 /* WallpaperMobileApp.swift in Sources */,
+				A1B2C3D4E5F6000000000074 /* AppLog.swift in Sources */,
+				A1B2C3D4E5F6000000000075 /* EffectOptions.swift in Sources */,
+				A1B2C3D4E5F6000000000076 /* Formatting.swift in Sources */,
+				A1B2C3D4E5F6000000000077 /* Models.swift in Sources */,
+				A1B2C3D4E5F6000000000078 /* Persistence.swift in Sources */,
+				A1B2C3D4E5F6000000000079 /* WeFilters.swift in Sources */,
+				A1B2C3D4E5F600000000007A /* WorkshopQuery.swift in Sources */,
+				A1B2C3D4E5F600000000007B /* AccountSheet.swift in Sources */,
+				A1B2C3D4E5F600000000007C /* Feedback.swift in Sources */,
+				A1B2C3D4E5F600000000007D /* WorkshopCard.swift in Sources */,
+				A1B2C3D4E5F600000000007E /* CommentsSheet.swift in Sources */,
+				A1B2C3D4E5F600000000007F /* DetailSheet.swift in Sources */,
+				A1B2C3D4E5F6000000000080 /* DiscoverView.swift in Sources */,
+				A1B2C3D4E5F6000000000081 /* FilterSheet.swift in Sources */,
+				A1B2C3D4E5F6000000000082 /* AmbientPickerSheet.swift in Sources */,
+				A1B2C3D4E5F6000000000083 /* AmbientWallpaperView.swift in Sources */,
+				A1B2C3D4E5F6000000000084 /* LivePhotoBuilder.swift in Sources */,
+				A1B2C3D4E5F6000000000085 /* WallpaperExporter.swift in Sources */,
+				A1B2C3D4E5F6000000000086 /* FavoritesView.swift in Sources */,
+				A1B2C3D4E5F6000000000087 /* PlayerView.swift in Sources */,
+				A1B2C3D4E5F6000000000088 /* WorkshopStreamLoader.swift in Sources */,
+				A1B2C3D4E5F6000000000089 /* SavedView.swift in Sources */,
+				A1B2C3D4E5F600000000008A /* AboutSheet.swift in Sources */,
+				A1B2C3D4E5F600000000008B /* GeneralSettingsSheet.swift in Sources */,
+				A1B2C3D4E5F600000000008C /* LogView.swift in Sources */,
+				A1B2C3D4E5F600000000008D /* EffectPanelView.swift in Sources */,
+				A1B2C3D4E5F600000000008E /* WallpaperSetupView.swift in Sources */,
+				A1B2C3D4E5F600000000008F /* CodecSelfTest.swift in Sources */,
+				A1B2C3D4E5F6000000000090 /* Codecs.swift in Sources */,
+				A1B2C3D4E5F6000000000091 /* DepotManifest.swift in Sources */,
+				A1B2C3D4E5F6000000000092 /* Proto.swift in Sources */,
+				A1B2C3D4E5F6000000000093 /* SteamCDN.swift in Sources */,
+				A1B2C3D4E5F6000000000094 /* SteamCrypto.swift in Sources */,
+				A1B2C3D4E5F6000000000095 /* SteamJWT.swift in Sources */,
+				A1B2C3D4E5F6000000000096 /* SteamMessages.swift in Sources */,
+				A1B2C3D4E5F6000000000097 /* SteamSession.swift in Sources */,
+				A1B2C3D4E5F6000000000098 /* SteamTokenExchanger.swift in Sources */,
+				A1B2C3D4E5F6000000000099 /* SteamTokenInspector.swift in Sources */,
+				A1B2C3D4E5F600000000009A /* WorkshopDownloader.swift in Sources */,
+				A1B2C3D4E5F600000000009B /* AccountStore.swift in Sources */,
+				A1B2C3D4E5F600000000009C /* DiscoverModel.swift in Sources */,
+				A1B2C3D4E5F600000000009D /* DownloadManager.swift in Sources */,
+				A1B2C3D4E5F600000000009E /* LibraryStore.swift in Sources */,
+				A1B2C3D4E5F600000000009F /* LzmaDec.c in Sources */,
+				A1B2C3D4E5F60000000000A0 /* wm_codecs.c in Sources */,
+				A1B2C3D4E5F60000000000A1 /* wm_gzip.c in Sources */,
+				A1B2C3D4E5F60000000000A2 /* zstd_single.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1B2C3D4E5F6000000000065 /* Sources */ = {
+		A1B2C3D4E5F6000000000066 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F60000000000A1 /* EffectOptionsTests.swift in Sources */,
-				A1B2C3D4E5F60000000000A2 /* ProtoTests.swift in Sources */,
-				A1B2C3D4E5F60000000000A3 /* StreamingTests.swift in Sources */,
-				A1B2C3D4E5F60000000000A4 /* WeFiltersTests.swift in Sources */,
-				A1B2C3D4E5F60000000000A5 /* WorkshopQueryTests.swift in Sources */,
+				A1B2C3D4E5F60000000000A3 /* EffectOptionsTests.swift in Sources */,
+				A1B2C3D4E5F60000000000A4 /* ProtoTests.swift in Sources */,
+				A1B2C3D4E5F60000000000A5 /* StreamingTests.swift in Sources */,
+				A1B2C3D4E5F60000000000A6 /* WeFiltersTests.swift in Sources */,
+				A1B2C3D4E5F60000000000A7 /* WorkshopQueryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		A1B2C3D4E5F600000000006C /* PBXTargetDependency */ = {
+		A1B2C3D4E5F600000000006D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A1B2C3D4E5F6000000000060 /* WallpaperMobile */;
-			targetProxy = A1B2C3D4E5F600000000006B /* PBXContainerItemProxy */;
+			target = A1B2C3D4E5F6000000000061 /* WallpaperMobile */;
+			targetProxy = A1B2C3D4E5F600000000006C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		A1B2C3D4E5F60000000000AC /* Debug */ = {
+		A1B2C3D4E5F60000000000AE /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -659,7 +663,7 @@
 			};
 			name = Debug;
 		};
-		A1B2C3D4E5F60000000000AD /* Release */ = {
+		A1B2C3D4E5F60000000000AF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -699,7 +703,7 @@
 			};
 			name = Release;
 		};
-		A1B2C3D4E5F60000000000AE /* Debug */ = {
+		A1B2C3D4E5F60000000000B0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -734,7 +738,7 @@
 			};
 			name = Debug;
 		};
-		A1B2C3D4E5F60000000000AF /* Release */ = {
+		A1B2C3D4E5F60000000000B1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -769,7 +773,7 @@
 			};
 			name = Release;
 		};
-		A1B2C3D4E5F60000000000B0 /* Debug */ = {
+		A1B2C3D4E5F60000000000B2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -786,7 +790,7 @@
 			};
 			name = Debug;
 		};
-		A1B2C3D4E5F60000000000B1 /* Release */ = {
+		A1B2C3D4E5F60000000000B3 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -806,16 +810,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1B2C3D4E5F6000000000068 /* Build configuration list for PBXProject "WallpaperMobile" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A1B2C3D4E5F60000000000AC /* Debug */,
-				A1B2C3D4E5F60000000000AD /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		A1B2C3D4E5F6000000000069 /* Build configuration list for PBXNativeTarget "WallpaperMobile" */ = {
+		A1B2C3D4E5F6000000000069 /* Build configuration list for PBXProject "WallpaperMobile" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D4E5F60000000000AE /* Debug */,
@@ -824,7 +819,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1B2C3D4E5F600000000006A /* Build configuration list for PBXNativeTarget "WallpaperMobileTests" */ = {
+		A1B2C3D4E5F600000000006A /* Build configuration list for PBXNativeTarget "WallpaperMobile" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D4E5F60000000000B0 /* Debug */,
@@ -833,7 +828,16 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A1B2C3D4E5F600000000006B /* Build configuration list for PBXNativeTarget "WallpaperMobileTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60000000000B2 /* Debug */,
+				A1B2C3D4E5F60000000000B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 	};
-	rootObject = A1B2C3D4E5F600000000005F /* Project object */;
+	rootObject = A1B2C3D4E5F6000000000060 /* Project object */;
 }

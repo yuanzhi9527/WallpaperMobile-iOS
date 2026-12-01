@@ -158,7 +158,14 @@ final class AccountStore {
 
         // Step 1: mint a client-audience token. Tried over HTTPS first because the
         // CM variant of the same call answered 没有访问权限.
-        let steamID = await session.pendingAuthSteamID
+        // The tokens are JWTs: read the audience and SteamID straight out of them.
+        // Nothing about the login has been observable until now; this makes the
+        // one fact that matters (aud) visible in the log.
+        for candidate in result.candidates.prefix(2) {
+            Log.info("账号", "token field=\(candidate.field) \(candidate.length)B → \(SteamJWT.summary(candidate.value))")
+        }
+        var steamID = await session.pendingAuthSteamID
+        if steamID == 0 { steamID = SteamJWT.steamID(refreshToken) }
         Log.info("账号", "交换 token 使用 steamid=\(steamID)")
         if !refreshToken.isEmpty, steamID != 0 {
             do {
