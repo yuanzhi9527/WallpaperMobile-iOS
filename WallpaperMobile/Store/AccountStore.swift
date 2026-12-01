@@ -150,7 +150,7 @@ final class AccountStore {
         let result = try await session.pollAuthorization()
         let name = result.accountName
         // The long-lived token is what auto-login needs later.
-        let refreshToken = result.candidates.first(where: { .field == 3 })?.value
+        let refreshToken = result.candidates.first(where: { field in field.field == 3 })?.value
             ?? result.candidates.first?.value
             ?? result.refreshToken
 
