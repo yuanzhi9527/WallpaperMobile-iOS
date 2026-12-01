@@ -1,11 +1,13 @@
 # 编译错误摘要
 
-- 时间：2026-12-01 05:07:29 UTC
+- 时间：2026-12-01 05:18:19 UTC
 - Xcode：Xcode 26.3
-- 提交：`f32df3270f2e9281018659a58e23d2a3ce0bad9b`
+- 提交：`a64aa34a70e86f2c0f17af1ddcc3477d68ec9d7c`
 
 ## 编译错误（error:）
 ```text
+/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Store/AccountStore.swift:153:59: error: contextual type for closure argument list expects 1 argument, which cannot be implicitly ignored
+/Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/Store/AccountStore.swift:153:62: error: type 'Int' has no member 'field'
 ```
 
 ## 链接错误（Undefined symbols / ld:）
@@ -14,9 +16,4 @@
 
 ## 上下文（最后一个失败任务前后 60 行）
 ```text
-459:CompileC /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/build/DerivedData/Build/Intermediates.noindex/WallpaperMobile.build/Release-iphoneos/WallpaperMobile.build/Objects-normal/arm64/LzmaDec.o /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty/LzmaDec.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WallpaperMobile' from project 'WallpaperMobile')
-474:CompileC /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/build/DerivedData/Build/Intermediates.noindex/WallpaperMobile.build/Release-iphoneos/WallpaperMobile.build/Objects-normal/arm64/wm_codecs.o /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty/wm_codecs.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WallpaperMobile' from project 'WallpaperMobile')
-485:CompileC /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/build/DerivedData/Build/Intermediates.noindex/WallpaperMobile.build/Release-iphoneos/WallpaperMobile.build/Objects-normal/arm64/zstd_single.o /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty/zstd_single.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WallpaperMobile' from project 'WallpaperMobile')
-499:CompileC /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/build/DerivedData/Build/Intermediates.noindex/WallpaperMobile.build/Release-iphoneos/WallpaperMobile.build/Objects-normal/arm64/wm_gzip.o /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/WallpaperMobile/ThirdParty/wm_gzip.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WallpaperMobile' from project 'WallpaperMobile')
-506:Ld /Users/runner/work/WallpaperMobile-iOS/WallpaperMobile-iOS/build/DerivedData/Build/Products/Release-iphoneos/WallpaperMobile.app/WallpaperMobile normal (in target 'WallpaperMobile' from project 'WallpaperMobile')
 ```
