@@ -13,6 +13,8 @@ enum EMsg: UInt32 {
     case clientGetDepotDecryptionKey = 5438
     case clientGetDepotDecryptionKeyResponse = 5439
     case clientLogon = 5514
+    case clientNewLoginKey = 761
+    case clientNewLoginKeyAccepted = 762
     case clientHello = 9805
     case serviceCallFromClientNonAuthed = 9804
 }
@@ -49,8 +51,10 @@ enum EResult: Int32 {
     case duplicateRequest = 29
     case staleData = 30
     case loggedInElsewhere2 = 31
+    case accountLogonDenied = 63
     case invalidLoginAuthCode = 65
     case accountLoginDeniedThrottle = 87
+    case accountLoginDeniedNeedTwoFactor = 85
     case twoFactorCodeMismatch = 88
     case twoFactorActivationCodeMismatch = 89
     case accountAssociatedToMultiplePartners = 90
@@ -236,11 +240,85 @@ enum SteamLogon {
         return (header, w.data)
     }
 
+    /// `CMsgClientLogon` with a password, the way the desktop client does it.
+    ///
+    /// 1 protocol_version, 2 obfuscated ip, 3 cell_id, 5 client package version,
+    /// 6 language, 7 os type, 8 should_remember_password, 30 machine_id,
+    /// 50 account_name, 51 password, 84 auth_code (Steam Guard),
+    /// 96 machine_name, 102 supports_rate_limit_response.
+    static func passwordLogon(accountName: String, password: String, authCode: String?,
+                              loginID: UInt32, machineID: Data, machineName: String,
+                              cellID: UInt32, rememberPassword: Bool) -> (header: SteamHeader, body: Data) {
+        var header = SteamHeader()
+        header.steamID = 0
+        var w = ProtoWriter()
+        w.uint(1, UInt64(protocolVersion))
+        var ip = ProtoWriter()
+        ip.fixed32(1, loginID)
+        w.message(11, ip.data)
+        w.uint(2, UInt64(loginID))
+        w.uint(3, UInt64(cellID))
+        w.uint(5, 1771)
+        w.string(6, "english")
+        w.uint(7, UInt64(osTypeIOS))
+        w.bool(8, rememberPassword)
+        w.bytes(30, machineID)
+        w.string(50, accountName)
+        w.string(51, password)
+        if let authCode, !authCode.isEmpty {
+            w.string(84, authCode)
+        }
+        w.string(96, machineName)
+        w.bool(102, true)
+        return (header, w.data)
+    }
+
+    /// `CMsgClientLogon` using a remembered `login_key` (field 60). This is what
+    /// automatic login sends: no password, no auth-v2 token.
+    static func loginKeyLogon(accountName: String, loginKey: String, loginID: UInt32,
+                              machineID: Data, machineName: String,
+                              cellID: UInt32) -> (header: SteamHeader, body: Data) {
+        var header = SteamHeader()
+        header.steamID = 0
+        var w = ProtoWriter()
+        w.uint(1, UInt64(protocolVersion))
+        var ip = ProtoWriter()
+        ip.fixed32(1, loginID)
+        w.message(11, ip.data)
+        w.uint(2, UInt64(loginID))
+        w.uint(3, UInt64(cellID))
+        w.uint(5, 1771)
+        w.string(6, "english")
+        w.uint(7, UInt64(osTypeIOS))
+        w.bool(8, true)
+        w.bytes(30, machineID)
+        w.string(50, accountName)
+        w.string(60, loginKey)
+        w.string(96, machineName)
+        w.bool(102, true)
+        return (header, w.data)
+    }
+
+    /// `CMsgClientNewLoginKey`: 1 unique_id, 2 login_key.
+    static func parseNewLoginKey(_ data: Data) -> (uniqueID: UInt32, loginKey: String) {
+        let r = ProtoReader(data)
+        return (UInt32(truncatingIfNeeded: r.uint(1) ?? 0), r.string(2) ?? "")
+    }
+
+    /// `CMsgClientNewLoginKeyAccepted`: 1 unique_id.
+    static func newLoginKeyAccepted(uniqueID: UInt32) -> Data {
+        var w = ProtoWriter()
+        w.uint(1, UInt64(uniqueID))
+        return w.data
+    }
+
     struct LogonResult {
         var result: EResult
         var cellID: UInt32
         var heartbeatSeconds: Int32
         var steamID: UInt64
+        /// Set when Steam wants an emailed Steam Guard code.
+        var emailDomain: String
     }
 
     static func parseLogonResponse(_ data: Data) -> LogonResult {
@@ -249,7 +327,8 @@ enum SteamLogon {
             result: EResult(rawValue: r.int32(1) ?? 0) ?? .fail,
             cellID: UInt32(truncatingIfNeeded: r.uint(7) ?? 0),
             heartbeatSeconds: r.int32(3) ?? 0,
-            steamID: r.uint(20) ?? 0
+            steamID: r.uint(20) ?? 0,
+            emailDomain: r.string(8) ?? ""
         )
     }
 }

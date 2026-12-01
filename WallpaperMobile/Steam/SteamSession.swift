@@ -69,6 +69,12 @@ actor SteamSession {
 
     private var pending: [UInt64: CheckedContinuation<SteamPacket, Error>] = [:]
     private var logonWaiter: CheckedContinuation<SteamPacket, Error>?
+    /// Newest login_key pushed by Steam; this is what automatic login uses.
+    private(set) var issuedLoginKey: String = ""
+    private var loginKeyWaiter: CheckedContinuation<String?, Never>?
+    /// Credentials of an in-flight password logon, kept so a Steam Guard
+    /// code can be retried without asking the user for the password again.
+    private var pendingPassword: (account: String, password: String)?
     private var nextJob: UInt64 = 0x5745_0000_0000_0000
     private var lastPacketAt = Date()
     private var lastHost: String?
@@ -327,6 +333,17 @@ actor SteamSession {
                 logonWaiter = nil
                 waiter.resume(returning: packet)
             }
+        case EMsg.clientNewLoginKey.rawValue:
+            let pushed = SteamLogon.parseNewLoginKey(packet.body)
+            if !pushed.loginKey.isEmpty {
+                issuedLoginKey = pushed.loginKey
+                Log.info("Steam", "收到 login_key（\(pushed.loginKey.count)B）")
+                acknowledgeLoginKey(uniqueID: pushed.uniqueID)
+                if let waiter = loginKeyWaiter {
+                    loginKeyWaiter = nil
+                    waiter.resume(returning: pushed.loginKey)
+                }
+            }
         case EMsg.clientLoggedOff.rawValue:
             steamID = 0
             status = .offline
@@ -544,38 +561,123 @@ actor SteamSession {
 
     // MARK: Authentication
 
+    /// Logs on with a password, the way the desktop client does.
+    ///
+    /// Returns a challenge only when Steam asks for a Steam Guard code; when the
+    /// logon succeeds outright the returned challenge is empty and the caller is
+    /// already signed in.
     func beginPasswordLogin(account: String, password: String, persistent: Bool) async throws -> LoginChallenge {
-        try await openSocket()
-        let keyBody = try await call(SteamAuthMessages.getPasswordRSAPublicKey,
-                                     SteamAuthMessages.rsaKeyRequest(accountName: account))
-        guard let rsa = SteamAuthMessages.parseRSAKey(keyBody) else {
-            throw SteamError.auth(.fail)
+        pendingPassword = (account, password)
+        if let challenge = try await performPasswordLogon(authCode: nil, persistent: persistent) {
+            return challenge
         }
-        guard let encrypted = SteamCrypto.rsaEncryptPKCS1(plaintext: Data(password.utf8),
-                                                          modulusHex: rsa.modulus,
-                                                          exponentHex: rsa.exponent) else {
-            throw SteamError.auth(.fail)
-        }
-        let encryptedPassword = SteamCrypto.base64WithoutPadding(encrypted)
-        let request = SteamAuthMessages.beginRequest(
-            accountName: account,
-            encryptedPassword: encryptedPassword,
-            timestamp: rsa.timestamp,
-            deviceName: DeviceIdentity.machineName,
-            machineID: DeviceIdentity.machineID,
-            persistent: persistent
-        )
-        let body = try await call(SteamAuthMessages.beginAuthSessionViaCredentials, request)
-        let result = SteamAuthMessages.parseBegin(body)
-        guard result.clientID != 0 else { throw SteamError.auth(.fail) }
+        let key = await waitForLoginKey(timeout: 6)
+        if !key.isEmpty { issuedLoginKey = key }
+        return LoginChallenge(confirmations: [], primary: nil, steamID: steamID)
+    }
 
-        pendingAuth = PendingAuth(clientID: result.clientID,
-                                  requestID: result.requestID,
-                                  steamID: result.steamID,
-                                  confirmations: result.confirmations,
-                                  interval: max(1, result.interval))
-        let ordered = Self.sort(result.confirmations)
-        return LoginChallenge(confirmations: ordered, primary: ordered.first, steamID: result.steamID)
+    /// Retries the password logon with the Steam Guard code the user typed.
+    func submitGuardCodeAndLogon(_ code: String, persistent: Bool) async throws -> String {
+        guard pendingPassword != nil else { throw SteamError.auth(.fail) }
+        if let challenge = try await performPasswordLogon(authCode: code, persistent: persistent) {
+            // Still not accepted: report the reason rather than looping.
+            throw SteamError.logon(.invalidLoginAuthCode)
+        }
+        let key = await waitForLoginKey(timeout: 6)
+        if !key.isEmpty { issuedLoginKey = key }
+        return issuedLoginKey
+    }
+
+    /// - Returns: nil when the logon succeeded, otherwise the pending challenge.
+    private func performPasswordLogon(authCode: String?, persistent: Bool) async throws -> LoginChallenge? {
+        guard let pending = pendingPassword else { throw SteamError.auth(.fail) }
+        await reset()
+        try await openSocket()
+        let (header, body) = SteamLogon.passwordLogon(
+            accountName: pending.account,
+            password: pending.password,
+            authCode: authCode,
+            loginID: SteamCrypto.randomLoginID(),
+            machineID: DeviceIdentity.machineID,
+            machineName: DeviceIdentity.machineName,
+            cellID: cellID,
+            rememberPassword: persistent
+        )
+        Log.info("Steam", "发送密码 Logon 请求")
+        let reply = try await queueLogon(header: header, body: body)
+        let result = SteamLogon.parseLogonResponse(reply.body)
+        switch result.result {
+        case .ok:
+            Log.info("Steam", "密码 Logon 成功 steamID=\(reply.header.steamID) cell=\(result.cellID)")
+            steamID = reply.header.steamID != 0 ? reply.header.steamID : result.steamID
+            cellID = result.cellID
+            heartbeatSeconds = max(9, result.heartbeatSeconds)
+            status = .loggedIn(name: pending.account)
+            pendingPassword = nil
+            return nil
+        case .accountLogonDenied, .invalidLoginAuthCode:
+            Log.info("Steam", "需要邮件验证码（\(result.emailDomain)）")
+            let confirmation = SteamAuthMessages.Confirmation(type: .emailCode,
+                                                              message: result.emailDomain)
+            return LoginChallenge(confirmations: [confirmation],
+                                  primary: confirmation,
+                                  steamID: result.steamID)
+        case .accountLoginDeniedNeedTwoFactor, .twoFactorCodeMismatch:
+            Log.info("Steam", "需要手机令牌验证码")
+            let confirmation = SteamAuthMessages.Confirmation(type: .deviceCode, message: "")
+            return LoginChallenge(confirmations: [confirmation],
+                                  primary: confirmation,
+                                  steamID: result.steamID)
+        default:
+            Log.error("Steam", "密码 Logon 被拒绝：\(result.result) \(result.result.display)")
+            throw SteamError.logon(result.result)
+        }
+    }
+
+    /// Logs on with a remembered login_key; no password involved.
+    func logonWithLoginKey(_ loginKey: String, accountName: String) async throws {
+        await reset()
+        try await openSocket()
+        let (header, body) = SteamLogon.loginKeyLogon(
+            accountName: accountName,
+            loginKey: loginKey,
+            loginID: SteamCrypto.randomLoginID(),
+            machineID: DeviceIdentity.machineID,
+            machineName: DeviceIdentity.machineName,
+            cellID: cellID
+        )
+        Log.info("Steam", "用 login_key 发送 Logon 请求")
+        try await performLogon(header: header, body: body)
+        status = .loggedIn(name: accountName)
+    }
+
+    /// Waits for the asynchronous login_key push. Returns "" on timeout.
+    func waitForLoginKey(timeout: TimeInterval) async -> String {
+        if !issuedLoginKey.isEmpty { return issuedLoginKey }
+        DispatchQueue.global().asyncAfter(deadline: .now() + timeout) { [weak self] in
+            Task { await self?.failLoginKeyWait() }
+        }
+        let key = await withCheckedContinuation { (continuation: CheckedContinuation<String?, Never>) in
+            loginKeyWaiter = continuation
+        }
+        return key ?? ""
+    }
+
+    private func failLoginKeyWait() {
+        if let waiter = loginKeyWaiter {
+            loginKeyWaiter = nil
+            waiter.resume(returning: nil)
+        }
+    }
+
+    /// Acknowledges the pushed login key so Steam keeps it on file.
+    private func acknowledgeLoginKey(uniqueID: UInt32) {
+        let body = SteamLogon.newLoginKeyAccepted(uniqueID: uniqueID)
+        let current = steamID
+        Task {
+            try? await send(EMSG: .clientNewLoginKeyAccepted,
+                            header: SteamHeader(steamID: current), body: body)
+        }
     }
 
     private static func sort(_ confirmations: [SteamAuthMessages.Confirmation]) -> [SteamAuthMessages.Confirmation] {
@@ -586,19 +688,11 @@ actor SteamSession {
         }
     }
 
-    func submitGuardCode(_ code: String) async throws {
-        guard let pendingAuth else { throw SteamError.auth(.fail) }
-        guard let confirmation = Self.sort(pendingAuth.confirmations).first else {
-            throw SteamError.auth(.fail)
-        }
-        let body = try await call(
-            SteamAuthMessages.updateAuthSessionWithSteamGuardCode,
-            SteamAuthMessages.guardCodeRequest(clientID: pendingAuth.clientID,
-                                               steamID: pendingAuth.steamID,
-                                               code: code,
-                                               type: confirmation.type)
-        )
-        _ = body
+    /// Kept for the callers that only needed the auth-v2 poll cancelled.
+    func cancelAuthorization() async {
+        pendingAuth = nil
+        pendingPassword = nil
+        failLoginKeyWait()
     }
 
     /// Polls until Steam hands back a refresh token (device confirmation or

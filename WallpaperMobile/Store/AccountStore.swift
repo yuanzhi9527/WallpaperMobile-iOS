@@ -25,6 +25,9 @@ final class AccountStore {
     private(set) var isBusy = false
     /// Last failure seen while starting an online stream (shown in diagnostics).
     private(set) var lastStreamError: String = ""
+    /// Credentials of an in-flight login, so the guard-code step can finish it.
+    private var pendingAccount: String = ""
+    private var pendingPersistent: Bool = true
 
     let session = SteamSession()
 
@@ -53,14 +56,14 @@ final class AccountStore {
 
     // MARK: Session restore (automatic login)
 
-    /// Called once at launch: if a token exists, silently restore the session.
+    /// Called once at launch: if a login_key exists, silently restore the session.
     func restore() async {
         guard phase == .offline else { return }
         let account = Preferences.lastAccountName
-        guard let token = KeychainStore.read(account: account) else { return }
+        guard let loginKey = KeychainStore.read(account: account), !account.isEmpty else { return }
         isRestoring = true
         defer { isRestoring = false }
-        await connect(using: token, account: account, silent: true)
+        await connect(using: loginKey, account: account, silent: true)
     }
 
     /// Re-attempts a silent restore when the app returns to the foreground.
@@ -70,10 +73,11 @@ final class AccountStore {
         await restore()
     }
 
-    private func connect(using token: String, account: String, silent: Bool) async {
+    /// Automatic login with the stored login_key.
+    private func connect(using loginKey: String, account: String, silent: Bool) async {
         phase = .connecting
         do {
-            try await session.logon(token: token, accountName: account)
+            try await session.logonWithLoginKey(loginKey, accountName: account)
             accountName = account
             phase = .loggedIn
             lastError = ""
@@ -121,14 +125,24 @@ final class AccountStore {
         isBusy = true
         defer { isBusy = false }
         phase = .connecting
+        pendingAccount = account
+        pendingPersistent = persistent
         do {
             let challenge = try await session.beginPasswordLogin(account: account,
                                                                  password: password,
                                                                  persistent: persistent)
+            if challenge.needsCode || challenge.needsDeviceConfirmation {
+                lastError = ""
+                return challenge
+            }
+            // Logon succeeded outright: persist the login_key for next launch.
+            let key = await session.issuedLoginKey
+            await finishLogin(loginKey: key, account: account, persistent: persistent)
             return challenge
         } catch {
             phase = .offline
             lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            Log.warn("账号", "登录失败：\(lastError)")
             throw error
         }
     }
@@ -137,103 +151,45 @@ final class AccountStore {
         guard !code.trimmingCharacters(in: .whitespaces).isEmpty else {
             throw SteamError.auth(.invalidLoginAuthCode)
         }
-        try await session.submitGuardCode(code.trimmingCharacters(in: .whitespaces))
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            let loginKey = try await session.submitGuardCodeAndLogon(
+                code.trimmingCharacters(in: .whitespaces),
+                persistent: pendingPersistent
+            )
+            await finishLogin(loginKey: loginKey, account: pendingAccount, persistent: pendingPersistent)
+        } catch {
+            lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            Log.warn("账号", "验证码登录失败：\(lastError)")
+            throw error
+        }
     }
 
-    /// Waits for the auth session to produce a refresh token, then performs a
-    /// real CM logon.
-    ///
-    /// Two candidate tokens are tried in order because the poll response's
-    /// field layout has been observed to differ; whichever logs on is the one
-    /// we persist. The winner is logged so the mapping stops being a guess.
+    /// Completes a login that is already authenticated; kept so the sheet's flow
+    /// (begin -> guard -> poll) still ends in a single success path.
     func completeLogin(persistent: Bool) async throws {
-        let result = try await session.pollAuthorization()
-        let name = result.accountName
-        // The long-lived token is what auto-login needs later.
-        let refreshToken = result.candidates.first(where: { field in field.field == 3 })?.value
-            ?? result.candidates.first?.value
-            ?? result.refreshToken
-
-        var lastFailure: Error?
-
-        // Step 1: mint a client-audience token. Tried over HTTPS first because the
-        // CM variant of the same call answered 没有访问权限.
-        // The tokens are JWTs: read the audience and SteamID straight out of them.
-        // Nothing about the login has been observable until now; this makes the
-        // one fact that matters (aud) visible in the log.
-        for candidate in result.candidates.prefix(2) {
-            Log.info("账号", "token field=\(candidate.field) \(candidate.length)B → \(SteamJWT.summary(candidate.value))")
-        }
-        var steamID = await session.pendingAuthSteamID
-        if steamID == 0 { steamID = SteamJWT.steamID(refreshToken) }
-        Log.info("账号", "交换 token 使用 steamid=\(steamID)")
-        if !refreshToken.isEmpty, steamID != 0 {
-            do {
-                let accessToken = try await SteamTokenExchanger.exchange(refreshToken: refreshToken,
-                                                                       steamID: steamID)
-                Log.info("账号", "HTTPS 换取成功（\(accessToken.count)B）")
-                try await session.logon(token: accessToken, accountName: name)
-                if persistent, !name.isEmpty {
-                    KeychainStore.save(refreshToken, account: name)
-                }
-                Preferences.lastAccountName = name
-                accountName = name
-                phase = .loggedIn
-                lastError = ""
-                Log.info("账号", "登录成功（HTTPS 换取后的 token）")
-                return
-            } catch {
-                lastFailure = error
-                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                Log.warn("账号", "HTTPS 换取失败：\(lastError)")
-            }
-            do {
-                let accessToken = try await session.generateAccessToken(refreshToken: refreshToken)
-                Log.info("账号", "CM 换取成功（\(accessToken.count)B）")
-                try await session.logon(token: accessToken, accountName: name)
-                if persistent, !name.isEmpty {
-                    KeychainStore.save(refreshToken, account: name)
-                }
-                Preferences.lastAccountName = name
-                accountName = name
-                phase = .loggedIn
-                lastError = ""
-                Log.info("账号", "登录成功（CM 换取后的 token）")
-                return
-            } catch {
-                lastFailure = error
-                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                Log.warn("账号", "CM 换取失败：\(lastError)")
-            }
-        }
-
-        // Step 2: fall back to the tokens exactly as poll returned them.
-        for candidate in result.candidates.prefix(2) {
-            do {
-                try await session.logon(token: candidate.value, accountName: name)
-                if persistent {
-                    KeychainStore.save(candidate.value, account: name)
-                }
-                Preferences.lastAccountName = name
-                accountName = name
-                phase = .loggedIn
-                lastError = ""
-                Log.info("账号", "登录成功 field=\(candidate.field) \(candidate.length)B")
-                return
-            } catch {
-                lastFailure = error
-                lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-                Log.warn("账号", "失败 field=\(candidate.field) \(candidate.length)B：\(lastError)")
-            }
-        }
-
-        // Step 3: keep the token so a later launch can retry auto-login.
-        if persistent, !refreshToken.isEmpty, !name.isEmpty {
-            KeychainStore.save(refreshToken, account: name)
-            Preferences.lastAccountName = name
+        guard phase != .loggedIn else { return }
+        if KeychainStore.hasStoredToken, pendingAccount.isEmpty {
+            await restore()
+            if phase == .loggedIn { return }
         }
         phase = .offline
-        throw lastFailure ?? SteamError.auth(.fail)
+        throw SteamError.auth(lastError.isEmpty ? .fail : .invalidPassword)
+    }
+
+    private func finishLogin(loginKey: String, account: String, persistent: Bool) async {
+        accountName = account
+        phase = .loggedIn
+        lastError = ""
+        Preferences.lastAccountName = account
+        if persistent, !loginKey.isEmpty {
+            KeychainStore.save(loginKey, account: account)
+            Log.info("账号", "login_key 已保存（\(loginKey.count)B）")
+        } else if persistent {
+            Log.warn("账号", "Steam 没有下发 login_key，下次需要重新登录")
+        }
+        Log.info("账号", "登录成功：\(account)")
     }
 
     func cancelLogin() async {
