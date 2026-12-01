@@ -53,6 +53,10 @@ enum EResult: Int32 {
     case loggedInElsewhere2 = 31
     case accountLogonDenied = 63
     case invalidLoginAuthCode = 65
+    /// 84. Sent when the address has made too many attempts; it deliberately
+    /// looks like a credential failure in some code paths, so it must not be
+    /// reported as "wrong password".
+    case rateLimitExceeded = 84
     case accountLoginDeniedThrottle = 87
     case accountLoginDeniedNeedTwoFactor = 85
     case twoFactorCodeMismatch = 88
@@ -81,7 +85,7 @@ enum EResult: Int32 {
     case familyGroupLocked = 111
     case noLauncherAccess = 112
     case temporaryServiceUnavailable = 113
-    case rateLimitExceeded = 114
+    case rateLimitExceeded114 = 114
 
     var isSuccess: Bool { self == .ok }
 

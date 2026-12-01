@@ -561,118 +561,63 @@ actor SteamSession {
 
     // MARK: Authentication
 
-    /// Logs on with a password, the way the desktop client does.
+    /// Starts the auth-v2 credential flow.
     ///
-    /// Returns a challenge only when Steam asks for a Steam Guard code; when the
-    /// logon succeeds outright the returned challenge is empty and the caller is
-    /// already signed in.
+    /// GetPasswordRSAPublicKey + BeginAuthSessionViaCredentials, matching
+    /// JavaSteam's SteamAuthentication.beginAuthSessionViaCredentials. The device
+    /// log shows this whole path succeeding, so it is kept as is; the CM logon that
+    /// follows is what had to change.
     func beginPasswordLogin(account: String, password: String, persistent: Bool) async throws -> LoginChallenge {
-        pendingPassword = (account, password)
-        if let challenge = try await performPasswordLogon(authCode: nil, persistent: persistent) {
-            return challenge
-        }
-        let key = await waitForLoginKey(timeout: 6)
-        if !key.isEmpty { issuedLoginKey = key }
-        return LoginChallenge(confirmations: [], primary: nil, steamID: steamID)
-    }
-
-    /// Retries the password logon with the Steam Guard code the user typed.
-    func submitGuardCodeAndLogon(_ code: String, persistent: Bool) async throws -> String {
-        guard pendingPassword != nil else { throw SteamError.auth(.fail) }
-        if let challenge = try await performPasswordLogon(authCode: code, persistent: persistent) {
-            // Still not accepted: report the reason rather than looping.
-            throw SteamError.logon(.invalidLoginAuthCode)
-        }
-        let key = await waitForLoginKey(timeout: 6)
-        if !key.isEmpty { issuedLoginKey = key }
-        return issuedLoginKey
-    }
-
-    /// - Returns: nil when the logon succeeded, otherwise the pending challenge.
-    /// Logs on with the user's password.
-    ///
-    /// Both password encodings that Steam clients use are attempted in one run
-    /// (plaintext and RSA-base64), and every request/response is dumped with field
-    /// names. This exists because four separate builds produced the same
-    /// `invalidPassword` with no evidence about which part was wrong.
-    ///
-    /// - Returns: nil when the logon succeeded, otherwise the pending challenge.
-    /// Logs on with the user's password.
-    ///
-    /// Field 51 carries the password as plaintext; SteamKit2 (and JavaSteam, which
-    /// the Android original uses) send it that way. RSA encryption belongs to the
-    /// auth-v2 `encrypted_password`, not to this message.
-    ///
-    /// - Returns: nil when the logon succeeded, otherwise the pending challenge.
-    private func performPasswordLogon(authCode: String?, persistent: Bool) async throws -> LoginChallenge? {
-        guard let pending = pendingPassword else { throw SteamError.auth(.fail) }
-        await reset()
         try await openSocket()
-        let (header, body) = SteamLogon.passwordLogon(
-            accountName: pending.account,
-            password: pending.password,
-            authCode: authCode,
-            loginID: SteamCrypto.randomLoginID(),
-            machineID: DeviceIdentity.machineID,
-            machineName: DeviceIdentity.machineName,
-            cellID: cellID,
-            rememberPassword: persistent
-        )
-        Log.info("Steam", "密码 Logon 请求："
-                 + ProtoReader.annotated(body,
-                                         names: SteamLogon.logonRequestNames,
-                                         secrets: SteamLogon.logonSecretFields))
-        let reply = try await queueLogon(header: header, body: body)
-        let result = SteamLogon.parseLogonResponse(reply.body)
-        Log.info("Steam", "密码 Logon 响应："
-                 + ProtoReader.annotated(reply.body, names: SteamLogon.logonResponseNames))
-        Log.info("Steam", "解读：eresult=\(result.result.rawValue)(\(result.result.display))"
-                 + " 扩展=\(extendedResult(reply.body)) 账号标记=\(accountFlags(reply.body))"
-                 + " 邮箱域=\(result.emailDomain.isEmpty ? "无" : result.emailDomain)"
-                 + " cell=\(result.cellID) 心跳=\(result.heartbeatSeconds)")
-
-        switch result.result {
-        case .ok:
-            Log.info("Steam", "密码 Logon 成功 steamID=\(reply.header.steamID) cell=\(result.cellID)")
-            steamID = reply.header.steamID != 0 ? reply.header.steamID : result.steamID
-            cellID = result.cellID
-            heartbeatSeconds = max(9, result.heartbeatSeconds)
-            status = .loggedIn(name: pending.account)
-            pendingPassword = nil
-            return nil
-        case .accountLogonDenied, .invalidLoginAuthCode:
-            Log.info("Steam", "需要邮件验证码（\(result.emailDomain)）")
-            let confirmation = SteamAuthMessages.Confirmation(type: .emailCode,
-                                                              message: result.emailDomain)
-            return LoginChallenge(confirmations: [confirmation],
-                                  primary: confirmation,
-                                  steamID: result.steamID)
-        case .accountLoginDeniedNeedTwoFactor, .twoFactorCodeMismatch:
-            Log.info("Steam", "需要手机令牌验证码")
-            let confirmation = SteamAuthMessages.Confirmation(type: .deviceCode, message: "")
-            return LoginChallenge(confirmations: [confirmation],
-                                  primary: confirmation,
-                                  steamID: result.steamID)
-        default:
-            Log.error("Steam", "密码 Logon 被拒绝：\(result.result) \(result.result.display)")
-            throw SteamError.logon(result.result)
+        let keyBody = try await call(SteamAuthMessages.getPasswordRSAPublicKey,
+                                     SteamAuthMessages.rsaKeyRequest(accountName: account))
+        guard let rsa = SteamAuthMessages.parseRSAKey(keyBody) else {
+            throw SteamError.auth(.fail)
         }
+        guard let encrypted = SteamCrypto.rsaEncryptPKCS1(plaintext: Data(password.utf8),
+                                                          modulusHex: rsa.modulus,
+                                                          exponentHex: rsa.exponent) else {
+            throw SteamError.auth(.fail)
+        }
+        let encryptedPassword = SteamCrypto.base64WithoutPadding(encrypted)
+        let request = SteamAuthMessages.beginRequest(
+            accountName: account,
+            encryptedPassword: encryptedPassword,
+            timestamp: rsa.timestamp,
+            deviceName: DeviceIdentity.machineName,
+            machineID: DeviceIdentity.machineID,
+            persistent: persistent
+        )
+        let body = try await call(SteamAuthMessages.beginAuthSessionViaCredentials, request)
+        let result = SteamAuthMessages.parseBegin(body)
+        guard result.clientID != 0 else { throw SteamError.auth(.fail) }
+
+        pendingAuth = PendingAuth(clientID: result.clientID,
+                                  requestID: result.requestID,
+                                  steamID: result.steamID,
+                                  confirmations: result.confirmations,
+                                  interval: max(1, result.interval))
+        authSteamID = result.steamID
+        let ordered = Self.sort(result.confirmations)
+        Log.info("Steam", "auth session 已建立 client=\(result.clientID) 验证方式=\(ordered.count) 种")
+        return LoginChallenge(confirmations: ordered, primary: ordered.first, steamID: result.steamID)
     }
 
-    /// eresult_extended (field 10). When eresult is the generic
-    /// invalidPassword, this field is what distinguishes "bad password" from
-    /// "the request never reached the credential check".
-    private func extendedResult(_ body: Data) -> String {
-        let r = ProtoReader(body)
-        guard let value = r.int32(10) else { return "无" }
-        return "\(value)"
-    }
-
-    /// ccount_flags (field 6): locked / limited / reset-needed states.
-    private func accountFlags(_ body: Data) -> String {
-        let r = ProtoReader(body)
-        guard let value = r.uint(6) else { return "无" }
-        return "0x" + String(value, radix: 16)
+    /// Sends the Steam Guard code for the pending auth session.
+    func submitGuardCode(_ code: String) async throws {
+        guard let pendingAuth else { throw SteamError.auth(.fail) }
+        guard let confirmation = Self.sort(pendingAuth.confirmations).first else {
+            throw SteamError.auth(.fail)
+        }
+        let body = try await call(
+            SteamAuthMessages.updateAuthSessionWithSteamGuardCode,
+            SteamAuthMessages.guardCodeRequest(clientID: pendingAuth.clientID,
+                                               steamID: pendingAuth.steamID,
+                                               code: code,
+                                               type: confirmation.type)
+        )
+        _ = body
+        Log.info("Steam", "已提交验证码")
     }
 
     /// Logs on with a remembered login_key; no password involved.

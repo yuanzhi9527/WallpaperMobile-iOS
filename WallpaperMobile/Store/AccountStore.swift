@@ -56,14 +56,14 @@ final class AccountStore {
 
     // MARK: Session restore (automatic login)
 
-    /// Called once at launch: if a login_key exists, silently restore the session.
+    /// Called once at launch: if a token exists, silently restore the session.
     func restore() async {
         guard phase == .offline else { return }
         let account = Preferences.lastAccountName
-        guard let loginKey = KeychainStore.read(account: account), !account.isEmpty else { return }
+        guard let token = KeychainStore.read(account: account), !account.isEmpty else { return }
         isRestoring = true
         defer { isRestoring = false }
-        await connect(using: loginKey, account: account, silent: true)
+        await connect(using: token, account: account, silent: true)
     }
 
     /// Re-attempts a silent restore when the app returns to the foreground.
@@ -73,11 +73,11 @@ final class AccountStore {
         await restore()
     }
 
-    /// Automatic login with the stored login_key.
-    private func connect(using loginKey: String, account: String, silent: Bool) async {
+    /// Automatic login with the stored token.
+    private func connect(using token: String, account: String, silent: Bool) async {
         phase = .connecting
         do {
-            try await session.logonWithLoginKey(loginKey, accountName: account)
+            try await session.logon(token: token, accountName: account)
             accountName = account
             phase = .loggedIn
             lastError = ""
@@ -131,13 +131,6 @@ final class AccountStore {
             let challenge = try await session.beginPasswordLogin(account: account,
                                                                  password: password,
                                                                  persistent: persistent)
-            if challenge.needsCode || challenge.needsDeviceConfirmation {
-                lastError = ""
-                return challenge
-            }
-            // Logon succeeded outright: persist the login_key for next launch.
-            let key = await session.issuedLoginKey
-            await finishLogin(loginKey: key, account: account, persistent: persistent)
             return challenge
         } catch {
             phase = .offline
@@ -153,29 +146,46 @@ final class AccountStore {
         }
         isBusy = true
         defer { isBusy = false }
-        do {
-            let loginKey = try await session.submitGuardCodeAndLogon(
-                code.trimmingCharacters(in: .whitespaces),
-                persistent: pendingPersistent
-            )
-            await finishLogin(loginKey: loginKey, account: pendingAccount, persistent: pendingPersistent)
-        } catch {
-            lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-            Log.warn("账号", "验证码登录失败：\(lastError)")
-            throw error
-        }
+        try await session.submitGuardCode(code.trimmingCharacters(in: .whitespaces))
     }
 
-    /// Completes a login that is already authenticated; kept so the sheet's flow
-    /// (begin -> guard -> poll) still ends in a single success path.
+    /// Finishes the login: the auth session already authenticated us, so this only
+    /// has to perform the CM logon with the token it produced.
+    ///
+    /// This is the step that kept failing. The token carries a `client` audience, so
+    /// the token itself was never the problem; the CM logon sent it with a zero
+    /// proto-header steamid, which makes Steam reject the request before it looks at
+    /// the credential. `tokenLogon` now sends `individualSteamID`, matching JavaSteam.
     func completeLogin(persistent: Bool) async throws {
-        guard phase != .loggedIn else { return }
-        if KeychainStore.hasStoredToken, pendingAccount.isEmpty {
-            await restore()
-            if phase == .loggedIn { return }
+        let result = try await session.pollAuthorization()
+        let name = result.accountName.isEmpty ? pendingAccount : result.accountName
+        let refreshToken = result.candidates.first(where: { candidate in candidate.field == 3 })?.value
+            ?? result.candidates.first?.value
+            ?? result.refreshToken
+
+        guard !refreshToken.isEmpty else {
+            phase = .offline
+            throw SteamError.auth(.fail)
         }
-        phase = .offline
-        throw SteamError.auth(lastError.isEmpty ? .fail : .invalidPassword)
+        Log.info("账号", "token \(refreshToken.count)B → \(SteamJWT.summary(refreshToken))")
+
+        do {
+            try await session.logon(token: refreshToken, accountName: name)
+        } catch {
+            phase = .offline
+            lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            Log.warn("账号", "token 登录失败：\(lastError)")
+            throw error
+        }
+
+        accountName = name
+        phase = .loggedIn
+        lastError = ""
+        Preferences.lastAccountName = name
+        if persistent {
+            KeychainStore.save(refreshToken, account: name)
+        }
+        Log.info("账号", "登录成功：\(name)")
     }
 
     private func finishLogin(loginKey: String, account: String, persistent: Bool) async {
