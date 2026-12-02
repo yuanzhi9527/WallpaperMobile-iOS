@@ -620,6 +620,61 @@ actor SteamSession {
         Log.info("Steam", "已提交验证码")
     }
 
+    /// Logs on with an access token, choosing the proto-header SteamID explicitly.
+    ///
+    /// `headerSteamID` exists so the two remaining candidates can be compared in a
+    /// single run: JavaSteam sends an Individual SteamID, and every earlier attempt
+    /// of ours sent zero.
+    func logonWithTokenShape(_ token: String, accountName: String,
+                             headerSteamID: UInt64) async throws {
+        await reset()
+        try await openSocket()
+        var (header, body) = SteamLogon.tokenLogon(
+            accountName: accountName,
+            accessToken: token,
+            loginID: SteamCrypto.randomLoginID(),
+            machineID: DeviceIdentity.machineID,
+            machineName: DeviceIdentity.machineName,
+            cellID: cellID
+        )
+        header.steamID = headerSteamID
+        Log.info("Steam", "token Logon 请求 header=\(hexID(headerSteamID))："
+                 + ProtoReader.annotated(body,
+                                         names: SteamLogon.logonRequestNames,
+                                         secrets: SteamLogon.logonSecretFields))
+        try await performLogon(header: header, body: body)
+        status = .loggedIn(name: accountName)
+    }
+
+    /// Logs on with the plaintext password, choosing the proto-header SteamID.
+    func logonWithPasswordShape(_ account: String, password: String,
+                                headerSteamID: UInt64) async throws {
+        await reset()
+        try await openSocket()
+        var (header, body) = SteamLogon.passwordLogon(
+            accountName: account,
+            password: password,
+            authCode: nil,
+            loginID: SteamCrypto.randomLoginID(),
+            machineID: DeviceIdentity.machineID,
+            machineName: DeviceIdentity.machineName,
+            cellID: cellID,
+            rememberPassword: true
+        )
+        header.steamID = headerSteamID
+        Log.info("Steam", "password Logon 请求 header=\(hexID(headerSteamID))："
+                 + ProtoReader.annotated(body,
+                                         names: SteamLogon.logonRequestNames,
+                                         secrets: SteamLogon.logonSecretFields))
+        try await performLogon(header: header, body: body)
+        status = .loggedIn(name: account)
+    }
+
+    /// Short readable SteamID for the log (full value in decimal is unreadable).
+    private func hexID(_ value: UInt64) -> String {
+        "0x" + String(value, radix: 16)
+    }
+
     /// Logs on with a remembered login_key; no password involved.
     func logonWithLoginKey(_ loginKey: String, accountName: String) async throws {
         await reset()

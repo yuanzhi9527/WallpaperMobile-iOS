@@ -99,10 +99,12 @@ final class LogSink: @unchecked Sendable {
     }
 
     func text(level: LogLevel? = nil) -> String {
+        let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
         var header = """
         WallpaperMobile 诊断日志
         时间：\(Date())
-        版本：\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")
+        版本：\(short)（构建 \(build)）
         系统：\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)
         机型：\(UIDevice.current.model)
         ----------------------------------------

@@ -27,6 +27,9 @@ final class AccountStore {
     private(set) var lastStreamError: String = ""
     /// Credentials of an in-flight login, so the guard-code step can finish it.
     private var pendingAccount: String = ""
+    /// Kept only for the duration of a login, so the fallback shapes can be
+    /// tried in the same run. Cleared on success, failure and sign-out.
+    private var pendingPasswordCopy: String = ""
     private var pendingPersistent: Bool = true
 
     let session = SteamSession()
@@ -127,6 +130,7 @@ final class AccountStore {
         phase = .connecting
         pendingAccount = account
         pendingPersistent = persistent
+        pendingPasswordCopy = password
         do {
             let challenge = try await session.beginPasswordLogin(account: account,
                                                                  password: password,
@@ -156,36 +160,70 @@ final class AccountStore {
     /// the token itself was never the problem; the CM logon sent it with a zero
     /// proto-header steamid, which makes Steam reject the request before it looks at
     /// the credential. `tokenLogon` now sends `individualSteamID`, matching JavaSteam.
+    /// Finishes a login by trying every remaining logon shape in one run.
+    ///
+    /// The auth session already authenticated us, so only the CM logon is in
+    /// question. Rather than one hypothesis per build, all four combinations are
+    /// attempted here and each EResult is logged:
+    ///
+    ///   1. token    + Individual header  (what JavaSteam sends)
+    ///   2. token    + zero header        (what we always sent before)
+    ///   3. password + Individual header
+    ///   4. password + zero header
+    ///
+    /// Whichever succeeds is kept; if none do, the log contains the exact answer.
     func completeLogin(persistent: Bool) async throws {
         let result = try await session.pollAuthorization()
         let name = result.accountName.isEmpty ? pendingAccount : result.accountName
-        let refreshToken = result.candidates.first(where: { candidate in candidate.field == 3 })?.value
+        let token = result.candidates.first(where: { candidate in candidate.field == 3 })?.value
             ?? result.candidates.first?.value
             ?? result.refreshToken
+        let password = pendingPasswordCopy
+        pendingPasswordCopy = ""
 
-        guard !refreshToken.isEmpty else {
+        guard !token.isEmpty || !password.isEmpty else {
             phase = .offline
             throw SteamError.auth(.fail)
         }
-        Log.info("账号", "token \(refreshToken.count)B → \(SteamJWT.summary(refreshToken))")
-
-        do {
-            try await session.logon(token: refreshToken, accountName: name)
-        } catch {
-            phase = .offline
-            lastError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-            Log.warn("账号", "token 登录失败：\(lastError)")
-            throw error
+        if !token.isEmpty {
+            Log.info("账号", "token \(token.count)B → \(SteamJWT.summary(token))")
         }
 
-        accountName = name
-        phase = .loggedIn
-        lastError = ""
-        Preferences.lastAccountName = name
-        if persistent {
-            KeychainStore.save(refreshToken, account: name)
+        var attempts: [(label: String, run: () async throws -> Void)] = []
+        let individual = SteamLogon.individualSteamID
+        if !token.isEmpty {
+            attempts.append(("token+individual", { try await self.session.logonWithTokenShape(token, accountName: name, headerSteamID: individual) }))
+            attempts.append(("token+zero", { try await self.session.logonWithTokenShape(token, accountName: name, headerSteamID: 0) }))
         }
-        Log.info("账号", "登录成功：\(name)")
+        if !password.isEmpty {
+            attempts.append(("password+individual", { try await self.session.logonWithPasswordShape(name, password: password, headerSteamID: individual) }))
+            attempts.append(("password+zero", { try await self.session.logonWithPasswordShape(name, password: password, headerSteamID: 0) }))
+        }
+
+        var failures: [String] = []
+        for attempt in attempts {
+            do {
+                try await attempt.run()
+                accountName = name
+                phase = .loggedIn
+                lastError = ""
+                Preferences.lastAccountName = name
+                if persistent, !token.isEmpty {
+                    KeychainStore.save(token, account: name)
+                }
+                Log.info("账号", "登录成功（\(attempt.label)）")
+                return
+            } catch {
+                let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+                failures.append("\(attempt.label)=\(message)")
+                Log.warn("账号", "形态 \(attempt.label) 失败：\(message)")
+            }
+        }
+
+        phase = .offline
+        lastError = failures.joined(separator: "；")
+        Log.error("账号", "四种形态全部失败：\(lastError)")
+        throw SteamError.auth(.invalidPassword)
     }
 
     private func finishLogin(loginKey: String, account: String, persistent: Bool) async {
@@ -203,6 +241,7 @@ final class AccountStore {
     }
 
     func cancelLogin() async {
+        pendingPasswordCopy = ""
         await session.cancelAuthorization()
         phase = canBrowse ? .anonymous : .offline
     }

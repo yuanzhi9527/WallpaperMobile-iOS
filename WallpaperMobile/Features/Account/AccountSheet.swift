@@ -85,7 +85,7 @@ struct AccountSheet: View {
                 menuRow(icon: "gearshape", title: "通用设置", subtitle: "对所有壁纸生效") {
                     openSettings()
                 }
-                menuRow(icon: "info.circle", title: "关于 WallpaperMobile", subtitle: "版本 0.5.22") {
+                menuRow(icon: "info.circle", title: "关于 WallpaperMobile", subtitle: "版本 \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")(\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"))") {
                     openAbout()
                 }
                 diagnosticsBlock
